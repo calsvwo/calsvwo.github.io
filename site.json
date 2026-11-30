@@ -1,0 +1,17 @@
+{
+  "title": "📚 Oefenen & leren",
+  "years": [
+    { "id": "vwo1", "name": "VWO 1", "emoji": "1️⃣", "desc": "Brugklas", "subjects": [] },
+    { "id": "vwo4", "name": "VWO 4", "emoji": "4️⃣", "desc": "Natuurkunde, wiskunde, scheikunde", "subjects": [
+      { "id": "natuurkunde", "name": "Natuurkunde", "emoji": "⚡", "desc": "Krachten, beweging en meer", "teas": [
+        { "id": "tea2", "name": "TEA 2", "chapters": [
+          { "id": "h3", "name": "Hoofdstuk 3 – Kracht en beweging", "emoji": "🏋️",
+            "desc": "Krachten, samenstellen, ontbinden en de drie wetten van Newton. Met labs, rekenvoorbeelden en 12 oefentoetsen.",
+            "added": "2026-11-30" }
+        ] }
+      ] },
+      { "id": "wiskunde", "name": "Wiskunde", "emoji": "📐", "desc": "", "teas": [] },
+      { "id": "scheikunde", "name": "Scheikunde", "emoji": "🧪", "desc": "", "teas": [] }
+    ] }
+  ]
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krachten-Quiz H3.1–3.3 · Van Brons tot Diamant</title>
+<style>
+:root{--bg:#0b1020;--p:#161d36;--p2:#1f2849;--t:#e8ecff;--m:#9aa5cf;--a:#5eead4;--g:#22c55e;--r:#ef4444;--y:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 20% 0,#24306b,#0b1020 60%);color:var(--t);min-height:100vh}
+.wrap{max-width:860px;margin:auto;padding:18px}
+.card{background:var(--p);border:1px solid #2c3766;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 10px 30px #0006}
+h1{margin:.2em 0;font-size:2rem}.m{color:var(--m)}
+.btn{background:var(--p2);color:var(--t);border:1px solid #3b4780;border-radius:12px;padding:10px 16px;font-size:1rem;cursor:pointer}
+.btn:hover{border-color:var(--a)}.btn.go{background:linear-gradient(90deg,#14b8a6,#6366f1);border:none;font-weight:800;font-size:1.1rem;padding:12px 24px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.rung{border-radius:14px;padding:12px;text-align:center;font-weight:700;border:2px solid #fff2}
+.rung small{display:block;font-weight:400;color:#fffc;margin-top:4px}
+.L1{background:linear-gradient(135deg,#7c4a1e,#b87333)}.L2{background:linear-gradient(135deg,#6b7280,#cbd5e1);color:#111}.L2 small{color:#222}
+.L3{background:linear-gradient(135deg,#a16207,#facc15);color:#111}.L3 small{color:#222}.L4{background:linear-gradient(135deg,#0e7490,#a5f3fc);color:#062}.L4 small{color:#033}
+.hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-weight:700}
+.hud .pill{background:var(--p2);border-radius:99px;padding:6px 12px}
+.prog{height:8px;background:#2c3766;border-radius:99px;overflow:hidden;margin-top:10px}.prog div{height:100%;background:var(--a);transition:width .4s}
+.qhead{display:flex;gap:16px;align-items:center}
+.timer{position:relative;width:74px;height:74px;flex:none}.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.timer.low b{color:var(--r);animation:pulse .5s infinite alternate}@keyframes pulse{to{transform:scale(1.2)}}
+.qtext{font-size:1.15rem;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--p2);border:2px solid #3b4780;border-radius:14px;padding:12px 14px;color:var(--t);font-size:1rem;cursor:pointer;transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--a)}
+.opt .k{background:#0b1020;border-radius:8px;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.ok{background:#14532d;border-color:var(--g)}.opt.bad{background:#5b1414;border-color:var(--r)}.opt.gone{visibility:hidden}
+.jokers{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;padding:14px;border-radius:12px;display:none;line-height:1.55}.fb.show{display:block}
+.fb.ok{background:#0f2e1c;border-left:5px solid var(--g)}.fb.bad{background:#2e0f0f;border-left:5px solid var(--r)}
+.splash{text-align:center;padding:40px 20px}.splash .big{font-size:4rem}
+.medals{font-size:2.4rem;letter-spacing:6px}.grade{font-size:4.5rem;font-weight:900;color:var(--y)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #2c3766;padding:6px;text-align:left}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.5);font-size:2.4rem;font-weight:900;opacity:0;pointer-events:none;transition:all .5s;z-index:9;text-shadow:0 4px 20px #000}
+.pop.show{opacity:1;transform:translate(-50%,-80%) scale(1)}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;animation:fall linear forwards;z-index:8;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+kbd{background:#2c3766;border-radius:4px;padding:0 6px}
+</style></head><body><div class="wrap">
+<div id="screen"></div>
+</div><div class="pop" id="pop"></div>
+<script src="../../../../../track.js"></script>
+<script>
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const LEVELS=[
+ {n:'Brons',c:'L1',e:'🥉',t:30,pts:100,sub:'Begrippen'},
+ {n:'Zilver',c:'L2',e:'🥈',t:45,pts:200,sub:'Eenvoudig rekenen'},
+ {n:'Goud',c:'L3',e:'🥇',t:75,pts:300,sub:'Meerdere stappen'},
+ {n:'Diamant',c:'L4',e:'💎',t:90,pts:400,sub:'Redeneren & lastig'}];
+const Q=[
+// ---------- LEVEL 1 BRONS ----------
+{l:0,p:'3.1',q:'Wat is de eenheid van kracht?',opts:['newton (N)','kilogram (kg)','joule (J)','meter per seconde kwadraat (m s⁻²)'],
+ h:'Genoemd naar een Engelse natuurkundige met een appel.',u:'Kracht F meet je in <b>newton (N)</b>. Kilogram is de eenheid van massa.'},
+{l:0,p:'3.1',q:'Waar begint de pijl van de zwaartekracht op een voorwerp?',opts:['In het zwaartepunt Z','In het midden van het contactvlak','Aan de bovenkant van het voorwerp','In het middelpunt van de aarde'],
+ h:'Het punt waar je de massa als het ware samengebracht denkt.',u:'Het aangrijpingspunt van F<sub>z</sub> is het <b>zwaartepunt Z</b>. De pijl wijst altijd recht omlaag (naar het middelpunt van de aarde, maar begint daar niet).'},
+{l:0,p:'3.1',q:'Welke richting heeft de normaalkracht?',opts:['Loodrecht op het ondersteunende vlak','Altijd verticaal omhoog','Evenwijdig aan het ondersteunende vlak','Tegen de bewegingsrichting in'],
+ h:'Denk aan een blok op een helling.',u:'F<sub>n</sub> staat altijd <b>loodrecht op het vlak</b>. Alleen op een horizontaal vlak is dat verticaal omhoog.'},
+{l:0,p:'3.1',q:'Welke kracht is <b>geen</b> weerstandskracht?',opts:['Spankracht','Schuifwrijvingskracht','Rolweerstandskracht','Luchtweerstandskracht'],
+ h:'Weerstandskrachten werken altijd tegen de beweging in.',u:'De drie weerstandskrachten zijn F<sub>w,s</sub>, F<sub>w,rol</sub> en F<sub>w,l</sub>. De <b>spankracht</b> is de kracht van een strak touw.'},
+{l:0,p:'3.3',q:'Wat betekent "een kracht ontbinden"?',opts:['Eén kracht vervangen door twee componenten met hetzelfde effect','Twee krachten vervangen door één resulterende kracht','Een kracht verschuiven langs zijn werklijn','Een kracht omrekenen met de krachtenschaal'],
+ h:'Het is het omgekeerde van samenstellen.',u:'<b>Ontbinden</b>: één kracht → twee componenten (omgekeerde parallellogrammethode). Twee → één is <i>samenstellen</i> (3.2).'},
+{l:0,p:'3.1',q:'Een <b>stugge</b> veer heeft…',opts:['een grote veerconstante C','een kleine veerconstante C','een veerconstante C = 0','geen veerconstante'],
+ h:'C = F / u: veel kracht nodig voor weinig uitrekking.',u:'Bij een stugge veer heb je een grote kracht nodig voor een kleine uitrekking, dus <b>C is groot</b>. Een slappe veer heeft een kleine C.'},
+// ---------- LEVEL 2 ZILVER ----------
+{l:1,p:'3.1',q:'Bereken de zwaartekracht op een tas van 2,5 kg.',opts:['25 N','2,5 N','0,25 N','2,5·10² N'],
+ h:'F<sub>z</sub> = m · g met g = 9,81 m s⁻².',u:'F<sub>z</sub> = m · g = 2,5 × 9,81 = 24,5 N → <b>25 N</b> (2 significante cijfers).'},
+{l:1,p:'3.1',q:'De krachtenschaal is 1,0 cm ≙ 50 N. Hoe lang teken je een kracht van 175 N?',opts:['3,5 cm','0,29 cm','35 cm','8,8 cm'],
+ h:'Hoeveel keer past 50 N in 175 N?',u:'175 / 50 = <b>3,5 cm</b>.'},
+{l:1,p:'3.2',q:'Op een kar werken langs dezelfde werklijn een kracht van 120 N naar rechts en 80 N naar links. Wat is F<sub>res</sub>?',opts:['40 N naar rechts','200 N naar rechts','40 N naar links','100 N naar rechts'],
+ h:'Tegengestelde richting → aftrekken. Richting van de grootste.',u:'F<sub>res</sub> = 120 − 80 = <b>40 N naar rechts</b> (in de richting van de grootste kracht).'},
+{l:1,p:'3.1',q:'Een veer met C = 200 N m⁻¹ wordt 3,0 cm uitgerekt. Hoe groot is de veerkracht?',opts:['6,0 N','600 N','0,015 N','67 N'],
+ h:'Eerst cm → m.',u:'u = 3,0 cm = 0,030 m<br>F<sub>v</sub> = C · u = 200 × 0,030 = <b>6,0 N</b>. (600 N krijg je als je vergeet om te rekenen naar meter.)'},
+{l:1,p:'3.2',q:'Twee krachten van 6,0 N en 8,0 N staan loodrecht op elkaar. Hoe groot is F<sub>res</sub>?',opts:['10 N','14 N','2,0 N','48 N'],
+ h:'Rechte hoek → Pythagoras.',u:'F<sub>res</sub> = √(6,0² + 8,0²) = √100 = <b>10 N</b>. Optellen (14 N) mag alleen als ze dezelfde richting hebben.'},
+{l:1,p:'3.1',q:'Je duwt met 150 N tegen een kast. De kast gaat pas schuiven bij 400 N en blijft dus staan. Hoe groot is de schuifwrijvingskracht?',opts:['150 N','400 N','0 N','250 N'],
+ h:'Zolang de kast stilstaat, is de wrijving even groot als…',u:'De kast staat stil, dus F<sub>w,s</sub> = F<sub>duw</sub> = <b>150 N</b>. 400 N is de <i>maximale</i> schuifwrijvingskracht.'},
+// ---------- LEVEL 3 GOUD ----------
+{l:2,p:'3.1',q:'Een blokje van 300 g hangt stil aan een veer. De veer is 6,0 cm uitgerekt. Hoe groot is de veerconstante?',opts:['49 N m⁻¹','0,49 N m⁻¹','5,0 N m⁻¹','18 N m⁻¹'],
+ h:'Stilhangen → F<sub>v</sub> = F<sub>z</sub>. Let op g → kg en cm → m.',u:'F<sub>z</sub> = 0,300 × 9,81 = 2,943 N = F<sub>v</sub><br>u = 6,0 cm = 0,060 m<br>C = F<sub>v</sub> / u = 2,943 / 0,060 = 49,05 → <b>49 N m⁻¹</b>'},
+{l:2,p:'3.1',q:'Een kast van 60 kg staat op een horizontale vloer. De schuifwrijvingscoëfficiënt is 0,45. Hoe groot is F<sub>w,s,max</sub>?',opts:['2,6·10² N','27 N','5,9·10² N','1,3·10³ N'],
+ h:'Eerst F<sub>n</sub> = F<sub>z</sub> = m · g, dan F<sub>w,s,max</sub> = f · F<sub>n</sub>.',u:'F<sub>n</sub> = F<sub>z</sub> = 60 × 9,81 = 588,6 N<br>F<sub>w,s,max</sub> = 0,45 × 588,6 = 264,9 N → <b>2,6·10² N</b>'},
+{l:2,p:'3.3',q:'Je trekt met 400 N aan een touw dat 30° met de horizontaal maakt. Hoe groot is de horizontale component?',opts:['3,5·10² N','2,0·10² N','4,6·10² N','4,0·10² N'],
+ h:'De horizontale component ligt áán de hoek.',u:'F<sub>hor</sub> = F · cos(30°) = 400 × 0,866 = 346,4 N → <b>3,5·10² N</b>. (Met sin krijg je de verticale component: 2,0·10² N.)'},
+{l:2,p:'3.3',q:'Een slee met kind (samen 50 kg) staat op een helling van 20°. Hoe groot is de component van de zwaartekracht langs de helling?',opts:['1,7·10² N','4,6·10² N','4,9·10² N','17 N'],
+ h:'F<sub>z,//</sub> = F<sub>z</sub> · sin α. Controle: bij 0° moet het 0 zijn.',u:'F<sub>z</sub> = 50 × 9,81 = 490,5 N<br>F<sub>z,//</sub> = 490,5 × sin(20°) = 167,8 N → <b>1,7·10² N</b>. (Met cos krijg je F<sub>z,⊥</sub> = 4,6·10² N.)'},
+{l:2,p:'3.1',q:'Bij 36 km/h ondervindt een fietser 20 N luchtweerstand. Hoe groot is de luchtweerstand bij 72 km/h (verder alles gelijk)?',opts:['80 N','40 N','160 N','20 N'],
+ h:'In F<sub>w,l</sub> = ½ρC<sub>w</sub>Av² staat v in het kwadraat.',u:'De snelheid wordt 2× zo groot, dus v² wordt 2² = 4× zo groot: 4 × 20 = <b>80 N</b>.'},
+{l:2,p:'3.2',q:'F₁ = 30 N (verticaal) en F₂ = 40 N (horizontaal) staan loodrecht op elkaar. Welke hoek maakt F<sub>res</sub> met F₂?',opts:['37°','53°','41°','45°'],
+ h:'tan α = overstaand / aanliggend. Welke kracht ligt tegenover de hoek?',u:'F₁ ligt tegenover de hoek, F₂ ligt eraan:<br>tan α = 30 / 40 = 0,75 → α = 36,9° → <b>37°</b>. (53° is de hoek met F₁.)'},
+// ---------- LEVEL 4 DIAMANT ----------
+{l:3,p:'3.3',q:'Een blok ligt op een helling. De helling wordt steiler gemaakt. Wat gebeurt er met F<sub>z,//</sub> en met de normaalkracht F<sub>n</sub>?',opts:['F<sub>z,//</sub> groter, F<sub>n</sub> kleiner','Beide groter','Beide kleiner','F<sub>z,//</sub> kleiner, F<sub>n</sub> groter'],
+ h:'F<sub>z,//</sub> = F<sub>z</sub>·sin α en F<sub>n</sub> = F<sub>z,⊥</sub> = F<sub>z</sub>·cos α.',u:'Als α groter wordt, wordt sin α groter en cos α kleiner. Dus <b>F<sub>z,//</sub> groter en F<sub>n</sub> kleiner</b>. F<sub>z</sub> zelf blijft gelijk.'},
+{l:3,p:'3.3',q:'Een hardloper rent een helling van 19,3° op. De component van de zwaartekracht langs de helling is 2,6·10² N. Wat is zijn massa?',opts:['80 kg','76 kg','28 kg','27 kg'],
+ h:'Terugrekenen: F<sub>z</sub> = F<sub>z,//</sub> / sin α, daarna m = F<sub>z</sub> / g.',u:'F<sub>z</sub> = 2,6·10² / sin(19,3°) = 260 / 0,3305 = 786,7 N<br>m = 786,7 / 9,81 = 80,2 → <b>80 kg</b>. (76 kg = tan gebruikt, 28 kg = cos gebruikt, 27 kg = geen hoek gebruikt.)'},
+{l:3,p:'3.2',q:'Een lamp van 20 N hangt stil aan twee touwen. Elk touw maakt 30° met de verticaal (symmetrisch). Hoe groot is de spankracht in één touw?',opts:['12 N','10 N','20 N','8,7 N'],
+ h:'Alleen de verticale delen (F<sub>span</sub>·cos 30°) houden samen de lamp omhoog.',u:'De horizontale delen heffen elkaar op. Verticaal: 2 · F<sub>span</sub> · cos(30°) = 20<br>F<sub>span</sub> = 20 / (2 × 0,866) = 11,5 → <b>12 N</b>. Elk touw trekt dus méér dan de helft van 20 N.'},
+{l:3,p:'3.2',q:'F₁ = 30 N en F₂ = 40 N. De resulterende kracht staat <b>loodrecht op F₁</b>. Hoe groot is F<sub>res</sub>?',opts:['26 N','50 N','10 N','70 N'],
+ h:'Maak een schets: welke zijde is nu de schuine zijde (de langste)?',u:'In de driehoek F₁, F<sub>res</sub>, F₂ zit de rechte hoek tussen F₁ en F<sub>res</sub>, dus F₂ is de schuine zijde:<br>F<sub>res</sub>² = 40² − 30² = 700 → F<sub>res</sub> = 26,5 → <b>26 N</b>. (50 N zou gelden als F₁ ⊥ F₂.)'},
+{l:3,p:'3.3',q:'Een sleeptouw met twee delen trekt een boot met een resulterende kracht van 1000 N. Elk touwdeel maakt 20° met de richting van die kracht. Hoe groot is de spankracht in één touwdeel?',opts:['5,3·10² N','5,0·10² N','1,5·10³ N','4,7·10² N'],
+ h:'Alleen de componenten langs de trekrichting (F<sub>span</sub>·cos 20°) tellen op tot 1000 N.',u:'2 · F<sub>span</sub> · cos(20°) = 1000<br>F<sub>span</sub> = 1000 / (2 × 0,940) = 532 → <b>5,3·10² N</b>. Hoe groter de hoek, hoe groter de spankracht.'},
+{l:3,p:'3.3',q:'Een touw loopt van een vastzittende auto B naar een boom. Auto A trekt in het midden met F<sub>A</sub> = 1,0 kN. Elk touwdeel maakt 70° met de trekrichting van A. Er geldt ½F<sub>A</sub> / F<sub>B</sub> = cos(70°). Hoe groot is de kracht F<sub>B</sub> op auto B?',opts:['1,5 kN','0,17 kN','2,9 kN','0,53 kN'],
+ h:'Schrijf om: F<sub>B</sub> = ½F<sub>A</sub> / cos(70°).',u:'F<sub>B</sub> = 0,50 / cos(70°) = 0,50 / 0,342 = 1,46 → <b>1,5 kN</b>. Auto B wordt harder getrokken dan auto A trekt!'}
+];
+</script>
+<script>
+const $=s=>document.querySelector(s), S=$('#screen'), KEYS='ABCD';
+let st, tmr, ac;
+function beep(f,d,type='sine',v=.15){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain(); o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);
+  o.start(); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d); o.stop(ac.currentTime+d);}catch(e){} }
+const sOk=()=>{beep(660,.12);setTimeout(()=>beep(990,.18),110)}, sBad=()=>beep(160,.35,'sawtooth',.1), sTick=()=>beep(1200,.04,'square',.05);
+function pop(t,c){ const p=$('#pop'); p.textContent=t; p.style.color=c||'#fff'; p.classList.add('show'); setTimeout(()=>p.classList.remove('show'),900); }
+function confetti(n=60){ for(let i=0;i<n;i++){ const e=document.createElement('div'); e.className='confetti';
+  e.textContent=['🎉','⭐','💎','🥇','✨'][i%5]; e.style.left=Math.random()*100+'vw'; e.style.animationDuration=(2+Math.random()*2)+'s';
+  document.body.appendChild(e); setTimeout(()=>e.remove(),4500);} }
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const high=()=>+localStorage.getItem('h3quiz-high')||0;
+
+function intro(){
+  S.innerHTML=`<div class="card"><h1>⚡ Krachten-Quiz H3.1 – 3.3</h1>
+  <p class="m">24 meerkeuzevragen, van makkelijk naar moeilijk. Hoe sneller je goed antwoordt, hoe meer punten!</p>
+  <div class="ladder">${LEVELS.map(L=>`<div class="rung ${L.c}">${L.e} ${L.n}<small>${L.sub}<br>6 vragen · ${L.t} s per vraag<br>${L.pts} punten per vraag</small></div>`).join('')}</div>
+  <ul><li>⏱️ <b>Tijdbonus</b>: tot +50% punten als je snel bent. Tijd op = fout.</li>
+  <li>🔥 <b>Streak</b>: elke goede op rij geeft +10% extra (max +50%).</li>
+  <li>🃏 <b>Jokers</b> (elk 1×): <b>50/50</b> (twee foute weg), <b>+30 s</b> extra tijd, <b>💡 hint</b> (halve punten).</li>
+  <li>🏅 Haal 5 of 6 goed in een level voor de <b>medaille</b> van dat level.</li>
+  <li>⌨️ Antwoorden met <kbd>A</kbd>–<kbd>D</kbd> of <kbd>1</kbd>–<kbd>4</kbd>, verder met <kbd>Enter</kbd>.</li>
+  <li>📝 Houd pen, papier, rekenmachine (op <b>DEG</b>) en Binas klaar. g = 9,81 m s⁻².</li></ul>
+  <p>🏆 Jouw highscore: <b>${high()}</b></p><button class="btn go" id="go">▶ Start de quiz</button></div>`;
+  $('#go').onclick=start;
+}
+function start(){ st={i:0,score:0,streak:0,best:0,good:[0,0,0,0],log:[],jok:{fifty:1,time:1,hint:1},t0:Date.now()}; splash(); }
+function splash(){
+  const L=LEVELS[Q[st.i].l];
+  S.innerHTML=`<div class="card splash"><div class="big">${L.e}</div><h1>Level ${Q[st.i].l+1}: ${L.n}</h1>
+  <p class="m">${L.sub} · ${L.t} seconden per vraag · ${L.pts} punten per vraag</p><button class="btn go" id="go">Ik ben er klaar voor!</button></div>`;
+  $('#go').onclick=ask; beep(440,.15); setTimeout(()=>beep(660,.2),150);
+}
+function ask(){
+  const q=Q[st.i], L=LEVELS[q.l];
+  st.cur={opts:shuffle(q.opts.map((t,k)=>({t,ok:k===0}))),left:L.t,total:L.t,hint:false,done:false};
+  S.innerHTML=`<div class="card"><div class="hud"><span class="pill">${L.e} ${L.n}</span><span class="pill">Vraag ${st.i+1}/${Q.length}</span>
+    <span class="pill">⭐ ${st.score}</span><span class="pill">${st.streak>=2?'🔥 '+st.streak+' op rij':'🔥 0'}</span></div>
+    <div class="prog"><div style="width:${st.i/Q.length*100}%"></div></div></div>
+  <div class="card"><div class="qhead"><div class="timer" id="tm"><svg width="74" height="74"><circle cx="37" cy="37" r="32" stroke="#2c3766" stroke-width="7" fill="none"/>
+    <circle id="ring" cx="37" cy="37" r="32" stroke="#5eead4" stroke-width="7" fill="none" stroke-dasharray="201" stroke-dashoffset="0" stroke-linecap="round"/></svg><b id="tl">${L.t}</b></div>
+    <div><div class="m">§ ${q.p}</div><div class="qtext">${q.q}</div></div></div>
+    <div class="opts">${st.cur.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${KEYS[k]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <div class="jokers"><button class="btn" id="j50" ${st.jok.fifty?'':'disabled'}>✂️ 50/50</button><button class="btn" id="jt" ${st.jok.time?'':'disabled'}>⏳ +30 s</button><button class="btn" id="jh" ${st.jok.hint?'':'disabled'}>💡 Hint</button></div>
+    <div class="fb" id="fb"></div><p><button class="btn go" id="nx" style="display:none">Volgende ▶</button></p></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $('#j50').onclick=()=>{ if(!st.jok.fifty||st.cur.done) return; st.jok.fifty=0; $('#j50').disabled=true;
+    shuffle([...document.querySelectorAll('.opt')].filter(b=>!st.cur.opts[b.dataset.k].ok)).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true;}); };
+  $('#jt').onclick=()=>{ if(!st.jok.time||st.cur.done) return; st.jok.time=0; $('#jt').disabled=true; st.cur.left+=30; st.cur.total+=30; pop('+30 s','#5eead4'); };
+  $('#jh').onclick=()=>{ if(!st.jok.hint||st.cur.done) return; st.jok.hint=0; st.cur.hint=true; $('#jh').disabled=true;
+    const f=$('#fb'); f.className='fb show'; f.innerHTML='💡 '+q.h; };
+  clearInterval(tmr); let last=Date.now();
+  tmr=setInterval(()=>{ const now=Date.now(); st.cur.left-=(now-last)/1000; last=now; const c=st.cur;
+    if(c.left<=0){ c.left=0; draw(); answer(-1); return; }
+    if(Math.ceil(c.left)!==+$('#tl').textContent){ if(c.left<=5) sTick(); }
+    draw(); },100);
+}
+function draw(){ const c=st.cur; $('#tl').textContent=Math.ceil(c.left);
+  $('#ring').style.strokeDashoffset=201*(1-c.left/c.total); $('#ring').style.stroke=c.left<=5?'#ef4444':c.left<=c.total/3?'#facc15':'#5eead4';
+  $('#tm').classList.toggle('low',c.left<=5); }
+function answer(k){
+  const c=st.cur; if(c.done) return; c.done=true; clearInterval(tmr);
+  const q=Q[st.i], L=LEVELS[q.l], ok=k>=0&&c.opts[k].ok, btns=[...document.querySelectorAll('.opt')];
+  btns.forEach((b,j)=>{ b.disabled=true; if(c.opts[j].ok) b.classList.add('ok'); else if(j===k) b.classList.add('bad'); });
+  document.querySelectorAll('.jokers .btn').forEach(b=>b.disabled=true);
+  let pts=0;
+  if(ok){ st.streak++; st.best=Math.max(st.best,st.streak); st.good[q.l]++;
+    pts=Math.round(L.pts*(1+.5*c.left/c.total)*(1+.1*Math.min(st.streak-1,5))*(c.hint?.5:1)); st.score+=pts; sOk();
+    pop(st.streak>=3?`🔥 ${st.streak} op rij! +${pts}`:`+${pts}`,'#22c55e'); }
+  else { st.streak=0; sBad(); pop(k<0?'⏰ Tijd op!':'✗','#ef4444'); }
+  st.log.push({q,ok,timeout:k<0});
+  const f=$('#fb'); f.className='fb show '+(ok?'ok':'bad');
+  f.innerHTML=(ok?`✅ <b>Goed!</b> +${pts} punten${c.hint?' (hint: halve punten)':''}`:(k<0?'⏰ <b>Tijd op.</b>':'❌ <b>Helaas.</b>')+` Het juiste antwoord is <b>${q.opts[0]}</b>.`)+`<br><br><b>Uitwerking:</b><br>${q.u}`;
+  const nx=$('#nx'); nx.style.display='inline-block'; nx.textContent=st.i===Q.length-1?'Bekijk resultaat 🏁':'Volgende ▶'; nx.onclick=next; nx.focus();
+}
+function next(){ st.i++; if(st.i>=Q.length) return result(); (Q[st.i].l!==Q[st.i-1].l)?levelDone(Q[st.i-1].l):ask(); }
+function levelDone(l){
+  const L=LEVELS[l], g=st.good[l], medal=g>=5;
+  S.innerHTML=`<div class="card splash"><div class="big">${medal?L.e:'🙂'}</div><h1>Level ${l+1} klaar: ${g}/6 goed</h1>
+  <p>${medal?`Je verdient de <b>${['bronzen','zilveren','gouden','diamanten'][l]} medaille</b>!`:'Nog geen medaille: daarvoor heb je 5 van de 6 goed nodig. Lees de uitwerkingen nog eens na.'}</p>
+  <p class="m">Score tot nu toe: ⭐ ${st.score}</p><button class="btn go" id="go">Door naar level ${l+2} ▶</button></div>`;
+  if(medal){ confetti(30); sOk(); } $('#go').onclick=splash;
+}
+function result(){
+  clearInterval(tmr);
+  const n=st.good.reduce((a,b)=>a+b,0), cijfer=Math.round((1+9*n/Q.length)*10)/10, hi=high(), rec=st.score>hi;
+  if(rec) localStorage.setItem('h3quiz-high',st.score);
+  const secs=Math.round((Date.now()-st.t0)/1000), wrong=st.log.filter(x=>!x.ok);
+  if(window.Track) Track.attempt({test:'quiz-h3-1-3',score:st.score,grade:cijfer,correct:n,total:Q.length,duration:secs,details:{perLevel:LEVELS.map((L,l)=>({level:L.n,correct:st.good[l],of:6})),bestStreak:st.best,jokersUsed:Object.entries(st.jok).filter(([k,v])=>!v).map(([k])=>k),wrong:wrong.map(w=>({nr:Q.indexOf(w.q)+1,level:LEVELS[w.q.l].n,timeout:!!w.timeout,q:w.q.q.replace(/<[^>]+>/g,'').slice(0,140)}))}});
+  S.innerHTML=`<div class="card splash"><h1>🏁 Klaar!</h1><div class="m">Jouw cijfer</div><div class="grade">${cijfer.toFixed(1).replace('.',',')}</div>
+  <p>${n} van ${Q.length} goed · ⭐ <b>${st.score}</b> punten${rec?' · 🏆 <b>NIEUWE HIGHSCORE!</b>':` · highscore ${hi}`} · langste streak 🔥 ${st.best} · tijd ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
+  <div class="medals">${LEVELS.map((L,l)=>st.good[l]>=5?L.e:'▫️').join(' ')}</div>
+  <table style="margin-top:14px"><tr><th>Level</th><th>Goed</th></tr>${LEVELS.map((L,l)=>`<tr><td>${L.e} ${L.n} – ${L.sub}</td><td>${st.good[l]}/6</td></tr>`).join('')}</table>
+  <p>${cijfer>=8?'🌟 Uitstekend, jij bent klaar voor de toets!':cijfer>=5.5?'👍 Voldoende! Bekijk hieronder wat er misging.':'💪 Nog even oefenen: lees de uitwerkingen hieronder en probeer opnieuw.'}</p>
+  <button class="btn go" id="again">🔁 Nog een keer</button></div>
+  ${wrong.length?`<div class="card"><h2>📝 Nakijken: ${wrong.length} vraag/vragen fout</h2>${wrong.map(w=>`<div class="fb bad show"><b>${LEVELS[w.q.l].e} ${w.q.q}</b>${w.timeout?' <i>(tijd op)</i>':''}<br>Juist: <b>${w.q.opts[0]}</b><br>${w.q.u}</div>`).join('')}</div>`:'<div class="card splash"><h2>💎 Foutloos!</h2></div>'}`;
+  $('#again').onclick=start; if(cijfer>=5.5) confetti(rec?120:60);
+}
+document.addEventListener('keydown',e=>{
+  if(!st) return; const k='ABCD1234'.indexOf(e.key.toUpperCase());
+  if(k>=0&&st.cur&&!st.cur.done&&document.querySelector('.opt')){ const b=document.querySelectorAll('.opt')[k%4]; if(b&&!b.disabled) b.click(); }
+  else if(e.key==='Enter'){ const n=$('#nx')||$('#go'); if(n&&n.style.display!=='none'){ e.preventDefault(); n.click(); } }
+});
+intro();
+</script>
+</body></html>
