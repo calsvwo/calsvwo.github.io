@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H4 Zouten en zoutoplossingen – VWO 4 Scheikunde</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pcard{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid #334155;border-radius:18px;padding:18px;transition:transform .15s,border-color .15s}
+  .pcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .pcard .ico{font-size:2.4rem}.pcard b{display:block;font-size:1.15rem;margin:6px 0}
+  .pbar{height:10px;background:#334155;border-radius:99px;overflow:hidden;margin:8px 0}.pbar div{height:100%;background:linear-gradient(90deg,var(--accent),var(--good))}
+  .grades{display:flex;gap:8px;flex-wrap:wrap;font-size:.85rem}.grades span{background:var(--panel2);border-radius:99px;padding:3px 10px}
+  .wall{display:flex;flex-wrap:wrap;gap:8px}.wall span{background:var(--panel);border:1px solid #334155;border-radius:12px;padding:6px 10px;font-size:.85rem}
+  .wall span.off{opacity:.3;filter:grayscale(1)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">🧪 H4 <span>Zouten en zoutoplossingen</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Scheikunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H4</a></span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h1>Scheikunde H4 – Zouten en zoutoplossingen 🧪</h1>
+    <p>2 paragrafen, elk met <b>uitleg</b>, <b>interactieve onderdelen</b>, <b>rekenvoorbeelden stap voor stap</b> en twee oefentoetsen: <b>🟢 Toets A (normaal)</b> en <b>🔥 Toets B (moeilijk)</b>.</p>
+    <p>Alles levert <b>XP</b> op: stijg in level en verzamel alle badges. Je voortgang wordt op dit apparaat bewaard.</p>
+  </div>
+  <h2>📚 Paragrafen</h2>
+  <div class="grid" id="pars"></div>
+  <h2>🏅 Badges</h2>
+  <div class="wall" id="wall"></div>
+  
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const S=Game.S, g=t=>S.tests[t]?S.tests[t].best.toFixed(1).replace('.',','):'–';
+  document.getElementById('pars').innerHTML=Object.entries(Game.PARS).map(([p,[e,t]])=>{
+    const tot=S.totals[p], done=tot?tot.ids.filter(id=>S.done[id]).length:0, pct=tot&&tot.total?Math.round(done/tot.total*100):0;
+    return `<a class="pcard" href="p${p}.html"><div class="ico">${e}</div><b>${t}</b>
+      <div class="pbar"><div style="width:${pct}%"></div></div>
+      <div class="small">${tot?`${done}/${tot.total} onderdelen gedaan`:'Nog niet geopend'}${S.badges['b'+p]?' · ✅':''}</div>
+      <div class="grades"><span>🟢 A: ${g(p+'a')}</span><span>🔥 B: ${g(p+'b')}</span></div></a>`;}).join('');
+  document.getElementById('wall').innerHTML=Object.entries(Game.BADGES).map(([k,[e,t]])=>`<span class="${S.badges[k]?'':'off'}">${e} ${t}</span>`).join('');
+});
+</script>
+</body>
+</html>

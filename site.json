@@ -11,7 +11,16 @@
         ] }
       ] },
       { "id": "wiskunde", "name": "Wiskunde", "emoji": "📐", "desc": "", "teas": [] },
-      { "id": "scheikunde", "name": "Scheikunde", "emoji": "🧪", "desc": "", "teas": [] }
+      { "id": "scheikunde", "name": "Scheikunde", "emoji": "🧪", "desc": "Stoffen, bindingen, zouten en rekenen met mol", "teas": [
+        { "id": "tea2", "name": "TEA 2", "chapters": [
+          { "id": "h3", "name": "Hoofdstuk 3 – Moleculaire stoffen", "emoji": "💧",
+            "desc": "Indeling van stoffen, atoombinding, vanderwaalsbinding en waterstofbruggen, oplossen en molair volume. Met labs, rekenvoorbeelden en 10 oefentoetsen.",
+            "added": "2026-11-30" },
+          { "id": "h4", "name": "Hoofdstuk 4 – Zouten en zoutoplossingen", "emoji": "🧂",
+            "desc": "Formules en namen van zouten, zouten in water, oplos- en indampvergelijkingen (4.1–4.2). Met rekenvoorbeelden en 4 oefentoetsen.",
+            "added": "2026-11-30" }
+        ] }
+      ] }
     ] }
   ]
 }
