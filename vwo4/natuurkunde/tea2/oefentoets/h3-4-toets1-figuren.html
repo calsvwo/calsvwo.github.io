@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newton-Figurenquiz H3.4 · Van Brons tot Diamant</title>
+<style>
+:root{--bg:#0b1020;--p:#161d36;--p2:#1f2849;--t:#e8ecff;--m:#9aa5cf;--a:#5eead4;--g:#22c55e;--r:#ef4444;--y:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 20% 0,#24306b,#0b1020 60%);color:var(--t);min-height:100vh}
+.wrap{max-width:860px;margin:auto;padding:18px}
+.card{background:var(--p);border:1px solid #2c3766;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 10px 30px #0006}
+h1{margin:.2em 0;font-size:2rem}.m{color:var(--m)}
+.btn{background:var(--p2);color:var(--t);border:1px solid #3b4780;border-radius:12px;padding:10px 16px;font-size:1rem;cursor:pointer}
+.btn:hover{border-color:var(--a)}.btn.go{background:linear-gradient(90deg,#14b8a6,#6366f1);border:none;font-weight:800;font-size:1.1rem;padding:12px 24px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.rung{border-radius:14px;padding:12px;text-align:center;font-weight:700;border:2px solid #fff2}
+.rung small{display:block;font-weight:400;color:#fffc;margin-top:4px}
+.L1{background:linear-gradient(135deg,#7c4a1e,#b87333)}.L2{background:linear-gradient(135deg,#6b7280,#cbd5e1);color:#111}.L2 small{color:#222}
+.L3{background:linear-gradient(135deg,#a16207,#facc15);color:#111}.L3 small{color:#222}.L4{background:linear-gradient(135deg,#0e7490,#a5f3fc);color:#062}.L4 small{color:#033}
+.hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-weight:700}
+.hud .pill{background:var(--p2);border-radius:99px;padding:6px 12px}
+.prog{height:8px;background:#2c3766;border-radius:99px;overflow:hidden;margin-top:10px}.prog div{height:100%;background:var(--a);transition:width .4s}
+.qhead{display:flex;gap:16px;align-items:center}
+.timer{position:relative;width:74px;height:74px;flex:none}.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.timer b{font-size:1.15rem}
+.qtext{font-size:1.15rem;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--p2);border:2px solid #3b4780;border-radius:14px;padding:12px 14px;color:var(--t);font-size:1rem;cursor:pointer;transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--a)}
+.opt .k{background:#0b1020;border-radius:8px;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.ok{background:#14532d;border-color:var(--g)}.opt.bad{background:#5b1414;border-color:var(--r)}.opt.gone{visibility:hidden}
+.jokers{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;padding:14px;border-radius:12px;display:none;line-height:1.55}.fb.show{display:block}
+.fb.ok{background:#0f2e1c;border-left:5px solid var(--g)}.fb.bad{background:#2e0f0f;border-left:5px solid var(--r)}
+.splash{text-align:center;padding:40px 20px}.splash .big{font-size:4rem}
+.medals{font-size:2.4rem;letter-spacing:6px}.grade{font-size:4.5rem;font-weight:900;color:var(--y)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #2c3766;padding:6px;text-align:left}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.5);font-size:2.4rem;font-weight:900;opacity:0;pointer-events:none;transition:all .5s;z-index:9;text-shadow:0 4px 20px #000}
+.pop.show{opacity:1;transform:translate(-50%,-80%) scale(1)}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;animation:fall linear forwards;z-index:8;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.en{color:var(--m);font-size:.9rem;font-style:italic;margin-top:6px}
+.btn.sol{margin-top:12px;padding:6px 12px;font-size:.95rem}.solu{margin-top:10px;padding-top:10px;border-top:1px dashed #3b4780}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}.nav .btn{padding:6px 12px;font-size:.9rem}.nav .btn.on{border-color:var(--a);background:#134e4a}
+.fig{margin:12px 0 0;max-width:100%}.fg{width:100%;max-width:560px;height:auto;display:block;background:#0f1530;border-radius:12px;border:1px solid #2c3766}.fnote{color:var(--y);font-size:.9rem;margin-top:6px;font-weight:700}
+.qhead{align-items:flex-start!important}
+kbd{background:#2c3766;border-radius:4px;padding:0 6px}
+</style></head><body><div class="wrap">
+<a href="index.html" style="display:inline-block;margin:6px 0 0;color:#9aa5cf;text-decoration:none;font-weight:700">← Alle oefentoetsen</a>
+<div class="nav" id="nav"></div>
+<div id="screen"></div>
+</div><div class="pop" id="pop"></div>
+<script>
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+// ---------- tekenhulpjes voor de figuren (SVG) ----------
+const C={t:'#e8ecff',m:'#9aa5cf',g:'#2c3766',a:'#5eead4',r:'#f87171',b:'#60a5fa',y:'#facc15',o:'#fb923c',v:'#c084fc',k:'#cbd5e1'};
+function sub(s){return String(s).replace(/_\{(.*?)\}/g,'<tspan dy="4" font-size="11">$1</tspan><tspan dy="-4"> </tspan>');}
+function T(x,y,s,c=C.t,sz=15,an='start',fw=700){return `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" text-anchor="${an}" font-weight="${fw}" font-family="system-ui,sans-serif">${sub(s)}</text>`;}
+function L(x1,y1,x2,y2,c=C.m,w=2,dash='6 5'){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;}
+function A(x1,y1,x2,y2,c=C.a,lab='',dx=8,dy=-6,w=3.5){const a=Math.atan2(y2-y1,x2-x1),h=13,
+  p=[[x2,y2],[x2-h*Math.cos(a-.42),y2-h*Math.sin(a-.42)],[x2-h*Math.cos(a+.42),y2-h*Math.sin(a+.42)]],bx=x2-h*.8*Math.cos(a),by=y2-h*.8*Math.sin(a);
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${c}"/>`+(lab?T(x2+dx,y2+dy,lab,c):'');}
+function D(x,y,r=5,c=C.t){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;}
+function G(x,y,cols,rows,s=36){let o='';for(let i=0;i<=cols;i++)o+=`<line x1="${x+i*s}" y1="${y}" x2="${x+i*s}" y2="${y+rows*s}" stroke="${C.g}" stroke-width="1"/>`;
+  for(let j=0;j<=rows;j++)o+=`<line x1="${x}" y1="${y+j*s}" x2="${x+cols*s}" y2="${y+j*s}" stroke="${C.g}" stroke-width="1"/>`;return o;}
+function R(x,y,w,h,c=C.o,txt=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}" fill-opacity=".85"/>`+(txt?T(x+w/2,h>50?y+18:y+h/2+5,txt,'#111',13,'middle'):'');}
+function F(w,h,inner,note=''){return `<svg viewBox="0 0 ${w} ${h}" class="fg" role="img">${inner}</svg>`+(note?`<div class="fnote">${note}</div>`:'');}
+// helling: begint links onder in (x0,y0), lengte len, hoek deg; u = omhoog langs helling, n = loodrecht van de helling af
+function SL(x0,y0,len,deg,lab=true){const r=deg*Math.PI/180,cx=Math.cos(r),sy=Math.sin(r),x1=x0+len*cx,y1=y0-len*sy;
+  let s=`<polygon points="${x0},${y0} ${x1},${y0} ${x1},${y1}" fill="#1f2849" stroke="${C.k}" stroke-width="2"/>`;
+  if(lab){const ar=46;s+=`<path d="M${x0+ar},${y0} A${ar},${ar} 0 0 0 ${x0+ar*cx},${y0-ar*sy}" fill="none" stroke="${C.y}" stroke-width="2"/>`+T(x0+ar+6,y0-8,lab===true?deg+'°':lab,C.y,14);}
+  return {s,u:[cx,-sy],n:[-sy,-cx],p:t=>[x0+t*len*cx,y0-t*len*sy],r};}
+// blok op helling met onderkant-midden op punt p
+function BL(p,deg,w=64,h=40,c=C.o){return `<g transform="translate(${p[0]},${p[1]}) rotate(${-deg})"><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="4" fill="${c}" fill-opacity=".85"/></g>`;}
+// grafiek: pts in (t,v); x0,y0 = oorsprong in px; sx,sy = px per eenheid
+function GR(pts,tmax,vmax,dt,dv,xl,yl,x0=60,y0=200,sx=24,sy=16){let o=`<line x1="${x0}" y1="${y0}" x2="${x0+tmax*sx+14}" y2="${y0}" stroke="${C.k}" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0-vmax*sy-14}" stroke="${C.k}" stroke-width="2"/>`;
+  for(let t=dt;t<=tmax;t+=dt)o+=`<line x1="${x0+t*sx}" y1="${y0}" x2="${x0+t*sx}" y2="${y0-vmax*sy}" stroke="${C.g}"/>`+T(x0+t*sx,y0+18,t,C.m,12,'middle',400);
+  for(let v=dv;v<=vmax;v+=dv)o+=`<line x1="${x0}" y1="${y0-v*sy}" x2="${x0+tmax*sx}" y2="${y0-v*sy}" stroke="${C.g}"/>`+T(x0-8,y0-v*sy+4,v,C.m,12,'end',400);
+  o+=`<polyline points="${pts.map(([t,v])=>(x0+t*sx)+','+(y0-v*sy)).join(' ')}" fill="none" stroke="${C.a}" stroke-width="3.5"/>`;
+  return o+T(x0+tmax*sx+6,y0+34,xl,C.t,13,'end')+T(x0-6,y0-vmax*sy-22,yl,C.t,13,'start');}
+const LEVELS=[
+ {n:'Brons',c:'L1',e:'🥉',pts:100,sub:'Figuren aflezen'},
+ {n:'Zilver',c:'L2',e:'🥈',pts:200,sub:'Ontbinden in hokjes'},
+ {n:'Goud',c:'L3',e:'🥇',pts:300,sub:'Hellingen in beeld'},
+ {n:'Diamant',c:'L4',e:'💎',pts:400,sub:'Drie krachten construeren'}];
+const figSled=F(360,215,G(38,20,8,5)+R(70,164,80,24,C.o)+D(110,164)+A(110,164,254,56,C.a,'F_{trek}',6,0)+T(330,212,'→ bewegingsrichting',C.m,12,'end',400),'Krachtenschaal: 1 hokje ≙ 100 N');
+const figDoll=(c)=>F(c?420:380,c?330:290,(c?G(38,20,10,8):G(38,20,9,7))+(()=>{const x=c?218:146,y=164;return D(x,y,7,C.y)+A(x,y,x+144,y,C.a,'F_{A}',6,-8)+A(x,y,x,y-108,C.b,'F_{B}',8,6)
+ +(c?A(x,y,x-144,y+108,C.v,'1',-18,6)+A(x,y,x+144,y-108,C.v,'2',6,0)+A(x,y,x-144,y-108,C.v,'3',-18,0)+A(x,y,x-108,y+144,C.v,'4',-18,10):'');})(),'Krachtenschaal: 1 hokje ≙ 20 N');
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const Q=[
+// ---------- LEVEL 1 BRONS ----------
+{l:0,p:'3.4 · figuur aflezen',q:'Je duwt een kast over de vloer. De kast schuift met <b>constante snelheid</b>. Hoe groot is de schuifwrijvingskracht op de kast?',
+ en:'You push a cupboard across the floor at constant speed. How big is the sliding friction force on it?',
+ img:F(400,180,G(20,20,10,4)+R(160,56,80,72,C.o,'kast')+D(200,92)+A(200,92,308,92,C.b,'F_{duw}',6,-8),'Krachtenschaal: 1 hokje ≙ 40 N'),
+ opts:['120 N','3,0 N','40 N','0 N'],
+ h:'Tel de hokjes van de pijl en gebruik de krachtenschaal. Constante snelheid → omklappen.',
+ u:'F<sub>duw</sub> is 3 hokjes → 3 × 40 = 120 N.<br>Constante snelheid → F<sub>res</sub> = 0 → F<sub>w,s</sub> = F<sub>duw</sub> = <b>120 N</b> (zelfde lengte, tegengestelde richting).'},
+{l:0,p:'3.4 · eerste wet',q:'In welke figuur kan het voorwerp met constante snelheid rechtdoor bewegen?',
+ en:'In which figure can the object move straight on at constant speed?',
+ img:F(630,175,[[[60,0],[-40,0]],[[0,-50],[0,50],[50,0],[-30,0]],[[0,-50],[0,50],[45,0],[-45,0]],[[0,-60],[0,40]]].map((fs,i)=>{const ox=i*157+8,cx=ox+72,cy=88;
+  return `<rect x="${ox}" y="8" width="146" height="160" rx="10" fill="none" stroke="${C.g}" stroke-width="2"/>`+T(ox+10,30,'Figuur '+(i+1),C.m,13)+D(cx,cy,7,C.o)+fs.map(([dx,dy])=>A(cx,cy,cx+dx,cy+dy,C.a)).join('');}).join('')),
+ opts:['Figuur 3','Figuur 1','Figuur 2','Figuur 4'],
+ h:'Constante snelheid ↔ F<sub>res</sub> = 0: horizontaal én verticaal moeten de pijlen elkaar opheffen.',
+ u:'Alleen in <b>figuur 3</b> zijn de pijlen in elke richting even lang en tegengesteld: F<sub>res,hor</sub> = 0 en F<sub>res,vert</sub> = 0.<br>In 1 en 2 is er horizontaal een resultante, in 4 verticaal.'},
+{l:0,p:'3.4 · vgl. opgave 28',q:'Een parachutist valt met constante snelheid. De pijl van de zwaartekracht is getekend. Hoe groot is de massa van de parachutist (met parachute)?',
+ en:'A parachutist falls at constant speed. The gravity arrow is drawn. What is the mass of the parachutist (with parachute)?',
+ img:F(280,250,G(30,20,6,6)+`<path d="M90,44 Q138,-4 186,44 Z" fill="${C.v}" fill-opacity=".8"/>`+L(90,44,138,56,C.k,1.5,'')+L(186,44,138,56,C.k,1.5,'')+D(138,56,7,C.o)+A(138,56,138,236,C.r,'F_{z}',8,-20),'Krachtenschaal: 1 hokje ≙ 150 N'),
+ opts:['76 kg','7,6 kg','750 kg','7,4·10³ kg'],
+ h:'F<sub>z</sub> = aantal hokjes × 150 N. Daarna m = F<sub>z</sub> / g.',
+ u:'F<sub>z</sub> = 5 hokjes × 150 = 750 N.<br>m = F<sub>z</sub> / g = 750 / 9,81 = 76,5 → <b>76 kg</b>.<br>(Bij constante snelheid is F<sub>w,lucht</sub> ook 750 N, omhoog.)'},
+{l:0,p:'3.4 · verticaal in rust',q:'Een lamp hangt stil aan een draad. De spankracht is getekend. Hoe groot is de massa van de lamp?',
+ en:'A lamp hangs still from a wire. The tension force is drawn. What is the mass of the lamp?',
+ img:F(260,250,`<rect x="20" y="6" width="220" height="10" fill="${C.k}"/>`+G(30,20,5,6)+L(120,16,120,200,C.k,2,'')+`<circle cx="120" cy="212" r="14" fill="${C.y}"/>`+D(120,200)+A(120,200,120,74,C.a,'F_{span}',8,10),'Krachtenschaal: 1 hokje ≙ 2,0 N'),
+ opts:['0,71 kg','7,0 kg','0,36 kg','69 kg'],
+ h:'Let op: de pijl is 3½ hokje lang.',
+ u:'F<sub>span</sub> = 3,5 hokje × 2,0 = 7,0 N.<br>In rust: F<sub>z</sub> = F<sub>span</sub> = 7,0 N → m = 7,0 / 9,81 = <b>0,71 kg</b>.'},
+{l:0,p:'3.4 · vgl. voorbeeld 10',q:'Een auto rijdt met constante snelheid. De voortstuwende kracht en de luchtweerstandskracht zijn getekend. Hoe groot is de rolweerstandskracht?',
+ en:'A car drives at constant speed. The driving force and the air resistance are drawn. How big is the rolling resistance force?',
+ img:F(470,180,G(20,20,12,4)+R(180,52,90,62,C.b,'auto')+D(225,92)+A(225,92,405,92,C.a,'F_{voort}',-40,-14)+A(225,92,153,92,C.r,'F_{w,lucht}',-40,-14),'Krachtenschaal: 1 hokje ≙ 200 N'),
+ opts:['600 N','1,4·10³ N','1,0·10³ N','0 N'],
+ h:'F<sub>voort</sub> = F<sub>w,lucht</sub> + F<sub>w,rol</sub>.',
+ u:'F<sub>voort</sub> = 5 hokjes = 1000 N; F<sub>w,lucht</sub> = 2 hokjes = 400 N.<br>F<sub>res</sub> = 0: 1000 − 400 − F<sub>w,rol</sub> = 0 → F<sub>w,rol</sub> = <b>600 N</b> (3 hokjes naar links).'},
+{l:0,p:'3.4 · (v,t)-diagram',q:'Het (v,t)-diagram hoort bij een fietser op een rechte weg. In welk tijdsinterval is de resulterende kracht op de fietser 0 N?',
+ en:'The velocity-time graph belongs to a cyclist on a straight road. In which time interval is the resultant force 0 N?',
+ img:F(440,240,GR([[0,0],[4,12],[10,12],[14,0]],14,14,2,2,'t (s)','v (m s⁻¹)',60,200,24,12)),
+ opts:['4 – 10 s','0 – 4 s','10 – 14 s','0 – 14 s'],
+ h:'F<sub>res</sub> = 0 ↔ v constant. Waar loopt de grafiek horizontaal?',
+ u:'Van 4 tot 10 s is de snelheid constant (12 m s⁻¹), dus F<sub>res</sub> = 0 N: <b>4 – 10 s</b>.<br>Van 0–4 s versnelt hij (F<sub>res</sub> naar voren), van 10–14 s remt hij (F<sub>res</sub> naar achteren).'},
+// ---------- LEVEL 2 ZILVER ----------
+{l:1,p:'3.4 · vgl. opgave 27',q:'Je trekt een slee met constante snelheid over een horizontale weg. Hoe groot is de totale weerstandskracht op de slee?',
+ en:'You pull a sled at constant speed over a horizontal road. How big is the total resistance force on the sled?',
+ img:figSled,
+ opts:['400 N','300 N','500 N','700 N'],
+ h:'Ontbind F<sub>trek</sub> in een horizontaal en een verticaal deel: tel de hokjes naar rechts en omhoog.',
+ u:'F<sub>trek</sub> gaat 4 hokjes naar rechts en 3 omhoog. Horizontale component = 4 × 100 = 400 N.<br>Horizontaal F<sub>res</sub> = 0 → F<sub>w</sub> = <b>400 N</b>.<br>(F<sub>trek</sub> zelf is 5 hokjes = 500 N, want √(4² + 3²) = 5.)'},
+{l:1,p:'3.4 · vgl. opgave 26',q:'Dezelfde slee als in de vorige vraag heeft een massa van 100 kg. Hoe groot is de normaalkracht op de slee?',
+ en:'The same sled as in the previous question has a mass of 100 kg. How big is the normal force on it?',
+ img:figSled,
+ opts:['6,8·10² N','9,8·10² N','1,3·10³ N','5,8·10² N'],
+ h:'Het touw tilt de slee een beetje op. Verticale component = 3 hokjes.',
+ u:'F<sub>z</sub> = 100 × 9,81 = 981 N. Verticale component F<sub>trek,y</sub> = 3 × 100 = 300 N.<br>Verticaal: F<sub>n</sub> + F<sub>trek,y</sub> − F<sub>z</sub> = 0 → F<sub>n</sub> = 981 − 300 = 681 N → <b>6,8·10² N</b>.'},
+{l:1,p:'3.4 · vgl. opgave 28c',q:'Het (v,t)-diagram hoort bij een parachutist (80 kg). Op t = 12 s gaat de parachute open. Hoe groot is de luchtweerstandskracht op t = 17 s?',
+ en:'The graph belongs to an 80 kg parachutist. At t = 12 s the parachute opens. How big is the air resistance at t = 17 s?',
+ img:F(450,250,GR([[0,0],[2,18],[4,32],[6,42],[8,48],[10,50],[12,50],[12.5,30],[13,17],[14,8],[15,5],[20,5]],20,60,2,10,'t (s)','v (m s⁻¹)',60,210,18,3)),
+ opts:['7,8·10² N','78 N','0 N','Kleiner dan 7,8·10² N, want de snelheid is kleiner'],
+ h:'Wat doet de snelheid op t = 17 s?',
+ u:'Op t = 17 s is v constant (5 m s⁻¹) → F<sub>res</sub> = 0 → F<sub>w,lucht</sub> = F<sub>z</sub> = 80 × 9,81 = 785 N → <b>7,8·10² N</b>.<br>Precies even groot als bij t = 10 s: bij élke constante snelheid is F<sub>w</sub> = F<sub>z</sub>.'},
+{l:1,p:'3.4 · vgl. opgave 31',q:'Drie kinderen trekken aan een knuffel die stil ligt. De krachten F<sub>A</sub> en F<sub>B</sub> zijn getekend. Hoe groot is de kracht van het derde kind?',
+ en:'Three children pull a cuddly toy that lies still. F_A and F_B are drawn. How big is the third child’s force?',
+ img:figDoll(false),
+ opts:['100 N','140 N','20 N','5,0 N'],
+ h:'Maak het parallellogram (hier een rechthoek) en meet de diagonaal: 4 bij 3 hokjes.',
+ u:'F<sub>A</sub> = 4 hokjes = 80 N, F<sub>B</sub> = 3 hokjes = 60 N.<br>Diagonaal: √(4² + 3²) = 5 hokjes → 5 × 20 = <b>100 N</b>. Het derde kind trekt even hard, in tegengestelde richting.'},
+{l:1,p:'3.4 · samenstellen en omklappen',q:'Dezelfde knuffel. Welke paarse pijl is de kracht van het derde kind?',
+ en:'Same toy. Which purple arrow is the third child’s force?',
+ img:figDoll(true),
+ opts:['Pijl 1','Pijl 2','Pijl 3','Pijl 4'],
+ h:'Eerst F<sub>A</sub> en F<sub>B</sub> samenstellen, dan de resultante omklappen.',
+ u:'F<sub>AB</sub> wijst 4 hokjes naar rechts en 3 omhoog (dat is pijl 2!). Omklappen: 4 naar links en 3 omlaag → <b>pijl 1</b>.<br>Pijl 4 heeft de verkeerde verhouding (3 links, 4 omlaag).'},
+{l:1,p:'3.4 · drie krachten',q:'Een lamp met F<sub>z</sub> = 40 N hangt stil aan knoop P. Het ene touw loopt horizontaal naar de muur, het andere onder 45° naar het plafond. Hoe groot is de spankracht in het schuine touw?',
+ en:'A lamp with weight 40 N hangs still from knot P. One rope runs horizontally to the wall, the other at 45° to the ceiling. How big is the tension in the slanted rope?',
+ img:F(400,265,`<rect x="6" y="6" width="388" height="12" fill="${C.k}"/><rect x="6" y="6" width="12" height="250" fill="${C.k}"/>`+L(18,180,200,180,C.k,3,'')+L(200,180,362,18,C.k,3,'')+L(200,180,300,180,C.m,1.5)
+  +`<path d="M240,180 A40,40 0 0 0 228.3,151.7" fill="none" stroke="${C.y}" stroke-width="2"/>`+T(246,166,'45°',C.y,14)+L(200,180,200,220,C.k,2,'')+`<circle cx="200" cy="232" r="13" fill="${C.y}"/>`+D(200,180,5)+T(184,172,'P',C.t,15)),
+ opts:['57 N','40 N','28 N','80 N'],
+ h:'Alleen het schuine touw kan omhoog trekken: zijn verticale component moet 40 N zijn.',
+ u:'Verticaal: F<sub>span,schuin</sub> · sin 45° = F<sub>z</sub> → F<sub>span</sub> = 40 / 0,707 = <b>57 N</b>.<br>(Horizontaal: F<sub>span,hor</sub> = 57 × cos 45° = 40 N.)'},
+// ---------- LEVEL 3 GOUD ----------
+...(()=>{
+const AV=(c,v,k,col,lab,dx,dy)=>A(c[0],c[1],c[0]+v[0]*k,c[1]+v[1]*k,col,lab,dx,dy);
+const s30=SL(40,260,380,30), p30=s30.p(.55), c30=[p30[0]+s30.n[0]*20,p30[1]+s30.n[1]*20];
+const slope30=(extra,grid)=>F(440,300,(grid?G(c30[0]-180,c30[1]-108,11,7):'')+s30.s+BL(p30,30)+D(c30[0],c30[1])+extra);
+const s15=SL(40,250,390,15), p15=s15.p(.5), c15=[p15[0]+s15.n[0]*20,p15[1]+s15.n[1]*20];
+const sh=SL(40,230,380,14.48,false), ph=sh.p(.5);
+const s31=SL(40,184,209.9,30.96,false), p31=s31.p(.5);
+const s37=SL(40,280,400,36.87,'37°'), p37=s37.p(.55), c37=[p37[0]+s37.n[0]*20,p37[1]+s37.n[1]*20];
+return [
+{l:2,p:'3.4 · vgl. voorbeeld 11',q:'Een blok staat stil op een helling van 30°. De zwaartekracht is getekend. Hoe groot is de schuifwrijvingskracht op het blok?',
+ en:'A block stands still on a 30° slope. Gravity is drawn. How big is the static friction force on the block?',
+ img:slope30(A(c30[0],c30[1],c30[0],c30[1]+144,C.r,'F_{z}',8,-10),true)+'<div class="fnote">Krachtenschaal: 1 hokje ≙ 25 N</div>',
+ opts:['50 N','87 N','100 N','58 N'],
+ h:'F<sub>z</sub> = 4 hokjes. F<sub>w,s</sub> = F<sub>z,//</sub> = F<sub>z</sub> · sin 30°.',
+ u:'F<sub>z</sub> = 4 × 25 = 100 N.<br>F<sub>z,//</sub> = 100 × sin 30° = 50 N. In rust → F<sub>w,s</sub> = F<sub>z,//</sub> = <b>50 N</b>, omhoog langs de helling.<br>87 N is F<sub>z,⊥</sub> (cos).'},
+{l:2,p:'3.4 · eerste wet op een helling',q:'Hetzelfde blok op de helling. Welke paarse pijl geeft de <b>richting</b> van de normaalkracht?',
+ en:'Same block on the slope. Which purple arrow shows the direction of the normal force?',
+ img:slope30(AV(c30,s30.n,95,C.v,'1',6,0)+AV(c30,[0,-1],95,C.v,'2',6,4)+AV(c30,s30.u,100,C.v,'3',4,-4)+AV(c30,[-s30.n[0],-s30.n[1]],95,C.v,'4',6,10),false),
+ opts:['Pijl 1','Pijl 2','Pijl 3','Pijl 4'],
+ h:'"Normaal" betekent loodrecht op het vlak, van het vlak af.',
+ u:'F<sub>n</sub> staat <b>loodrecht op de helling, van de helling af</b>: <b>pijl 1</b>.<br>Pijl 2 (recht omhoog) geldt alleen op een horizontaal vlak; pijl 3 is de richting van F<sub>w,s</sub>; pijl 4 is de richting van F<sub>z,⊥</sub>.'},
+{l:2,p:'3.4 · helling met maten',q:'Een auto van 1200 kg staat geparkeerd op de helling in de figuur. Hoe groot is de schuifwrijvingskracht op de auto?',
+ en:'A 1200 kg car is parked on the slope in the figure. How big is the static friction force on the car?',
+ img:F(480,260,sh.s+BL(ph,14.48,80,36,C.b)+T(sh.p(.22)[0]+sh.n[0]*16,sh.p(.22)[1]+sh.n[1]*16,'6,0 m',C.y,15,'middle')+T(sh.p(1)[0]+8,(230+sh.p(1)[1])/2+5,'1,5 m',C.y,15)),
+ opts:['2,9·10³ N','1,1·10⁴ N','3,0·10³ N','1,2·10⁴ N'],
+ h:'Je hebt geen hoek nodig: sin α = overstaande / schuine zijde = 1,5 / 6,0.',
+ u:'sin α = 1,5 / 6,0 = 0,25 (6,0 m is de lengte langs de helling = schuine zijde).<br>F<sub>z</sub> = 1200 × 9,81 = 11 772 N<br>F<sub>w,s</sub> = F<sub>z,//</sub> = 11 772 × 0,25 = 2943 N → <b>2,9·10³ N</b>.'},
+{l:2,p:'3.4 · vgl. voorbeeld 12',q:'Een bouwvakker duwt een kruiwagen (60 kg) met constante snelheid de helling op. De rolweerstandskracht is 90 N. Hoe groot is de duwkracht?',
+ en:'A builder pushes a 60 kg wheelbarrow up the slope at constant speed. Rolling resistance is 90 N. How big is the pushing force?',
+ img:F(450,280,s15.s+BL(p15,15,60,40,C.o)+D(c15[0],c15[1])+AV(c15,s15.u,120,C.b,'F_{duw} = ?',-30,-14)+AV(c15,[-s15.u[0],-s15.u[1]],60,C.r,'F_{w,rol} = 90 N',-150,-12)+A(c15[0],c15[1],c15[0],c15[1]+90,C.r,'F_{z}',8,0)+AV(c15,s15.n,80,C.a,'F_{n}',6,0)+T(16,24,'beweging: omhoog langs de helling ↗',C.m,12,'start',400)),
+ opts:['2,4·10² N','62 N','1,5·10² N','6,6·10² N'],
+ h:'Omlaag langs de helling: F<sub>z,//</sub> én F<sub>w,rol</sub>.',
+ u:'F<sub>z</sub> = 60 × 9,81 = 588,6 N; F<sub>z,//</sub> = 588,6 × sin 15° = 152,3 N<br>F<sub>duw</sub> − F<sub>z,//</sub> − F<sub>w,rol</sub> = 0 → F<sub>duw</sub> = 152,3 + 90 = 242 N → <b>2,4·10² N</b>.'},
+{l:2,p:'3.4 · vgl. opgave 29',q:'Een blokje glijdt met constante snelheid naar beneden over de plank in de figuur. Hoe groot is de schuifwrijvingscoëfficiënt f?',
+ en:'A block slides down the plank in the figure at constant speed. What is the coefficient of sliding friction f?',
+ img:F(280,210,G(40,40,6,4)+s31.s+BL(p31,30.96,44,28,C.o)+T(130,204,'5 hokjes',C.y,13,'middle')+T(226,134,'3 hokjes',C.y,13)),
+ opts:['0,60','0,51','0,86','1,7'],
+ h:'f = tan α = hoogte / horizontale lengte.',
+ u:'Constante snelheid: f = F<sub>z,//</sub> / F<sub>z,⊥</sub> = sin α / cos α = tan α.<br>tan α = overstaand / aanliggend = 3 / 5 → f = <b>0,60</b>.<br>(0,51 = 3/√34 is sin α.)'},
+{l:2,p:'3.4 · ontbinden op een helling',q:'Een blok staat stil op een helling van 37°. F<sub>z</sub> (5 hokjes) is al ontbonden in twee rode componenten. Hoe groot is de normaalkracht?',
+ en:'A block stands still on a 37° slope. F_z (5 squares) has already been resolved into two red components. How big is the normal force?',
+ img:F(440,330,G(c37[0]-180,c37[1]-108,10,8)+s37.s+BL(p37,36.87)+A(c37[0],c37[1],c37[0],c37[1]+180,C.k,'F_{z}',8,-10)
+  +AV(c37,[-s37.n[0],-s37.n[1]],144,C.r,'F_{z,⊥}',8,4)+AV(c37,[-s37.u[0],-s37.u[1]],108,C.r,'F_{z,//}',-56,18)
+  +L(c37[0]-s37.n[0]*144,c37[1]-s37.n[1]*144,c37[0],c37[1]+180)+L(c37[0]-s37.u[0]*108,c37[1]-s37.u[1]*108,c37[0],c37[1]+180)+D(c37[0],c37[1]),'Krachtenschaal: 1 hokje ≙ 40 N'),
+ opts:['1,6·10² N','1,2·10² N','2,0·10² N','2,8·10² N'],
+ h:'F<sub>n</sub> = F<sub>z,⊥</sub> = F<sub>z</sub> · cos 37°.',
+ u:'F<sub>z</sub> = 5 × 40 = 200 N.<br>F<sub>n</sub> = F<sub>z,⊥</sub> = 200 × cos 37° = 160 N → <b>1,6·10² N</b> (omklappen van F<sub>z,⊥</sub>).<br>(F<sub>z,//</sub> = 200 × sin 37° = 120 N: dat is de schuifwrijving.)'},
+];})(),
+// ---------- LEVEL 4 DIAMANT ----------
+...(()=>{
+const s20=SL(40,250,390,20), p20=s20.p(.5), c20=[p20[0]+s20.n[0]*20,p20[1]+s20.n[1]*20];
+return [
+{l:3,p:'3.4 · ontbinden en omklappen (fig. 56)',q:'Een zus houdt een schommel stil met een <b>horizontale</b> kracht (gestippelde werklijn). F<sub>z</sub> is getekend. Construeer (of bereken) de spankracht in het touw.',
+ en:'A sister holds a swing still with a horizontal force (dashed line of action). F_z is drawn. Construct (or calculate) the tension in the rope.',
+ img:F(440,360,G(48,49,9,8)+`<rect x="150" y="10" width="100" height="10" fill="${C.k}"/>`+L(200,20,300,193,C.k,3,'')+L(200,20,200,120,C.m,1.5)
+  +`<path d="M200,70 A50,50 0 0 0 225,63.3" fill="none" stroke="${C.y}" stroke-width="2"/>`+T(206,96,'30°',C.y,14)+L(60,193,300,193,C.b,2)+T(60,184,'werklijn F_{trek}',C.b,13)
+  +R(282,193,36,10,C.o)+D(300,193)+A(300,193,300,337,C.r,'F_{z}',8,-12),'Krachtenschaal: 1 hokje ≙ 50 N'),
+ opts:['2,3·10² N','1,7·10² N','1,2·10² N','4,0·10² N'],
+ h:'F<sub>z</sub> = 4 hokjes = 200 N. Alleen het touw trekt omhoog: F<sub>span</sub> · cos 30° = F<sub>z</sub>.',
+ u:'F<sub>z</sub> = 4 × 50 = 200 N.<br>Ontbind F<sub>z</sub> langs het touw en langs de horizontale werklijn, klap om.<br>Verticaal: F<sub>span</sub> · cos 30° = 200 → F<sub>span</sub> = 200 / 0,866 = 231 N → <b>2,3·10² N</b>.<br>(F<sub>trek</sub> = 200 · tan 30° = 1,2·10² N.)'},
+{l:3,p:'3.4 · vgl. opgave 32',q:'Een lamp van 5,0 kg hangt in het midden van een kabel tussen twee palen (zie figuur). Hoe groot is de spankracht in elke helft van de kabel?',
+ en:'A 5.0 kg lamp hangs in the middle of a cable between two poles. How big is the tension in each half?',
+ img:F(440,180,`<rect x="12" y="40" width="10" height="135" fill="${C.k}"/><rect x="418" y="40" width="10" height="135" fill="${C.k}"/>`+L(22,60,220,95,C.k,3,'')+L(220,95,418,60,C.k,3,'')+L(220,95,330,95,C.m,1.5)
+  +`<path d="M280,95 A60,60 0 0 0 279.1,84.6" fill="none" stroke="${C.y}" stroke-width="2"/>`+T(286,92,'10°',C.y,14)+L(220,95,220,120,C.k,2,'')+`<circle cx="220" cy="132" r="13" fill="${C.y}"/>`+D(220,95)),
+ opts:['1,4·10² N','49 N','2,8·10² N','25 N'],
+ h:'Elke helft levert de helft van F<sub>z</sub> met zijn verticale component: F<sub>span</sub> · sin 10° = ½ F<sub>z</sub>.',
+ u:'F<sub>z</sub> = 5,0 × 9,81 = 49,1 N.<br>2 · F<sub>span</sub> · sin 10° = 49,1 → F<sub>span</sub> = 49,1 / (2 × 0,174) = 141 N → <b>1,4·10² N</b>.<br>Bijna drie keer het gewicht van de lamp!'},
+{l:3,p:'3.4 · drie krachten',q:'Een blok van 6,0 kg hangt stil aan knoop P. Bereken de spankracht in het <b>horizontale</b> touw.',
+ en:'A 6.0 kg block hangs still from knot P. Calculate the tension in the horizontal rope.',
+ img:F(400,280,`<rect x="6" y="6" width="388" height="12" fill="${C.k}"/><rect x="6" y="6" width="12" height="268" fill="${C.k}"/>`+L(18,200,180,200,C.k,3,'')+L(180,200,315,20,C.k,3,'')+L(180,200,280,200,C.m,1.5)
+  +`<path d="M220,200 A40,40 0 0 0 204,168" fill="none" stroke="${C.y}" stroke-width="2"/>`+T(226,188,'53°',C.y,14)+L(180,200,180,228,C.k,2,'')+R(160,228,40,32,C.o,'6,0 kg')+D(180,200,5)+T(164,192,'P',C.t,15)),
+ opts:['44 N','74 N','59 N','35 N'],
+ h:'Eerst het schuine touw: verticaal F<sub>schuin</sub> · sin 53° = F<sub>z</sub>. Dan horizontaal F<sub>hor</sub> = F<sub>schuin</sub> · cos 53°.',
+ u:'F<sub>z</sub> = 6,0 × 9,81 = 58,9 N.<br>Verticaal: F<sub>schuin</sub> · sin 53° = 58,9 → F<sub>schuin</sub> = 58,9 / 0,799 = 73,7 N<br>Horizontaal: F<sub>hor</sub> = 73,7 × cos 53° = 44,4 N → <b>44 N</b>. (Kort: F<sub>hor</sub> = F<sub>z</sub> / tan 53°.)'},
+{l:3,p:'3.4 · vgl. opgave 33',q:'Een blok van 2,0 kg hangt aan knoop P. De draad PE maakt 30° met de verticaal. De veerunster trekt <b>loodrecht</b> op de draad. Wat wijst de veerunster aan?',
+ en:'A 2.0 kg block hangs from knot P. String PE makes 30° with the vertical. The spring balance pulls perpendicular to the string. What does the spring balance read?',
+ img:F(360,300,`<rect x="200" y="10" width="120" height="10" fill="${C.k}"/>`+L(260,20,180,158.6,C.k,3,'')+L(260,20,260,120,C.m,1.5)
+  +`<path d="M260,70 A50,50 0 0 1 235,63.3" fill="none" stroke="${C.y}" stroke-width="2"/>`+T(236,98,'30°',C.y,14)+T(266,30,'E',C.t,14)
+  +L(180,158.6,67.4,93.6,C.v,7,'')+T(40,82,'veerunster',C.v,13)+`<polyline points="${180-.866*14},${158.6-.5*14} ${180-.866*14+.5*14},${158.6-.5*14-.866*14} ${180+.5*14},${158.6-.866*14}" fill="none" stroke="${C.y}" stroke-width="1.5"/>`
+  +L(180,158.6,180,200,C.k,2,'')+R(160,200,40,34,C.o,'2,0 kg')+D(180,158.6,5)+T(190,170,'P',C.t,15)),
+ opts:['9,8 N','17 N','20 N','11 N'],
+ h:'Klap F<sub>z</sub> om: die is de schuine zijde van een rechthoekige driehoek met F<sub>veer</sub> en F<sub>span</sub> als rechthoekszijden.',
+ u:'F<sub>z</sub> = 2,0 × 9,81 = 19,6 N.<br>F<sub>veer</sub> ⊥ F<sub>span</sub>, dus F<sub>veer</sub> = F<sub>z</sub> · sin 30° = 19,6 × 0,5 = <b>9,8 N</b>.<br>(F<sub>span</sub> = F<sub>z</sub> · cos 30° = 17 N.)'},
+{l:3,p:'3.4 · vgl. opgave 26b',q:'Je trekt een slee van 30 kg met constante snelheid over sneeuw. Bepaal de schuifwrijvingscoëfficiënt f.',
+ en:'You pull a 30 kg sled at constant speed over snow. Determine the coefficient of sliding friction f.',
+ img:F(360,215,G(38,20,8,5)+R(70,164,80,24,C.o)+D(110,164)+A(110,164,254,56,C.a,'F_{trek}',6,0)+T(330,212,'→ bewegingsrichting',C.m,12,'end',400),'Krachtenschaal: 1 hokje ≙ 20 N'),
+ opts:['0,34','0,27','0,43','0,20'],
+ h:'Horizontaal: F<sub>w</sub> = 4 hokjes. Verticaal: F<sub>n</sub> = F<sub>z</sub> − 3 hokjes. Dan f = F<sub>w</sub> / F<sub>n</sub>.',
+ u:'F<sub>trek,x</sub> = 4 × 20 = 80 N; F<sub>trek,y</sub> = 3 × 20 = 60 N.<br>F<sub>z</sub> = 30 × 9,81 = 294,3 N → F<sub>n</sub> = 294,3 − 60 = 234,3 N<br>Constante snelheid: F<sub>w</sub> = 80 N = f · F<sub>n</sub> → f = 80 / 234,3 = <b>0,34</b>.<br>(0,27 krijg je als je F<sub>n</sub> = F<sub>z</sub> neemt.)'},
+{l:3,p:'3.4 · helling, drie krachten',q:'Een kist van 50 kg wordt op een <b>wrijvingsloze</b> helling van 20° stilgehouden met een <b>horizontale</b> kracht F<sub>hor</sub>. Hoe groot is F<sub>hor</sub>?',
+ en:'A 50 kg crate is held still on a frictionless 20° slope by a horizontal force. How big is that force?',
+ img:F(450,300,s20.s+BL(p20,20)+D(c20[0],c20[1])+A(c20[0]-110,c20[1],c20[0],c20[1],C.b,'F_{hor}',-110,-10)+A(c20[0],c20[1],c20[0],c20[1]+110,C.r,'F_{z}',8,-10)+A(c20[0],c20[1],c20[0]+s20.n[0]*110,c20[1]+s20.n[1]*110,C.a,'F_{n}',6,0)),
+ opts:['1,8·10² N','1,7·10² N','4,6·10² N','5,2·10² N'],
+ h:'Geen wrijving: langs de helling moet de component van F<sub>hor</sub> F<sub>z,//</sub> opheffen: F<sub>hor</sub> · cos 20° = F<sub>z</sub> · sin 20°.',
+ u:'F<sub>z</sub> = 50 × 9,81 = 490,5 N.<br>Langs de helling: F<sub>hor</sub> · cos 20° = F<sub>z</sub> · sin 20° → F<sub>hor</sub> = F<sub>z</sub> · tan 20° = 490,5 × 0,364 = 178,5 N → <b>1,8·10² N</b>.<br>1,7·10² N (= F<sub>z</sub> · sin 20°) zou gelden als je evenwijdig aan de helling duwt.'},
+];})(),
+];
+</script>
+<script>
+const $=s=>document.querySelector(s), S=$('#screen'), KEYS='ABCD';
+let st, tmr, ac;
+function beep(f,d,type='sine',v=.15){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain(); o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);
+  o.start(); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d); o.stop(ac.currentTime+d);}catch(e){} }
+const sOk=()=>{beep(660,.12);setTimeout(()=>beep(990,.18),110)}, sBad=()=>beep(160,.35,'sawtooth',.1), sTick=()=>beep(1200,.04,'square',.05);
+function pop(t,c){ const p=$('#pop'); p.textContent=t; p.style.color=c||'#fff'; p.classList.add('show'); setTimeout(()=>p.classList.remove('show'),900); }
+function confetti(n=60){ for(let i=0;i<n;i++){ const e=document.createElement('div'); e.className='confetti';
+  e.textContent=['🎉','⭐','💎','🥇','✨'][i%5]; e.style.left=Math.random()*100+'vw'; e.style.animationDuration=(2+Math.random()*2)+'s';
+  document.body.appendChild(e); setTimeout(()=>e.remove(),4500);} }
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const high=()=>+localStorage.getItem('h34fig-high')||0;
+
+function intro(){
+  S.innerHTML=`<div class="card"><h1>🖼️ Newton-Figurenquiz H3.4: kijk, meet en reken</h1>
+  <p class="m">Toets 1 · deel B: 24 vragen met figuren over de eerste wet van Newton. Lees krachtpijlen af met de krachtenschaal, tel hokjes, lees (v,t)-diagrammen en construeer krachten. Van makkelijk naar moeilijk. Neem de tijd: er is geen tijdslimiet.</p>
+  <div class="ladder">${LEVELS.map(L=>`<div class="rung ${L.c}">${L.e} ${L.n}<small>${L.sub}<br>6 vragen · geen tijdslimiet<br>${L.pts} punten per vraag</small></div>`).join('')}</div>
+  <ul><li>⏱️ <b>Geen tijdslimiet</b>: neem de tijd. Een stopwatch laat zien hoe lang je over elke vraag doet.</li>
+  <li>🔥 <b>Streak</b>: elke goede op rij geeft +10% extra (max +50%).</li>
+  <li>🃏 <b>Jokers</b> (elk 1×): <b>50/50</b> (twee foute weg) en <b>💡 hint</b> (halve punten).</li>
+  <li>🏅 Haal 5 of 6 goed in een level voor de <b>medaille</b> van dat level.</li>
+  <li>⌨️ Antwoorden met <kbd>A</kbd>–<kbd>D</kbd> of <kbd>1</kbd>–<kbd>4</kbd>, verder met <kbd>Enter</kbd>.</li>
+  <li>📝 Houd pen, papier, rekenmachine (op <b>DEG</b>) en Binas klaar. Tip: tel de hokjes in de figuren en gebruik de krachtenschaal. g = 9,81 m s⁻².</li></ul>
+  <p>🏆 Jouw highscore: <b>${high()}</b></p><button class="btn go" id="go">▶ Start de quiz</button></div>`;
+  $('#go').onclick=()=>start(0); nav();
+}
+function start(lv=0){ st={i:Q.findIndex(q=>q.l===lv),score:0,streak:0,best:0,good:[0,0,0,0],log:[],jok:{fifty:1,time:1,hint:1},t0:Date.now()}; splash(); }
+// direct naar een level springen; antwoorden van dat level en later worden gewist
+function jump(lv){ clearInterval(tmr); if(!st) return start(lv);
+  st.log=st.log.filter(x=>x.q.l<lv); st.good=[0,1,2,3].map(l=>st.log.filter(x=>x.q.l===l&&x.ok).length);
+  st.streak=0; st.i=Q.findIndex(q=>q.l===lv); splash(); }
+function nav(){ const cur=st&&st.i<Q.length?Q[st.i].l:-1;
+  $('#nav').innerHTML='<span class="m">Ga naar:</span>'+LEVELS.map((L,l)=>`<button class="btn${l===cur?' on':''}" onclick="jump(${l})">${L.e} ${L.n}</button>`).join('')
+   +(st&&st.log.length?'<button class="btn" onclick="clearInterval(tmr);result()">🏁 Stoppen & resultaat</button>':''); }
+function splash(){ nav();
+  const L=LEVELS[Q[st.i].l];
+  S.innerHTML=`<div class="card splash"><div class="big">${L.e}</div><h1>Level ${Q[st.i].l+1}: ${L.n}</h1>
+  <p class="m">${L.sub} · geen tijdslimiet · ${L.pts} punten per vraag</p><button class="btn go" id="go">Ik ben er klaar voor!</button></div>`;
+  $('#go').onclick=ask; beep(440,.15); setTimeout(()=>beep(660,.2),150);
+}
+function ask(){ nav();
+  const q=Q[st.i], L=LEVELS[q.l];
+  st.cur={opts:shuffle(q.opts.map((t,k)=>({t,ok:k===0}))),t0:Date.now(),secs:0,hint:false,done:false};
+  S.innerHTML=`<div class="card"><div class="hud"><span class="pill">${L.e} ${L.n}</span><span class="pill">Vraag ${st.i+1}/${Q.length}</span>
+    <span class="pill">⭐ ${st.score}</span><span class="pill">${st.streak>=2?'🔥 '+st.streak+' op rij':'🔥 0'}</span></div>
+    <div class="prog"><div style="width:${st.i/Q.length*100}%"></div></div></div>
+  <div class="card"><div class="qhead"><div class="timer" id="tm"><svg width="74" height="74"><circle cx="37" cy="37" r="32" stroke="#2c3766" stroke-width="7" fill="none"/>
+    <circle id="ring" cx="37" cy="37" r="32" stroke="#5eead4" stroke-width="7" fill="none" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><b id="tl">0:00</b></div>
+    <div><div class="m">§ ${q.p}</div><div class="qtext">${q.q}</div>${q.en?`<div class="en">🇬🇧 ${q.en}</div>`:''}${q.img?`<div class="fig">${q.img}</div>`:''}</div></div>
+    <div class="opts">${st.cur.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${KEYS[k]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <div class="jokers"><button class="btn" id="j50" ${st.jok.fifty?'':'disabled'}>✂️ 50/50</button><button class="btn" id="jh" ${st.jok.hint?'':'disabled'}>💡 Hint</button></div>
+    <div class="fb" id="fb"></div><p><button class="btn go" id="nx" style="display:none">Volgende ▶</button></p></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $('#j50').onclick=()=>{ if(!st.jok.fifty||st.cur.done) return; st.jok.fifty=0; $('#j50').disabled=true;
+    shuffle([...document.querySelectorAll('.opt')].filter(b=>!st.cur.opts[b.dataset.k].ok)).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true;}); };
+  $('#jh').onclick=()=>{ if(!st.jok.hint||st.cur.done) return; st.jok.hint=0; st.cur.hint=true; $('#jh').disabled=true;
+    const f=$('#fb'); f.className='fb show'; f.innerHTML='💡 '+q.h; };
+  clearInterval(tmr); let last=Date.now();
+  tmr=setInterval(()=>{ st.cur.secs=(Date.now()-st.cur.t0)/1000; draw(); },250);
+}
+const solBox=u=>`<button class="btn sol" onclick="togSol(this)">📖 Toon uitwerking</button><div class="solu" hidden><b>Uitwerking:</b><br>${u}</div>`;
+function togSol(b){ const d=b.nextElementSibling; d.hidden=!d.hidden; b.textContent=d.hidden?'📖 Toon uitwerking':'🙈 Verberg uitwerking'; }
+const mmss=x=>{x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+function draw(){ const c=st.cur; $('#tl').textContent=mmss(c.secs);
+  $('#ring').style.strokeDashoffset=201*(1-(c.secs%60)/60); }
+function answer(k){
+  const c=st.cur; if(c.done) return; c.done=true; clearInterval(tmr);
+  const q=Q[st.i], L=LEVELS[q.l], ok=k>=0&&c.opts[k].ok, btns=[...document.querySelectorAll('.opt')];
+  btns.forEach((b,j)=>{ b.disabled=true; if(c.opts[j].ok) b.classList.add('ok'); else if(j===k) b.classList.add('bad'); });
+  document.querySelectorAll('.jokers .btn').forEach(b=>b.disabled=true);
+  let pts=0;
+  if(ok){ st.streak++; st.best=Math.max(st.best,st.streak); st.good[q.l]++;
+    pts=Math.round(L.pts*(1+.1*Math.min(st.streak-1,5))*(c.hint?.5:1)); st.score+=pts; sOk();
+    pop(st.streak>=3?`🔥 ${st.streak} op rij! +${pts}`:`+${pts}`,'#22c55e'); }
+  else { st.streak=0; sBad(); pop('✗','#ef4444'); }
+  c.secs=(Date.now()-c.t0)/1000; draw(); st.log.push({q,ok,secs:c.secs});
+  const f=$('#fb'); f.className='fb show '+(ok?'ok':'bad');
+  f.innerHTML=(ok?`✅ <b>Goed!</b> +${pts} punten${c.hint?' (hint: halve punten)':''}`:'❌ <b>Helaas.</b>'+` Het juiste antwoord is <b>${q.opts[0]}</b>.`)+`<br>⏱️ Tijd voor deze vraag: <b>${mmss(c.secs)}</b><br>${solBox(q.u)}`;
+  const nx=$('#nx'); nx.style.display='inline-block'; nx.textContent=st.i===Q.length-1?'Bekijk resultaat 🏁':'Volgende ▶'; nx.onclick=next; nx.focus();
+}
+function next(){ st.i++; if(st.i>=Q.length) return result(); (Q[st.i].l!==Q[st.i-1].l)?levelDone(Q[st.i-1].l):ask(); }
+function levelDone(l){
+  const L=LEVELS[l], g=st.good[l], medal=g>=5;
+  S.innerHTML=`<div class="card splash"><div class="big">${medal?L.e:'🙂'}</div><h1>Level ${l+1} klaar: ${g}/6 goed</h1>
+  <p>${medal?`Je verdient de <b>${['bronzen','zilveren','gouden','diamanten'][l]} medaille</b>!`:'Nog geen medaille: daarvoor heb je 5 van de 6 goed nodig. Lees de uitwerkingen nog eens na.'}</p>
+  <p class="m">Score tot nu toe: ⭐ ${st.score}</p><button class="btn go" id="go">Door naar level ${l+2} ▶</button></div>`;
+  if(medal){ confetti(30); sOk(); } $('#go').onclick=splash;
+}
+function result(){ $('#nav').innerHTML='';
+  clearInterval(tmr);
+  const n=st.good.reduce((a,b)=>a+b,0), tot=st.log.length||1, cijfer=Math.round((1+9*n/tot)*10)/10, hi=high(), rec=st.score>hi;
+  if(rec) localStorage.setItem('h34fig-high',st.score);
+  const secs=Math.round((Date.now()-st.t0)/1000), wrong=st.log.filter(x=>!x.ok);
+  S.innerHTML=`<div class="card splash"><h1>🏁 Klaar!</h1><div class="m">Jouw cijfer</div><div class="grade">${cijfer.toFixed(1).replace('.',',')}</div>
+  <p>${n} van ${st.log.length} beantwoorde vragen goed · ⭐ <b>${st.score}</b> punten${rec?' · 🏆 <b>NIEUWE HIGHSCORE!</b>':` · highscore ${hi}`} · langste streak 🔥 ${st.best} · tijd ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
+  <div class="medals">${LEVELS.map((L,l)=>st.good[l]>=5?L.e:'▫️').join(' ')}</div>
+  <table style="margin-top:14px"><tr><th>Level</th><th>Goed</th><th>Gem. tijd per vraag</th></tr>${LEVELS.map((L,l)=>`<tr><td>${L.e} ${L.n} – ${L.sub}</td><td>${st.log.some(x=>x.q.l===l)?st.good[l]+'/'+st.log.filter(x=>x.q.l===l).length:'–'}</td><td>⏱️ ${(()=>{const a=st.log.filter(x=>x.q.l===l);return mmss(a.reduce((s,x)=>s+x.secs,0)/(a.length||1));})()}</td></tr>`).join('')}</table>
+  <p>${cijfer>=8?'🌟 Uitstekend, jij bent klaar voor de toets!':cijfer>=5.5?'👍 Voldoende! Bekijk hieronder wat er misging.':'💪 Nog even oefenen: lees de uitwerkingen hieronder en probeer opnieuw.'}</p>
+  <button class="btn go" id="again">🔁 Nog een keer</button></div>
+  ${wrong.length?`<div class="card"><h2>📝 Nakijken: ${wrong.length} vraag/vragen fout</h2>${wrong.map(w=>`<div class="fb bad show"><b>${LEVELS[w.q.l].e} ${w.q.q}</b>${w.q.img?`<div class="fig">${w.q.img}</div>`:''} <i>(⏱️ ${mmss(w.secs)})</i><br>Juist: <b>${w.q.opts[0]}</b><br>${solBox(w.q.u)}</div>`).join('')}</div>`:'<div class="card splash"><h2>💎 Foutloos!</h2></div>'}`;
+  $('#again').onclick=()=>start(0); if(cijfer>=5.5) confetti(rec?120:60);
+}
+document.addEventListener('keydown',e=>{
+  if(!st) return; const k='ABCD1234'.indexOf(e.key.toUpperCase());
+  if(k>=0&&st.cur&&!st.cur.done&&document.querySelector('.opt')){ const b=document.querySelectorAll('.opt')[k%4]; if(b&&!b.disabled) b.click(); }
+  else if(e.key==='Enter'){ const n=$('#nx')||$('#go'); if(n&&n.style.display!=='none'){ e.preventDefault(); n.click(); } }
+});
+intro();
+</script>
+</body></html>
