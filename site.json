@@ -1,7 +1,15 @@
 {
   "title": "📚 Oefenen & leren",
   "years": [
-    { "id": "vwo1", "name": "VWO 1", "emoji": "1️⃣", "desc": "Brugklas", "subjects": [] },
+    { "id": "vwo1", "name": "VWO 1", "emoji": "1️⃣", "desc": "Brugklas: wiskunde", "subjects": [
+      { "id": "wiskunde", "name": "Wiskunde", "emoji": "📐", "desc": "Rekenen, machten en breuken", "teas": [
+        { "id": "tea2", "name": "TEA 2", "chapters": [
+          { "id": "oefentoets", "name": "Oefentoetsen H2 en H7", "emoji": "📝",
+            "desc": "Vier oefentoetsen op papier (PDF) voor Hoofdstuk 2 en 7: rekenvolgorde, machten, breuken en verhaaltjessommen. Met Engelse vertaling en volledige uitwerkingen.",
+            "added": "2026-12-07" }
+        ] }
+      ] }
+    ] },
     { "id": "vwo4", "name": "VWO 4", "emoji": "4️⃣", "desc": "Natuurkunde, wiskunde, scheikunde", "subjects": [
       { "id": "natuurkunde", "name": "Natuurkunde", "emoji": "⚡", "desc": "Krachten, beweging en meer", "teas": [
         { "id": "tea2", "name": "TEA 2", "chapters": [
