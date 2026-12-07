@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oefentoets wiskunde B – H2 Machtsfuncties en H3 Functies en grafieken</title>
+<link rel="stylesheet" href="test.css">
+<style>
+.answers { break-before: page; }
+.given { border: 1px solid #cfd8e2; border-radius: 8px; padding: 6px 14px; font-size: 14px; margin: 10px 0; }
+.given table { border-collapse: collapse; width: 100%; }
+.given td { padding: 2px 8px 2px 0; vertical-align: top; }
+svg text { font: 12px sans-serif; fill: #1f2933; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+.tag.ex { background: #fdecea; color: #a5281b; border: 1px solid #f1b8b0; }
+.tag.gr { background: #e8f1fb; color: #1b4f8a; border: 1px solid #b7cfeb; }
+.figs { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+.ans b.k { color: #1f2933; }
+.ans .calc { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14.5px; background: #fff; border-radius: 4px; padding: 3px 8px; }
+.ans .sub-a { margin-top: 6px; border-top: 1px dotted #b9dcb9; padding-top: 4px; }
+.ans .sub-a:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+@media print { .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<style>@media print{.backlink{display:none}}</style><p class="backlink" style="margin:0 0 10px"><a href="index.html" style="color:#2f6db5;text-decoration:none;font-weight:700">← Alle oefentoetsen</a></p>
+<header class="cover">
+  <h1>Oefentoets wiskunde B – H2 Machtsfuncties en H3 Functies en grafieken</h1>
+  <p class="sub">VWO 4 · Getal &amp; Ruimte · TEA 2 · Paragraaf 2.1 t/m 2.5 en 3.1 t/m 3.5<span class="en">Maths practice test – Chapter 2 Power functions and Chapter 3 Functions and graphs · Sections 2.1–2.5 and 3.1–3.5</span></p>
+  <table class="meta">
+    <tr><td>Naam:</td><td class="blank"></td><td>Datum:</td><td class="blank"></td></tr>
+    <tr><td>Tijd:</td><td>70 minuten</td><td>Totaal:</td><td>68 punten</td></tr>
+  </table>
+  <div class="rules">
+    <b>Instructies</b> <span class="en" style="display:inline">· Instructions</span>
+    <ul>
+      <li>Laat bij elke vraag alle tussenstappen zien. Alleen een antwoord levert geen punten op.<span class="en">Show every in-between step for each question. An answer on its own earns no points.</span></li>
+      <li><span class="tag ex">exact · zonder GR</span> bij <i>Bereken exact</i>, <i>Los exact op</i>, <i>Los algebraïsch op</i>, <i>Toon aan</i>: werk algebraïsch. Bij "exact" is het antwoord een breuk of wortel (zoals ∛9), geen afgerond decimaal getal.<span class="en">"Exact / algebraically / show that": work with algebra, no graphing calculator (GR). "Exact" means the answer is a fraction or root (like ∛9), not a rounded decimal.</span></li>
+      <li><span class="tag gr">GR toegestaan</span> bij <i>Bereken</i> of <i>Los op</i> zonder het woord exact: je mag de grafische rekenmachine gebruiken. Schrijf dan op wat je invoert (Y1 = …, Y2 = …, venster, optie).<span class="en">"Calculate / Solve" without the word exact: the graphing calculator is allowed. Then write down what you enter (Y1 = …, Y2 = …, window, menu option).</span></li>
+      <li>Gebruik een decimale komma (3,67). Rond alleen het eindantwoord af.<span class="en">Use a decimal comma (3,67). Only round the final answer.</span></li>
+      <li>De uitwerkingen staan achter in dit boekje. Kijk pas na als je klaar bent.<span class="en">The worked solutions are at the back of this booklet. Only check them when you have finished.</span></li>
+    </ul>
+  </div>
+  <div class="given"><b>Formules en notatie</b> <span class="en" style="display:inline">· Formulas and notation</span>
+  <table>
+  <tr><td><b>Rekenregels voor machten</b><br>
+  g<sup>a</sup> · g<sup>b</sup> = g<sup>a+b</sup> · g<sup>a</sup> / g<sup>b</sup> = g<sup>a−b</sup> · (g<sup>a</sup>)<sup>b</sup> = g<sup>a·b</sup> · (a·b)<sup>n</sup> = a<sup>n</sup>·b<sup>n</sup><br>
+  g<sup>0</sup> = 1 (g ≠ 0) · g<sup>−n</sup> = 1 / g<sup>n</sup> · g<sup>m/n</sup> = <sup>n</sup>√(g<sup>m</sup>) (g ≥ 0)<br>
+  x<sup>n</sup> = c: n oneven → x = <sup>n</sup>√c; n even en c &gt; 0 → x = <sup>n</sup>√c ∨ x = −<sup>n</sup>√c; n even en c &lt; 0 → geen oplossing<br>
+  x<sup>a</sup> = c (a breuk of decimaal getal, x ≥ 0) → x = c<sup>1/a</sup></td>
+  <td><b>abc-formule</b><br>ax<sup>2</sup> + bx + c = 0 → D = b<sup>2</sup> − 4ac<br>x = (−b ± √D) / 2a (D ≥ 0)<br><br>
+  <b>Intervalnotatie</b><br>[a, b] · ⟨a, b⟩ · [a, →⟩ · ⟨←, b] · ℝ<br>
+  [ ] = grens hoort erbij, ⟨ ⟩ = grens hoort er niet bij; ∪ = vereniging</td></tr>
+  </table></div>
+</header>
+
+<h2>Deel A – Machten en machtsfuncties (2.1 t/m 2.3) <span class="pts">16 punten</span></h2>
+<p class="en">Part A – Powers and power functions</p>
+
+<div class="q"><span class="num">1</span><span class="p">4p</span>
+Herleid en schrijf het antwoord zonder negatieve exponent en zonder exponent nul. <span class="tag ex">exact · zonder GR</span>
+<span class="en">Simplify and write the answer without a negative exponent and without exponent zero. (Exact, no GR.)</span>
+<ol type="a">
+<li>(2x<sup>3</sup>)<sup>4</sup> / (8x<sup>15</sup>) <i>(2p)</i><span class="en">(2x³)⁴ divided by 8x¹⁵</span></li>
+<li>10 / (4x<sup>−3</sup>) <i>(1p)</i><span class="en">10 divided by 4x⁻³</span></li>
+<li>4x<sup>−2</sup> · 3x<sup>7</sup> · x<sup>0</sup> <i>(1p)</i><span class="en">4x⁻² times 3x⁷ times x⁰</span></li>
+</ol><div class="lines l4"></div></div>
+
+<div class="q"><span class="num">2</span><span class="p">5p</span>
+In deze opgave is a &gt; 0 en x &gt; 0. <span class="tag ex">exact · zonder GR</span>
+<span class="en">In this question a &gt; 0 and x &gt; 0. (Exact, no GR.)</span>
+<ol type="a">
+<li>Schrijf zonder wortels en als één macht van a: (∛a · a<sup>2</sup>) / √a <i>(2p)</i><span class="en">Write without roots and as one power of a: (cube root of a times a²) divided by the square root of a.</span></li>
+<li>Schrijf zonder negatieve en zonder gebroken exponent: x<sup>−2/5</sup> <i>(1p)</i><span class="en">Write without a negative and without a fractional exponent: x to the power −2/5.</span></li>
+<li>Bereken exact: 27<sup>2/3</sup> · 16<sup>−1/4</sup> <i>(2p)</i><span class="en">Calculate exactly (no calculator): 27 to the power 2/3 times 16 to the power −1/4.</span></li>
+</ol><div class="lines l5"></div></div>
+
+<div class="q"><span class="num">3</span><span class="p">4p</span>
+Gegeven zijn de functies f(x) = 4x<sup>−2</sup> en g(x) = x<sup>3/4</sup>.
+<span class="en">The functions f(x) = 4x⁻² and g(x) = x^(3/4) are given.</span>
+<ol type="a">
+<li>Welke van de twee functies bestaat alleen voor x ≥ 0? Licht toe. <i>(1p)</i><span class="en">Which of the two functions only exists for x ≥ 0? Explain.</span></li>
+<li>Schrijf de formules van f en g zonder negatieve en zonder gebroken exponent. <i>(1p)</i><span class="en">Write the formulas of f and g without negative and without fractional exponents.</span></li>
+<li>De grafiek van f heeft twee asymptoten. Geef van elke asymptoot een vergelijking. <i>(1p)</i><span class="en">The graph of f has two asymptotes. Give an equation for each asymptote.</span></li>
+<li>Is de grafiek van f lijnsymmetrisch of puntsymmetrisch? Licht toe. <i>(1p)</i><span class="en">Is the graph of f line-symmetric or point-symmetric? Explain.</span></li>
+</ol><div class="lines l4"></div></div>
+
+<div class="q"><span class="num">4</span><span class="p">3p</span>
+Bij zoogdieren hangt de hartslag af van het lichaamsgewicht. Er geldt bij benadering H = 241 · G<sup>−0,25</sup>. Hierin is H de hartslag in slagen per minuut en G het gewicht in kg.
+<span class="en">For mammals the heart rate depends on body weight. Approximately H = 241 · G^(−0.25), where H is the heart rate in beats per minute and G the weight in kg.</span>
+<ol type="a">
+<li>Bereken de hartslag van een kat van 4,0 kg. Rond af op een geheel getal. <span class="tag gr">GR toegestaan</span> <i>(1p)</i><span class="en">Calculate the heart rate of a cat of 4.0 kg. Round to a whole number. (GR allowed.)</span></li>
+<li>Een paard is 16 keer zo zwaar als een pony. Toon aan dat de hartslag van het paard volgens de formule half zo groot is als die van de pony. <span class="tag ex">exact · zonder GR</span> <i>(2p)</i><span class="en">A horse is 16 times as heavy as a pony. Show that, according to the formula, the horse's heart rate is half that of the pony. (Exact, no GR.)</span></li>
+</ol><div class="lines l4"></div></div>
+
+<h2>Deel B – Vergelijkingen en herleiden (2.4 en 2.5) <span class="pts">15 punten</span></h2>
+<p class="en">Part B – Equations and rewriting formulas</p>
+
+<div class="q"><span class="num">5</span><span class="p">7p</span>
+Los exact op. <span class="tag ex">exact · zonder GR</span>
+<span class="en">Solve exactly. (No GR; give exact answers.)</span>
+<ol type="a">
+<li>3x<sup>4</sup> − 5 = 43 <i>(1p)</i></li>
+<li>2x<sup>5</sup> + 50 = −14 <i>(1p)</i></li>
+<li>7 + x<sup>6</sup> = 3 <i>(1p)</i></li>
+<li>5x<sup>−3</sup> = 40 <i>(1p)</i></li>
+<li>2x<sup>2/3</sup> = 32 (x ≥ 0) <i>(1p)</i></li>
+<li>x<sup>7</sup> = 9x<sup>4</sup> <i>(2p)</i></li>
+</ol><span class="en">Parts a–f are equations only; there is no extra text to translate. Watch for odd/even powers and for the solution x = 0.</span><div class="lines l6"></div></div>
+
+<div class="q"><span class="num">6</span><span class="p">2p</span>
+Los op: 4x<sup>1,6</sup> − 7 = 25. Rond af op twee decimalen. <span class="tag gr">GR toegestaan</span>
+<span class="en">Solve 4x^1.6 − 7 = 25. Round to two decimal places. (GR allowed.)</span>
+<div class="lines l3"></div></div>
+
+<div class="q"><span class="num">7</span><span class="p">6p</span>
+<ol type="a">
+<li>Herleid tot de vorm f(x) = b · x<sup>a</sup> (x &gt; 0): <span class="tag ex">exact · zonder GR</span> <i>(2p)</i>
+<div class="eq">f(x) = (2x)<sup>3</sup> · ∛x / (4x<sup>2</sup> · √x)</div>
+<span class="en">Rewrite into the form f(x) = b · x^a (x &gt; 0). (Exact, no GR.)</span></li>
+</ol>
+Voor een bepaalde vissoort geldt G = 0,012 · L<sup>3,1</sup>. Hierin is G het gewicht in gram en L de lengte in cm.
+<span class="en">For a certain kind of fish G = 0.012 · L^3.1, where G is the weight in grams and L the length in cm.</span>
+<ol type="a" start="2">
+<li>Bereken de lengte van een vis van 0,50 kg. Rond af op één decimaal. <span class="tag gr">GR toegestaan</span> <i>(2p)</i><span class="en">Calculate the length of a fish of 0.50 kg. Round to one decimal place. (GR allowed.)</span></li>
+<li>Herschrijf de formule in de vorm L = a · G<sup>b</sup>. Rond a en b af op twee decimalen. <i>(2p)</i><span class="en">Rewrite the formula in the form L = a · G^b. Round a and b to two decimal places.</span></li>
+</ol><div class="lines l6"></div></div>
+
+<h2>Deel C – Domein, bereik en gebroken functies (3.1 en 3.2) <span class="pts">13 punten</span></h2>
+<p class="en">Part C – Domain, range and rational functions</p>
+
+<div class="q"><span class="num">8</span><span class="p">3p</span>
+In de figuur staan de grafieken van de functies f en g. De grafiek van f begint in het eindpunt (−2, 1) en loopt rechts verder omhoog. De grafiek van g is een bergparabool met top (3, 4) en loopt aan beide kanten verder naar beneden.
+<span class="en">The figure shows the graphs of the functions f and g. The graph of f starts at the end point (−2, 1) and keeps rising to the right. The graph of g is a downward parabola with vertex (3, 4) that keeps going down on both sides.</span>
+<div class="figs"><svg width="340" height="200" viewBox="0 0 340 200" style="display:block;margin:8px 0">
+<g stroke="#e3e8ee">
+<line x1="34" y1="14" x2="34" y2="170"/>
+<line x1="60" y1="14" x2="60" y2="170"/>
+<line x1="86" y1="14" x2="86" y2="170"/>
+<line x1="112" y1="14" x2="112" y2="170"/>
+<line x1="138" y1="14" x2="138" y2="170"/>
+<line x1="164" y1="14" x2="164" y2="170"/>
+<line x1="190" y1="14" x2="190" y2="170"/>
+<line x1="216" y1="14" x2="216" y2="170"/>
+<line x1="242" y1="14" x2="242" y2="170"/>
+<line x1="268" y1="14" x2="268" y2="170"/>
+<line x1="294" y1="14" x2="294" y2="170"/>
+<line x1="320" y1="14" x2="320" y2="170"/>
+<line x1="34" y1="170" x2="320" y2="170"/>
+<line x1="34" y1="144" x2="320" y2="144"/>
+<line x1="34" y1="118" x2="320" y2="118"/>
+<line x1="34" y1="92" x2="320" y2="92"/>
+<line x1="34" y1="66" x2="320" y2="66"/>
+<line x1="34" y1="40" x2="320" y2="40"/>
+<line x1="34" y1="14" x2="320" y2="14"/>
+</g>
+<line x1="34" y1="144" x2="326" y2="144" stroke="#1f2933"/>
+<line x1="112" y1="170" x2="112" y2="8" stroke="#1f2933"/>
+<text x="34" y="158" text-anchor="middle">−3</text>
+<text x="60" y="158" text-anchor="middle">−2</text>
+<text x="86" y="158" text-anchor="middle">−1</text>
+<text x="138" y="158" text-anchor="middle">1</text>
+<text x="164" y="158" text-anchor="middle">2</text>
+<text x="190" y="158" text-anchor="middle">3</text>
+<text x="216" y="158" text-anchor="middle">4</text>
+<text x="242" y="158" text-anchor="middle">5</text>
+<text x="268" y="158" text-anchor="middle">6</text>
+<text x="294" y="158" text-anchor="middle">7</text>
+<text x="320" y="158" text-anchor="middle">8</text>
+<text x="107" y="174" text-anchor="end">−1</text>
+<text x="107" y="122" text-anchor="end">1</text>
+<text x="107" y="96" text-anchor="end">2</text>
+<text x="107" y="70" text-anchor="end">3</text>
+<text x="107" y="44" text-anchor="end">4</text>
+<text x="107" y="18" text-anchor="end">5</text>
+<text x="107" y="158" text-anchor="end">O</text>
+<text x="324" y="138" font-style="italic">x</text><text x="118" y="18" font-style="italic">y</text>
+<polyline points="60.0,118.0 60.9,113.3 61.7,111.3 62.6,109.8 63.5,108.5 64.3,107.4 65.2,106.4 66.1,105.4 66.9,104.6 67.8,103.8 68.7,103.0 69.5,102.3 70.4,101.6 71.3,100.9 72.1,100.2 73.0,99.6 73.9,99.0 74.7,98.4 75.6,97.9 76.5,97.3 77.3,96.8 78.2,96.2 79.1,95.7 79.9,95.2 80.8,94.7 81.7,94.3 82.5,93.8 83.4,93.3 84.3,92.9 85.1,92.4 86.0,92.0 86.9,91.6 87.7,91.1 88.6,90.7 89.5,90.3 90.3,89.9 91.2,89.5 92.1,89.1 92.9,88.7 93.8,88.4 94.7,88.0 95.5,87.6 96.4,87.2 97.3,86.9 98.1,86.5 99.0,86.2 99.9,85.8 100.7,85.5 101.6,85.1 102.5,84.8 103.3,84.4 104.2,84.1 105.1,83.8 105.9,83.4 106.8,83.1 107.7,82.8 108.5,82.5 109.4,82.2 110.3,81.8 111.1,81.5 112.0,81.2 112.9,80.9 113.7,80.6 114.6,80.3 115.5,80.0 116.3,79.7 117.2,79.4 118.1,79.1 118.9,78.9 119.8,78.6 120.7,78.3 121.5,78.0 122.4,77.7 123.3,77.4 124.1,77.2 125.0,76.9 125.9,76.6 126.7,76.3 127.6,76.1 128.5,75.8 129.3,75.5 130.2,75.3 131.1,75.0 131.9,74.8 132.8,74.5 133.7,74.2 134.5,74.0 135.4,73.7 136.3,73.5 137.1,73.2 138.0,73.0 138.9,72.7 139.7,72.5 140.6,72.2 141.5,72.0 142.3,71.7 143.2,71.5 144.1,71.2 144.9,71.0 145.8,70.8 146.7,70.5 147.5,70.3 148.4,70.1 149.3,69.8 150.1,69.6 151.0,69.4 151.9,69.1 152.7,68.9 153.6,68.7 154.5,68.4 155.3,68.2 156.2,68.0 157.1,67.8 157.9,67.5 158.8,67.3 159.7,67.1 160.5,66.9 161.4,66.7 162.3,66.4 163.1,66.2 164.0,66.0 164.9,65.8 165.7,65.6 166.6,65.4 167.5,65.1 168.3,64.9 169.2,64.7 170.1,64.5 170.9,64.3 171.8,64.1 172.7,63.9 173.5,63.7 174.4,63.5 175.3,63.3 176.1,63.1 177.0,62.8 177.9,62.6 178.7,62.4 179.6,62.2 180.5,62.0 181.3,61.8 182.2,61.6 183.1,61.4 183.9,61.2 184.8,61.0 185.7,60.8 186.5,60.6 187.4,60.4 188.3,60.3 189.1,60.1 190.0,59.9 190.9,59.7 191.7,59.5 192.6,59.3 193.5,59.1 194.3,58.9 195.2,58.7 196.1,58.5 196.9,58.3 197.8,58.1 198.7,58.0 199.5,57.8 200.4,57.6 201.3,57.4 202.1,57.2 203.0,57.0 203.9,56.8 204.7,56.7 205.6,56.5 206.5,56.3 207.3,56.1 208.2,55.9 209.1,55.7 209.9,55.6 210.8,55.4 211.7,55.2 212.5,55.0 213.4,54.8 214.3,54.7 215.1,54.5 216.0,54.3 216.9,54.1 217.7,54.0 218.6,53.8 219.5,53.6 220.3,53.4 221.2,53.3 222.1,53.1 222.9,52.9 223.8,52.7 224.7,52.6 225.5,52.4 226.4,52.2 227.3,52.1 228.1,51.9 229.0,51.7 229.9,51.5 230.7,51.4 231.6,51.2 232.5,51.0 233.3,50.9 234.2,50.7 235.1,50.5 235.9,50.4 236.8,50.2 237.7,50.0 238.5,49.9 239.4,49.7 240.3,49.5 241.1,49.4 242.0,49.2 242.9,49.0 243.7,48.9 244.6,48.7 245.5,48.6 246.3,48.4 247.2,48.2 248.1,48.1 248.9,47.9 249.8,47.8 250.7,47.6 251.5,47.4 252.4,47.3 253.3,47.1 254.1,47.0 255.0,46.8 255.9,46.6 256.7,46.5 257.6,46.3 258.5,46.2 259.3,46.0 260.2,45.9 261.1,45.7 261.9,45.5 262.8,45.4 263.7,45.2 264.5,45.1 265.4,44.9 266.3,44.8 267.1,44.6 268.0,44.5 268.9,44.3 269.7,44.2 270.6,44.0 271.5,43.9 272.3,43.7 273.2,43.5 274.1,43.4 274.9,43.2 275.8,43.1 276.7,42.9 277.5,42.8 278.4,42.6 279.3,42.5 280.1,42.3 281.0,42.2 281.9,42.0 282.7,41.9 283.6,41.8 284.5,41.6 285.3,41.5 286.2,41.3 287.1,41.2 287.9,41.0 288.8,40.9 289.7,40.7 290.5,40.6 291.4,40.4 292.3,40.3 293.1,40.1 294.0,40.0 294.9,39.9 295.7,39.7 296.6,39.6 297.5,39.4 298.3,39.3 299.2,39.1 300.1,39.0 300.9,38.9 301.8,38.7 302.7,38.6 303.5,38.4 304.4,38.3 305.3,38.1 306.1,38.0 307.0,37.9 307.9,37.7 308.7,37.6 309.6,37.4 310.5,37.3 311.3,37.2 312.2,37.0 313.1,36.9 313.9,36.7 314.8,36.6 315.7,36.5 316.5,36.3 317.4,36.2 318.3,36.1 319.1,35.9 320.0,35.8" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+<circle cx="60" cy="118" r="4" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<text x="278.4" y="27.0" fill="#c0392b" style="fill:#c0392b;font-weight:700;font-size:14px">f</text>
+</svg><svg width="314" height="304" viewBox="0 0 314 304" style="display:block;margin:8px 0">
+<g stroke="#e3e8ee">
+<line x1="34" y1="14" x2="34" y2="274"/>
+<line x1="60" y1="14" x2="60" y2="274"/>
+<line x1="86" y1="14" x2="86" y2="274"/>
+<line x1="112" y1="14" x2="112" y2="274"/>
+<line x1="138" y1="14" x2="138" y2="274"/>
+<line x1="164" y1="14" x2="164" y2="274"/>
+<line x1="190" y1="14" x2="190" y2="274"/>
+<line x1="216" y1="14" x2="216" y2="274"/>
+<line x1="242" y1="14" x2="242" y2="274"/>
+<line x1="268" y1="14" x2="268" y2="274"/>
+<line x1="294" y1="14" x2="294" y2="274"/>
+<line x1="34" y1="274" x2="294" y2="274"/>
+<line x1="34" y1="248" x2="294" y2="248"/>
+<line x1="34" y1="222" x2="294" y2="222"/>
+<line x1="34" y1="196" x2="294" y2="196"/>
+<line x1="34" y1="170" x2="294" y2="170"/>
+<line x1="34" y1="144" x2="294" y2="144"/>
+<line x1="34" y1="118" x2="294" y2="118"/>
+<line x1="34" y1="92" x2="294" y2="92"/>
+<line x1="34" y1="66" x2="294" y2="66"/>
+<line x1="34" y1="40" x2="294" y2="40"/>
+<line x1="34" y1="14" x2="294" y2="14"/>
+</g>
+<line x1="34" y1="144" x2="300" y2="144" stroke="#1f2933"/>
+<line x1="86" y1="274" x2="86" y2="8" stroke="#1f2933"/>
+<text x="34" y="158" text-anchor="middle">−2</text>
+<text x="60" y="158" text-anchor="middle">−1</text>
+<text x="112" y="158" text-anchor="middle">1</text>
+<text x="138" y="158" text-anchor="middle">2</text>
+<text x="164" y="158" text-anchor="middle">3</text>
+<text x="190" y="158" text-anchor="middle">4</text>
+<text x="216" y="158" text-anchor="middle">5</text>
+<text x="242" y="158" text-anchor="middle">6</text>
+<text x="268" y="158" text-anchor="middle">7</text>
+<text x="294" y="158" text-anchor="middle">8</text>
+<text x="81" y="278" text-anchor="end">−5</text>
+<text x="81" y="252" text-anchor="end">−4</text>
+<text x="81" y="226" text-anchor="end">−3</text>
+<text x="81" y="200" text-anchor="end">−2</text>
+<text x="81" y="174" text-anchor="end">−1</text>
+<text x="81" y="122" text-anchor="end">1</text>
+<text x="81" y="96" text-anchor="end">2</text>
+<text x="81" y="70" text-anchor="end">3</text>
+<text x="81" y="44" text-anchor="end">4</text>
+<text x="81" y="18" text-anchor="end">5</text>
+<text x="81" y="158" text-anchor="end">O</text>
+<text x="298" y="138" font-style="italic">x</text><text x="92" y="18" font-style="italic">y</text>
+<polyline points="34.0,202.5 34.9,200.3 35.7,198.2 36.6,196.1 37.5,193.9 38.3,191.8 39.2,189.8 40.1,187.7 40.9,185.6 41.8,183.6 42.7,181.6 43.5,179.5 44.4,177.5 45.3,175.6 46.1,173.6 47.0,171.6 47.9,169.7 48.7,167.8 49.6,165.8 50.5,163.9 51.3,162.1 52.2,160.2 53.1,158.3 53.9,156.5 54.8,154.7 55.7,152.8 56.5,151.0 57.4,149.3 58.3,147.5 59.1,145.7 60.0,144.0 60.9,142.3 61.7,140.6 62.6,138.9 63.5,137.2 64.3,135.5 65.2,133.9 66.1,132.2 66.9,130.6 67.8,129.0 68.7,127.4 69.5,125.8 70.4,124.2 71.3,122.7 72.1,121.1 73.0,119.6 73.9,118.1 74.7,116.6 75.6,115.1 76.5,113.7 77.3,112.2 78.2,110.8 79.1,109.4 79.9,108.0 80.8,106.6 81.7,105.2 82.5,103.8 83.4,102.5 84.3,101.1 85.1,99.8 86.0,98.5 86.9,97.2 87.7,95.9 88.6,94.7 89.5,93.4 90.3,92.2 91.2,91.0 92.1,89.8 92.9,88.6 93.8,87.4 94.7,86.2 95.5,85.1 96.4,83.9 97.3,82.8 98.1,81.7 99.0,80.6 99.9,79.5 100.7,78.5 101.6,77.4 102.5,76.4 103.3,75.4 104.2,74.4 105.1,73.4 105.9,72.4 106.8,71.5 107.7,70.5 108.5,69.6 109.4,68.7 110.3,67.8 111.1,66.9 112.0,66.0 112.9,65.1 113.7,64.3 114.6,63.5 115.5,62.6 116.3,61.8 117.2,61.1 118.1,60.3 118.9,59.5 119.8,58.8 120.7,58.1 121.5,57.3 122.4,56.6 123.3,56.0 124.1,55.3 125.0,54.6 125.9,54.0 126.7,53.4 127.6,52.7 128.5,52.1 129.3,51.6 130.2,51.0 131.1,50.4 131.9,49.9 132.8,49.4 133.7,48.8 134.5,48.3 135.4,47.9 136.3,47.4 137.1,46.9 138.0,46.5 138.9,46.1 139.7,45.7 140.6,45.3 141.5,44.9 142.3,44.5 143.2,44.2 144.1,43.8 144.9,43.5 145.8,43.2 146.7,42.9 147.5,42.6 148.4,42.3 149.3,42.1 150.1,41.8 151.0,41.6 151.9,41.4 152.7,41.2 153.6,41.0 154.5,40.9 155.3,40.7 156.2,40.6 157.1,40.5 157.9,40.4 158.8,40.3 159.7,40.2 160.5,40.1 161.4,40.1 162.3,40.0 163.1,40.0 164.0,40.0 164.9,40.0 165.7,40.0 166.6,40.1 167.5,40.1 168.3,40.2 169.2,40.3 170.1,40.4 170.9,40.5 171.8,40.6 172.7,40.7 173.5,40.9 174.4,41.0 175.3,41.2 176.1,41.4 177.0,41.6 177.9,41.8 178.7,42.1 179.6,42.3 180.5,42.6 181.3,42.9 182.2,43.2 183.1,43.5 183.9,43.8 184.8,44.2 185.7,44.5 186.5,44.9 187.4,45.3 188.3,45.7 189.1,46.1 190.0,46.5 190.9,46.9 191.7,47.4 192.6,47.9 193.5,48.3 194.3,48.8 195.2,49.4 196.1,49.9 196.9,50.4 197.8,51.0 198.7,51.6 199.5,52.1 200.4,52.7 201.3,53.4 202.1,54.0 203.0,54.6 203.9,55.3 204.7,56.0 205.6,56.6 206.5,57.3 207.3,58.1 208.2,58.8 209.1,59.5 209.9,60.3 210.8,61.1 211.7,61.8 212.5,62.6 213.4,63.5 214.3,64.3 215.1,65.1 216.0,66.0 216.9,66.9 217.7,67.8 218.6,68.7 219.5,69.6 220.3,70.5 221.2,71.5 222.1,72.4 222.9,73.4 223.8,74.4 224.7,75.4 225.5,76.4 226.4,77.4 227.3,78.5 228.1,79.5 229.0,80.6 229.9,81.7 230.7,82.8 231.6,83.9 232.5,85.1 233.3,86.2 234.2,87.4 235.1,88.6 235.9,89.8 236.8,91.0 237.7,92.2 238.5,93.4 239.4,94.7 240.3,95.9 241.1,97.2 242.0,98.5 242.9,99.8 243.7,101.1 244.6,102.5 245.5,103.8 246.3,105.2 247.2,106.6 248.1,108.0 248.9,109.4 249.8,110.8 250.7,112.2 251.5,113.7 252.4,115.1 253.3,116.6 254.1,118.1 255.0,119.6 255.9,121.1 256.7,122.7 257.6,124.2 258.5,125.8 259.3,127.4 260.2,129.0 261.1,130.6 261.9,132.2 262.8,133.9 263.7,135.5 264.5,137.2 265.4,138.9 266.3,140.6 267.1,142.3 268.0,144.0 268.9,145.7 269.7,147.5 270.6,149.3 271.5,151.0 272.3,152.8 273.2,154.7 274.1,156.5 274.9,158.3 275.8,160.2 276.7,162.1 277.5,163.9 278.4,165.8 279.3,167.8 280.1,169.7 281.0,171.6 281.9,173.6 282.7,175.6 283.6,177.5 284.5,179.5 285.3,181.6 286.2,183.6 287.1,185.6 287.9,187.7 288.8,189.8 289.7,191.8 290.5,193.9 291.4,196.1 292.3,198.2 293.1,200.3 294.0,202.5" fill="none" stroke="#1b6ca8" stroke-width="2.4"/>
+<circle cx="164" cy="40" r="4" fill="#1b6ca8" stroke="#1b6ca8" stroke-width="2"/>
+<text x="270.6" y="211.6" fill="#1b6ca8" style="fill:#1b6ca8;font-weight:700;font-size:14px">g</text>
+</svg></div>
+<ol type="a">
+<li>Lees het domein en het bereik van f af. Gebruik intervalnotatie. <i>(1p)</i><span class="en">Read off the domain and the range of f. Use interval notation.</span></li>
+<li>Lees het domein en het bereik van g af. <i>(1p)</i><span class="en">Read off the domain and the range of g.</span></li>
+<li>De formule van f is f(x) = a + √(x + b). Bepaal a en b. <i>(1p)</i><span class="en">The formula of f is f(x) = a + √(x + b). Find a and b.</span></li>
+</ol><div class="lines l4"></div></div>
+
+<div class="q"><span class="num">9</span><span class="p">4p</span>
+Geef het domein en het bereik van de functies. Licht je antwoord toe. <span class="tag ex">exact · zonder GR</span>
+<span class="en">Give the domain and the range of the functions. Explain your answer. (No GR.)</span>
+<ol type="a">
+<li>f(x) = 5 − √(12 − 3x) <i>(2p)</i></li>
+<li>g(x) = 12 / (x<sup>2</sup> + 4) <i>(2p)</i></li>
+</ol><div class="lines l5"></div></div>
+
+<div class="q"><span class="num">10</span><span class="p">6p</span>
+Gegeven is de gebroken functie f(x) = 4 − 6 / (2x + 4).
+<span class="en">The rational function f(x) = 4 − 6 / (2x + 4) is given.</span>
+<ol type="a">
+<li>Geef het domein van f. <i>(1p)</i><span class="en">Give the domain of f.</span></li>
+<li>Geef van elke asymptoot van de grafiek van f een vergelijking. Licht toe. <i>(2p)</i><span class="en">Give an equation for each asymptote of the graph of f. Explain.</span></li>
+<li>Geef het bereik van f. <i>(1p)</i><span class="en">Give the range of f.</span></li>
+<li>Gegeven is ook g(x) = 10 / (x<sup>2</sup> − 2x − 8). Bereken exact de vergelijkingen van alle asymptoten van de grafiek van g. <span class="tag ex">exact · zonder GR</span> <i>(2p)</i><span class="en">Also given is g(x) = 10 / (x² − 2x − 8). Calculate exactly the equations of all asymptotes of the graph of g.</span></li>
+</ol><div class="lines l5"></div></div>
+
+<h2>Deel D – Soorten functies en transformaties (3.3 en 3.4) <span class="pts">12 punten</span></h2>
+<p class="en">Part D – Types of functions and transformations</p>
+
+<div class="q"><span class="num">11</span><span class="p">4p</span>
+<ol type="a">
+<li>Welk soort functie is elk van de volgende functies? <i>(2p)</i><span class="en">What type of function is each of the following?</span>
+<div class="eq">k(x) = 5 · 1,2<sup>x</sup> &nbsp;·&nbsp; l(x) = 3 + √(2x − 1) &nbsp;·&nbsp; m(x) = 7 / (x + 1) &nbsp;·&nbsp; n(x) = 9</div></li>
+<li>Onderzoek van elke functie of het een polynoomfunctie is. Geef zo ja de graad. <i>(2p)</i><span class="en">For each function, investigate whether it is a polynomial function. If so, give its degree.</span>
+<div class="eq">p(x) = (x<sup>2</sup> − 3)(2x<sup>3</sup> + x) &nbsp;·&nbsp; q(x) = 3x<sup>2</sup>(x − 2) − 3x<sup>3</sup> + 4 &nbsp;·&nbsp; r(x) = x<sup>2</sup>√x + 1</div></li>
+</ol><div class="lines l5"></div></div>
+
+<div class="q"><span class="num">12</span><span class="p">8p</span>
+<ol type="a">
+<li>De grafiek van f(x) = x<sup>2</sup> − 2x wordt eerst 3 naar links verschoven en daarna 2 omlaag. Geef de formule van de beeldgrafiek, zonder haakjes. <i>(2p)</i><span class="en">The graph of f(x) = x² − 2x is first shifted 3 to the left and then 2 down. Give the formula of the image graph, without brackets.</span></li>
+<li>De grafiek van g(x) = 1 + √x wordt eerst 4 omhoog verschoven en daarna vermenigvuldigd ten opzichte van de x-as met −½. Geef de formule van de beeldgrafiek. <i>(2p)</i><span class="en">The graph of g(x) = 1 + √x is first shifted 4 up and then multiplied by −½ with respect to the x-axis. Give the formula of the image graph.</span></li>
+<li>Voer de twee transformaties van b in de omgekeerde volgorde uit. Geef de formule en leg uit waarom je een andere formule krijgt. <i>(1p)</i><span class="en">Carry out the two transformations of b in the reverse order. Give the formula and explain why you get a different formula.</span></li>
+</ol>
+In de figuur zijn de grafieken getekend van k(x) = 2<sup>x</sup> (gestippeld) en h(x) = 3 − 2 · 2<sup>x</sup>.
+<span class="en">The figure shows the graphs of k(x) = 2^x (dashed) and h(x) = 3 − 2 · 2^x.</span>
+<svg width="250" height="352" viewBox="0 0 250 352" style="display:block;margin:8px 0">
+<g stroke="#e3e8ee">
+<line x1="34" y1="14" x2="34" y2="322"/>
+<line x1="62" y1="14" x2="62" y2="322"/>
+<line x1="90" y1="14" x2="90" y2="322"/>
+<line x1="118" y1="14" x2="118" y2="322"/>
+<line x1="146" y1="14" x2="146" y2="322"/>
+<line x1="174" y1="14" x2="174" y2="322"/>
+<line x1="202" y1="14" x2="202" y2="322"/>
+<line x1="230" y1="14" x2="230" y2="322"/>
+<line x1="34" y1="322" x2="230" y2="322"/>
+<line x1="34" y1="294" x2="230" y2="294"/>
+<line x1="34" y1="266" x2="230" y2="266"/>
+<line x1="34" y1="238" x2="230" y2="238"/>
+<line x1="34" y1="210" x2="230" y2="210"/>
+<line x1="34" y1="182" x2="230" y2="182"/>
+<line x1="34" y1="154" x2="230" y2="154"/>
+<line x1="34" y1="126" x2="230" y2="126"/>
+<line x1="34" y1="98" x2="230" y2="98"/>
+<line x1="34" y1="70" x2="230" y2="70"/>
+<line x1="34" y1="42" x2="230" y2="42"/>
+<line x1="34" y1="14" x2="230" y2="14"/>
+</g>
+<line x1="34" y1="154" x2="236" y2="154" stroke="#1f2933"/>
+<line x1="146" y1="322" x2="146" y2="8" stroke="#1f2933"/>
+<text x="34" y="168" text-anchor="middle">−4</text>
+<text x="62" y="168" text-anchor="middle">−3</text>
+<text x="90" y="168" text-anchor="middle">−2</text>
+<text x="118" y="168" text-anchor="middle">−1</text>
+<text x="174" y="168" text-anchor="middle">1</text>
+<text x="202" y="168" text-anchor="middle">2</text>
+<text x="230" y="168" text-anchor="middle">3</text>
+<text x="141" y="326" text-anchor="end">−6</text>
+<text x="141" y="298" text-anchor="end">−5</text>
+<text x="141" y="270" text-anchor="end">−4</text>
+<text x="141" y="242" text-anchor="end">−3</text>
+<text x="141" y="214" text-anchor="end">−2</text>
+<text x="141" y="186" text-anchor="end">−1</text>
+<text x="141" y="130" text-anchor="end">1</text>
+<text x="141" y="102" text-anchor="end">2</text>
+<text x="141" y="74" text-anchor="end">3</text>
+<text x="141" y="46" text-anchor="end">4</text>
+<text x="141" y="18" text-anchor="end">5</text>
+<text x="141" y="168" text-anchor="end">O</text>
+<text x="234" y="148" font-style="italic">x</text><text x="152" y="18" font-style="italic">y</text>
+<polyline points="34.0,152.2 34.6,152.2 35.2,152.2 35.8,152.2 36.4,152.1 37.0,152.1 37.5,152.1 38.1,152.1 38.7,152.0 39.3,152.0 39.9,152.0 40.5,151.9 41.1,151.9 41.7,151.9 42.3,151.9 42.9,151.8 43.5,151.8 44.0,151.8 44.6,151.7 45.2,151.7 45.8,151.7 46.4,151.6 47.0,151.6 47.6,151.6 48.2,151.5 48.8,151.5 49.4,151.4 50.0,151.4 50.5,151.4 51.1,151.3 51.7,151.3 52.3,151.2 52.9,151.2 53.5,151.2 54.1,151.1 54.7,151.1 55.3,151.0 55.9,151.0 56.5,150.9 57.0,150.9 57.6,150.9 58.2,150.8 58.8,150.8 59.4,150.7 60.0,150.7 60.6,150.6 61.2,150.6 61.8,150.5 62.4,150.5 62.9,150.4 63.5,150.4 64.1,150.3 64.7,150.3 65.3,150.2 65.9,150.1 66.5,150.1 67.1,150.0 67.7,150.0 68.3,149.9 68.9,149.9 69.4,149.8 70.0,149.7 70.6,149.7 71.2,149.6 71.8,149.5 72.4,149.5 73.0,149.4 73.6,149.3 74.2,149.3 74.8,149.2 75.4,149.1 75.9,149.1 76.5,149.0 77.1,148.9 77.7,148.8 78.3,148.8 78.9,148.7 79.5,148.6 80.1,148.5 80.7,148.4 81.3,148.4 81.9,148.3 82.4,148.2 83.0,148.1 83.6,148.0 84.2,147.9 84.8,147.8 85.4,147.8 86.0,147.7 86.6,147.6 87.2,147.5 87.8,147.4 88.4,147.3 88.9,147.2 89.5,147.1 90.1,147.0 90.7,146.9 91.3,146.8 91.9,146.7 92.5,146.6 93.1,146.4 93.7,146.3 94.3,146.2 94.9,146.1 95.4,146.0 96.0,145.9 96.6,145.8 97.2,145.6 97.8,145.5 98.4,145.4 99.0,145.3 99.6,145.1 100.2,145.0 100.8,144.9 101.4,144.7 101.9,144.6 102.5,144.5 103.1,144.3 103.7,144.2 104.3,144.0 104.9,143.9 105.5,143.7 106.1,143.6 106.7,143.4 107.3,143.3 107.9,143.1 108.4,143.0 109.0,142.8 109.6,142.6 110.2,142.5 110.8,142.3 111.4,142.1 112.0,141.9 112.6,141.8 113.2,141.6 113.8,141.4 114.3,141.2 114.9,141.0 115.5,140.8 116.1,140.6 116.7,140.4 117.3,140.2 117.9,140.0 118.5,139.8 119.1,139.6 119.7,139.4 120.3,139.2 120.8,139.0 121.4,138.8 122.0,138.5 122.6,138.3 123.2,138.1 123.8,137.8 124.4,137.6 125.0,137.4 125.6,137.1 126.2,136.9 126.8,136.6 127.3,136.4 127.9,136.1 128.5,135.8 129.1,135.6 129.7,135.3 130.3,135.0 130.9,134.7 131.5,134.5 132.1,134.2 132.7,133.9 133.3,133.6 133.8,133.3 134.4,133.0 135.0,132.7 135.6,132.3 136.2,132.0 136.8,131.7 137.4,131.4 138.0,131.0 138.6,130.7 139.2,130.4 139.8,130.0 140.3,129.7 140.9,129.3 141.5,128.9 142.1,128.6 142.7,128.2 143.3,127.8 143.9,127.4 144.5,127.0 145.1,126.6 145.7,126.2 146.3,125.8 146.8,125.4 147.4,125.0 148.0,124.6 148.6,124.1 149.2,123.7 149.8,123.2 150.4,122.8 151.0,122.3 151.6,121.9 152.2,121.4 152.8,120.9 153.3,120.4 153.9,119.9 154.5,119.4 155.1,118.9 155.7,118.4 156.3,117.9 156.9,117.3 157.5,116.8 158.1,116.3 158.7,115.7 159.2,115.1 159.8,114.6 160.4,114.0 161.0,113.4 161.6,112.8 162.2,112.2 162.8,111.6 163.4,110.9 164.0,110.3 164.6,109.7 165.2,109.0 165.7,108.3 166.3,107.7 166.9,107.0 167.5,106.3 168.1,105.6 168.7,104.9 169.3,104.2 169.9,103.4 170.5,102.7 171.1,101.9 171.7,101.2 172.2,100.4 172.8,99.6 173.4,98.8 174.0,98.0 174.6,97.1 175.2,96.3 175.8,95.5 176.4,94.6 177.0,93.7 177.6,92.8 178.2,91.9 178.7,91.0 179.3,90.1 179.9,89.1 180.5,88.2 181.1,87.2 181.7,86.2 182.3,85.2 182.9,84.2 183.5,83.2 184.1,82.2 184.7,81.1 185.2,80.0 185.8,78.9 186.4,77.8 187.0,76.7 187.6,75.6 188.2,74.4 188.8,73.2 189.4,72.1 190.0,70.8 190.6,69.6 191.2,68.4 191.7,67.1 192.3,65.8 192.9,64.5 193.5,63.2 194.1,61.9 194.7,60.5 195.3,59.1 195.9,57.7 196.5,56.3 197.1,54.9 197.7,53.4 198.2,51.9 198.8,50.4 199.4,48.9 200.0,47.4 200.6,45.8 201.2,44.2 201.8,42.6 202.4,40.9 203.0,39.3 203.6,37.6 204.2,35.9 204.7,34.1 205.3,32.4 205.9,30.6 206.5,28.8 207.1,26.9 207.7,25.0 208.3,23.1 208.9,21.2 209.5,19.3 210.1,17.3 210.6,15.3 211.2,13.2" fill="none" stroke="#1b6ca8" stroke-width="2.4" stroke-dasharray="6 4"/>
+<polyline points="34.0,73.5 34.5,73.5 35.0,73.6 35.6,73.6 36.1,73.7 36.6,73.7 37.1,73.8 37.7,73.8 38.2,73.9 38.7,73.9 39.2,74.0 39.7,74.0 40.3,74.1 40.8,74.1 41.3,74.2 41.8,74.2 42.4,74.3 42.9,74.4 43.4,74.4 43.9,74.5 44.5,74.5 45.0,74.6 45.5,74.7 46.0,74.7 46.5,74.8 47.1,74.8 47.6,74.9 48.1,75.0 48.6,75.0 49.2,75.1 49.7,75.2 50.2,75.2 50.7,75.3 51.2,75.4 51.8,75.4 52.3,75.5 52.8,75.6 53.3,75.6 53.9,75.7 54.4,75.8 54.9,75.9 55.4,75.9 56.0,76.0 56.5,76.1 57.0,76.2 57.5,76.3 58.0,76.3 58.6,76.4 59.1,76.5 59.6,76.6 60.1,76.7 60.7,76.8 61.2,76.9 61.7,76.9 62.2,77.0 62.7,77.1 63.3,77.2 63.8,77.3 64.3,77.4 64.8,77.5 65.4,77.6 65.9,77.7 66.4,77.8 66.9,77.9 67.5,78.0 68.0,78.1 68.5,78.2 69.0,78.3 69.5,78.4 70.1,78.5 70.6,78.7 71.1,78.8 71.6,78.9 72.2,79.0 72.7,79.1 73.2,79.2 73.7,79.4 74.2,79.5 74.8,79.6 75.3,79.7 75.8,79.9 76.3,80.0 76.9,80.1 77.4,80.2 77.9,80.4 78.4,80.5 78.9,80.6 79.5,80.8 80.0,80.9 80.5,81.1 81.0,81.2 81.6,81.4 82.1,81.5 82.6,81.7 83.1,81.8 83.7,82.0 84.2,82.1 84.7,82.3 85.2,82.4 85.7,82.6 86.3,82.8 86.8,82.9 87.3,83.1 87.8,83.3 88.4,83.4 88.9,83.6 89.4,83.8 89.9,84.0 90.4,84.2 91.0,84.3 91.5,84.5 92.0,84.7 92.5,84.9 93.1,85.1 93.6,85.3 94.1,85.5 94.6,85.7 95.2,85.9 95.7,86.1 96.2,86.3 96.7,86.5 97.2,86.7 97.8,87.0 98.3,87.2 98.8,87.4 99.3,87.6 99.9,87.9 100.4,88.1 100.9,88.3 101.4,88.6 101.9,88.8 102.5,89.1 103.0,89.3 103.5,89.6 104.0,89.8 104.6,90.1 105.1,90.3 105.6,90.6 106.1,90.9 106.7,91.1 107.2,91.4 107.7,91.7 108.2,92.0 108.7,92.3 109.3,92.6 109.8,92.8 110.3,93.1 110.8,93.4 111.4,93.8 111.9,94.1 112.4,94.4 112.9,94.7 113.4,95.0 114.0,95.3 114.5,95.7 115.0,96.0 115.5,96.3 116.1,96.7 116.6,97.0 117.1,97.4 117.6,97.7 118.1,98.1 118.7,98.5 119.2,98.8 119.7,99.2 120.2,99.6 120.8,100.0 121.3,100.4 121.8,100.8 122.3,101.2 122.9,101.6 123.4,102.0 123.9,102.4 124.4,102.8 124.9,103.3 125.5,103.7 126.0,104.1 126.5,104.6 127.0,105.0 127.6,105.5 128.1,105.9 128.6,106.4 129.1,106.9 129.6,107.4 130.2,107.8 130.7,108.3 131.2,108.8 131.7,109.3 132.3,109.9 132.8,110.4 133.3,110.9 133.8,111.4 134.4,112.0 134.9,112.5 135.4,113.1 135.9,113.6 136.4,114.2 137.0,114.8 137.5,115.4 138.0,116.0 138.5,116.5 139.1,117.2 139.6,117.8 140.1,118.4 140.6,119.0 141.1,119.7 141.7,120.3 142.2,121.0 142.7,121.6 143.2,122.3 143.8,123.0 144.3,123.7 144.8,124.4 145.3,125.1 145.9,125.8 146.4,126.5 146.9,127.3 147.4,128.0 147.9,128.8 148.5,129.5 149.0,130.3 149.5,131.1 150.0,131.9 150.6,132.7 151.1,133.5 151.6,134.3 152.1,135.2 152.6,136.0 153.2,136.9 153.7,137.7 154.2,138.6 154.7,139.5 155.3,140.4 155.8,141.3 156.3,142.3 156.8,143.2 157.3,144.2 157.9,145.1 158.4,146.1 158.9,147.1 159.4,148.1 160.0,149.1 160.5,150.2 161.0,151.2 161.5,152.3 162.1,153.3 162.6,154.4 163.1,155.5 163.6,156.6 164.1,157.8 164.7,158.9 165.2,160.1 165.7,161.2 166.2,162.4 166.8,163.6 167.3,164.8 167.8,166.1 168.3,167.3 168.8,168.6 169.4,169.9 169.9,171.2 170.4,172.5 170.9,173.8 171.5,175.2 172.0,176.5 172.5,177.9 173.0,179.3 173.6,180.8 174.1,182.2 174.6,183.7 175.1,185.1 175.6,186.6 176.2,188.2 176.7,189.7 177.2,191.3 177.7,192.8 178.3,194.4 178.8,196.1 179.3,197.7 179.8,199.4 180.3,201.1 180.9,202.8 181.4,204.5 181.9,206.2 182.4,208.0 183.0,209.8 183.5,211.6 184.0,213.5 184.5,215.3 185.1,217.2 185.6,219.2 186.1,221.1 186.6,223.1 187.1,225.1 187.7,227.1 188.2,229.1 188.7,231.2 189.2,233.3 189.8,235.4 190.3,237.6 190.8,239.8" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+<circle cx="146" cy="126" r="4" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="174" cy="182" r="4" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<circle cx="174" cy="98" r="4" fill="#1b6ca8" stroke="#1b6ca8" stroke-width="2"/>
+<text x="190.79999999999998" y="33.60000000000001" fill="#1b6ca8" style="fill:#1b6ca8;font-weight:700;font-size:14px">k</text>
+<text x="181.0" y="254.79999999999998" fill="#c0392b" style="fill:#c0392b;font-weight:700;font-size:14px">h</text>
+</svg>
+<ol type="a" start="4">
+<li>Geef aan hoe de grafiek van h ontstaat uit de grafiek van k. Noem de transformaties in de goede volgorde. <i>(2p)</i><span class="en">State how the graph of h is obtained from the graph of k. Name the transformations in the correct order.</span></li>
+<li>Geef de vergelijking van de horizontale asymptoot van de grafiek van h en geef het bereik van h. <i>(1p)</i><span class="en">Give the equation of the horizontal asymptote of the graph of h and give the range of h.</span></li>
+</ol><div class="lines l6"></div></div>
+
+<h2>Deel E – Vergelijkingen oplossen (3.5) <span class="pts">12 punten</span></h2>
+<p class="en">Part E – Solving equations</p>
+
+<div class="q"><span class="num">13</span><span class="p">5p</span>
+Los exact op. <span class="tag ex">exact · zonder GR</span>
+<span class="en">Solve exactly. (No GR.)</span>
+<ol type="a">
+<li>x − 2 = √(x + 10) <i>(3p)</i><span class="en">Hint: check every answer in the original equation.</span></li>
+<li>x<sup>4</sup> − 7x<sup>2</sup> = 18 <i>(2p)</i></li>
+</ol><div class="lines l6"></div></div>
+
+<div class="q"><span class="num">14</span><span class="p">4p</span>
+Los algebraïsch op. <span class="tag ex">algebraïsch · zonder GR</span>
+<span class="en">Solve algebraically. (Work it out by hand, no GR.)</span>
+<ol type="a">
+<li>(x − 4)(x<sup>2</sup> + 1) = 5(x − 4) <i>(2p)</i><span class="en">Hint: do not divide by (x − 4).</span></li>
+<li>8 / (x + 1) = x − 1 <i>(2p)</i></li>
+</ol><div class="lines l5"></div></div>
+
+<div class="q"><span class="num">15</span><span class="p">3p</span>
+Gegeven zijn f(x) = x<sup>3</sup> − 3x + 1 en g(x) = √(x + 3). <span class="tag gr">GR toegestaan</span>
+<span class="en">The functions f(x) = x³ − 3x + 1 and g(x) = √(x + 3) are given. (GR allowed.)</span>
+<ol type="a">
+<li>Los op: f(x) = g(x). Rond af op twee decimalen. Schrijf op wat je in de GR invoert. <i>(2p)</i><span class="en">Solve f(x) = g(x). Round to two decimal places. Write down what you enter in the GR.</span></li>
+<li>Los op: f(x) &gt; g(x). <i>(1p)</i><span class="en">Solve f(x) &gt; g(x).</span></li>
+</ol><div class="lines l5"></div></div>
+
+<p class="end">Einde van de toets · <i>End of the test</i></p>
+
+<section class="answers">
+<h1>Uitwerkingen en correctievoorschrift</h1>
+<p class="sub">Oefentoets TEA 2 – H2 Machtsfuncties en H3 Functies en grafieken · 68 punten<span class="en">Worked solutions and marking scheme. Each step has a short English line saying why it is done.</span></p>
+<div class="rules"><b>Nakijken</b> <span class="en" style="display:inline">· How to mark</span>
+<ul>
+<li>Punten per stap (zie de groene regels). Een fout aan het begin, daarna goed doorgewerkt: de volgende stappen tellen mee.<span class="en">Points per step (see the green lines). An early mistake followed by correct working still earns the later points.</span></li>
+<li>Bij een <span class="tag ex">exact</span>-vraag levert alleen een GR-antwoord of een afgerond decimaal getal hooguit 0 punten voor het antwoord op.<span class="en">On an "exact" question, a calculator-only answer or a rounded decimal earns no point for the answer.</span></li>
+<li>Bij een GR-vraag moet de invoer (Y1, Y2, optie) genoteerd zijn voor het eerste punt.<span class="en">On a GR question she must write down what she entered (Y1, Y2, menu option) to earn the first point.</span></li>
+<li>Cijfer = 1 + 9 × (punten ÷ 68), afgerond op één decimaal. 5,5 of hoger is voldoende.<span class="en">Grade = 1 + 9 × (points ÷ 68), rounded to one decimal. 5.5 or higher is a pass.</span></li>
+</ul></div>
+<table class="grid small grade">
+<tr><th>punten</th><td>68</td><td>61</td><td>54</td><td>48</td><td>41</td><td>37</td><td>34</td><td>27</td><td>20</td><td>14</td></tr>
+<tr><th>cijfer</th><td>10</td><td>9,1</td><td>8,1</td><td>7,4</td><td>6,4</td><td>5,9</td><td>5,5</td><td>4,6</td><td>3,6</td><td>2,9</td></tr>
+</table>
+
+<h2>Deel A – Machten en machtsfuncties <span class="pts">16 punten</span></h2>
+
+<div class="q"><span class="num">1</span><span class="p">4p</span><div class="ans">
+<div class="sub-a">a <b class="k">Methode:</b> eerst de haakjes uitwerken met (a·b)<sup>n</sup> = a<sup>n</sup>·b<sup>n</sup> en (g<sup>a</sup>)<sup>b</sup> = g<sup>a·b</sup>, dan delen met g<sup>a</sup>/g<sup>b</sup> = g<sup>a−b</sup>.
+<span class="en">The power outside the bracket applies to the 2 as well as to x³. Then dividing powers of x means subtracting exponents.</span>
+<span class="calc">(2x<sup>3</sup>)<sup>4</sup> = 2<sup>4</sup> · x<sup>12</sup> = 16x<sup>12</sup>
+16x<sup>12</sup> / (8x<sup>15</sup>) = 2 · x<sup>12−15</sup> = 2x<sup>−3</sup> = <b>2 / x<sup>3</sup></b></span>
+<span class="en">A negative exponent means "one over": x⁻³ = 1/x³. Only the x goes to the bottom, the 2 stays on top.</span>
+<span class="mark">1p 16x<sup>12</sup> · 1p 2/x<sup>3</sup></span></div>
+<div class="sub-a">b <b class="k">Methode:</b> een macht met negatieve exponent in de noemer gaat naar de teller met positieve exponent.
+<span class="calc">10 / (4x<sup>−3</sup>) = (10/4) · x<sup>3</sup> = <b>2½x<sup>3</sup></b> (= 5x<sup>3</sup>/2)</span>
+<span class="en">1/x⁻³ = x³, so the x³ moves up; 10/4 simplifies to 2.5.</span><span class="mark">1p</span></div>
+<div class="sub-a">c <span class="calc">x<sup>0</sup> = 1
+4 · 3 · x<sup>−2+7</sup> = <b>12x<sup>5</sup></b></span>
+<span class="en">Multiply the numbers (4 × 3) and add the exponents (−2 + 7); anything to the power 0 is 1.</span><span class="mark">1p</span></div></div>
+<div class="tip">The classic mistakes: (2x³)⁴ = 2x¹² (forgetting 2⁴ = 16) and 2x⁻³ = 1/(2x³). Same type as book exercises 3, 8 and 9 (p55–56) and L2 (p76).</div></div>
+
+<div class="q"><span class="num">2</span><span class="p">5p</span><div class="ans">
+<div class="sub-a">a <b class="k">Methode:</b> wortels schrijven als machten (∛a = a<sup>1/3</sup>, √a = a<sup>1/2</sup>), dan exponenten optellen/aftrekken met een gemeenschappelijke noemer.
+<span class="en">Turn every root into a power first; then the ordinary power rules work.</span>
+<span class="calc">(a<sup>1/3</sup> · a<sup>2</sup>) / a<sup>1/2</sup> = a<sup>1/3 + 2 − 1/2</sup>
+1/3 + 2 − 1/2 = 2/6 + 12/6 − 3/6 = 11/6
+= <b>a<sup>11/6</sup></b> (= a<sup>1⅚</sup>)</span>
+<span class="en">Use sixths as the common denominator: 2/6 + 12/6 − 3/6 = 11/6.</span>
+<span class="mark">1p wortels als machten · 1p a<sup>11/6</sup></span></div>
+<div class="sub-a">b <b class="k">Methode:</b> minteken → 1 gedeeld door; noemer van de breuk = wortel, teller = macht.
+<span class="calc">x<sup>−2/5</sup> = 1 / x<sup>2/5</sup> = <b>1 / <sup>5</sup>√(x<sup>2</sup>)</b></span>
+<span class="en">The bottom number 5 of the exponent is the root, the top number 2 is the power.</span><span class="mark">1p</span></div>
+<div class="sub-a">c <b class="k">Methode:</b> g<sup>m/n</sup> = (<sup>n</sup>√g)<sup>m</sup>; eerst de wortel nemen, dan de macht (dat geeft kleine getallen).
+<span class="calc">27<sup>2/3</sup> = (∛27)<sup>2</sup> = 3<sup>2</sup> = 9
+16<sup>−1/4</sup> = 1 / <sup>4</sup>√16 = 1/2
+9 · ½ = <b>4½</b></span>
+<span class="en">Cube root of 27 is 3, squared is 9. The fourth root of 16 is 2, and the minus sign makes it ½ (not −2).</span>
+<span class="mark">1p 27<sup>2/3</sup> = 9 · 1p 16<sup>−1/4</sup> = ½ en antwoord 4½</span></div></div>
+<div class="tip">Watch for swapping root and power (x^(2/5) is the 5th root of x², not the square root of x⁵) and for thinking a negative exponent gives a negative number (16^(−1/4) = ½). Book exercises 15, 18 and 19 (p59–60) and L4 (p76).</div></div>
+
+<div class="q"><span class="num">3</span><span class="p">4p</span><div class="ans">
+<div class="sub-a">a <b>g</b>: x<sup>3/4</sup> heeft een gebroken exponent (<sup>4</sup>√(x<sup>3</sup>)), en machten met een gebroken exponent bestaan alleen voor x ≥ 0. f heeft een geheel getal als exponent. <span class="mark">1p</span>
+<span class="en">A fractional exponent is a root in disguise, and the book only defines it for a base ≥ 0.</span></div>
+<div class="sub-a">b <span class="calc">f(x) = 4 / x<sup>2</sup>    g(x) = <sup>4</sup>√(x<sup>3</sup>)</span><span class="mark">1p (beide goed)</span>
+<span class="en">Only the x goes under the fraction line (not 1/(4x²)); exponent 3/4 means 4th root of x³.</span></div>
+<div class="sub-a">c Verticale asymptoot <b>x = 0</b> (delen door 0 kan niet), horizontale asymptoot <b>y = 0</b> (4/x<sup>2</sup> → 0 als x ver van 0 ligt). <span class="mark">1p (beide als vergelijking)</span>
+<span class="en">Asymptotes must be written as equations "x = 0" and "y = 0", not just as numbers.</span></div>
+<div class="sub-a">d <b>Lijnsymmetrisch</b> in de y-as: de exponent −2 is even, dus f(−x) = 4/(−x)<sup>2</sup> = 4/x<sup>2</sup> = f(x). <span class="mark">1p met reden</span>
+<span class="en">Even exponent → mirror image in the y-axis; odd exponent would give point symmetry in O.</span></div></div>
+<div class="tip">Like book exercises 22 and 23 (p62–63) and L5 (p77). Ask her what changes for 4x⁻³ (then point-symmetric).</div></div>
+
+<div class="q"><span class="num">4</span><span class="p">3p</span><div class="ans">
+<div class="sub-a">a <b class="k">Gegeven:</b> G = 4,0 kg. <b class="k">Gevraagd:</b> H.
+<span class="calc">H = 241 · 4,0<sup>−0,25</sup> = 170,41… → <b>H ≈ 170 slagen per minuut</b></span>
+<span class="en">Just substitute G = 4.0. On the GR type 241*4^(-0.25) with brackets around the exponent.</span><span class="mark">1p</span></div>
+<div class="sub-a">b <b class="k">Methode:</b> vul 16G in voor G en splits de macht met (a·b)<sup>n</sup> = a<sup>n</sup>·b<sup>n</sup>.
+<span class="calc">H<sub>paard</sub> = 241 · (16G)<sup>−0,25</sup> = 16<sup>−0,25</sup> · 241 · G<sup>−0,25</sup> = 16<sup>−0,25</sup> · H<sub>pony</sub>
+16<sup>−0,25</sup> = 16<sup>−1/4</sup> = 1 / <sup>4</sup>√16 = 1/2
+dus H<sub>paard</sub> = ½ · H<sub>pony</sub></span>
+<span class="en">Call the pony's weight G; the horse is 16G. Splitting (16G)^(−0.25) shows the formula is multiplied by 16^(−0.25), and that equals exactly ½ because the 4th root of 16 is 2.</span>
+<span class="mark">1p (16G)<sup>−0,25</sup> = 16<sup>−0,25</sup> · G<sup>−0,25</sup> · 1p 16<sup>−0,25</sup> = ½ exact</span>
+<span class="en">Not acceptable as "toon aan": trying one example (e.g. 10 kg and 160 kg) on the calculator. That checks one case, it does not show it in general.</span></div></div>
+<div class="tip">Same reasoning as book exercise 44b (brain weight when body weight doubles, p72) and the context in exercise 28 (p64).</div></div>
+
+<h2>Deel B – Vergelijkingen en herleiden <span class="pts">15 punten</span></h2>
+
+<div class="q"><span class="num">5</span><span class="p">7p</span><div class="ans">
+<b class="k">Methode (a–d):</b> eerst de macht alleen zetten (balansmethode), dan "terugrekenen" met de n-de wortel: n oneven → één oplossing, n even → ± als c &gt; 0, geen als c &lt; 0.
+<span class="en">Get the power on its own first, then undo it with a root. Odd/even decides how many answers.</span>
+<div class="sub-a">a <span class="calc">3x<sup>4</sup> = 48 → x<sup>4</sup> = 16
+even, 16 &gt; 0 → x = <sup>4</sup>√16 ∨ x = −<sup>4</sup>√16 → <b>x = 2 ∨ x = −2</b></span><span class="mark">1p (beide)</span>
+<span class="en">Even power: two answers, plus and minus.</span></div>
+<div class="sub-a">b <span class="calc">2x<sup>5</sup> = −64 → x<sup>5</sup> = −32
+oneven → x = <sup>5</sup>√(−32) → <b>x = −2</b></span><span class="mark">1p</span>
+<span class="en">Odd power: exactly one answer, and it may be negative: (−2)⁵ = −32.</span></div>
+<div class="sub-a">c <span class="calc">x<sup>6</sup> = −4 → even macht is nooit negatief → <b>geen oplossing</b></span><span class="mark">1p</span>
+<span class="en">Any number to an even power is ≥ 0, so it can never be −4.</span></div>
+<div class="sub-a">d <span class="calc">x<sup>−3</sup> = 8 → 1/x<sup>3</sup> = 8 → 8x<sup>3</sup> = 1 → x<sup>3</sup> = 1/8 → <b>x = ½</b></span><span class="mark">1p</span>
+<span class="en">Rewrite x⁻³ as 1/x³ and cross-multiply; the cube root of 1/8 is 1/2.</span></div>
+<div class="sub-a">e <span class="calc">x<sup>2/3</sup> = 16 → x = 16<sup>3/2</sup> = (√16)<sup>3</sup> = 4<sup>3</sup> = <b>64</b></span><span class="mark">1p</span>
+<span class="en">Raise both sides to the reciprocal exponent 3/2, because (2/3)·(3/2) = 1 leaves x on its own.</span></div>
+<div class="sub-a">f <b class="k">Methode:</b> alles naar één kant, grootste macht van x buiten haakjes, dan A·B = 0 → A = 0 ∨ B = 0.
+<span class="calc">x<sup>7</sup> − 9x<sup>4</sup> = 0
+x<sup>4</sup>(x<sup>3</sup> − 9) = 0
+x<sup>4</sup> = 0 ∨ x<sup>3</sup> = 9
+<b>x = 0 ∨ x = ∛9</b></span>
+<span class="en">Factor out x⁴ instead of dividing by it: dividing by x⁴ would throw away the solution x = 0.</span>
+<span class="mark">1p ontbinden in factoren · 1p beide oplossingen</span></div></div>
+<div class="tip">Typical slips: forgetting −2 in a, adding a ± in b, and losing x = 0 in f by dividing by x⁴. Theory and examples p66; book exercises 30 (p66), 32 and 34 (p67), 38 (p68) and L6 (p77).</div></div>
+
+<div class="q"><span class="num">6</span><span class="p">2p</span><div class="ans">
+<b class="k">Methode:</b> macht alleen zetten, dan beide kanten tot de macht 1/1,6.
+<span class="calc">4x<sup>1,6</sup> = 32 → x<sup>1,6</sup> = 8
+x = 8<sup>1/1,6</sup> = 3,668… → <b>x ≈ 3,67</b></span>
+<span class="en">Undo the exponent 1.6 by raising to 1/1.6. On the GR type 8^(1/1.6) with brackets, otherwise it computes 8 ÷ 1.6.</span>
+<span class="en">Alternative with the GR: Y1 = 4X^1.6 − 7, Y2 = 25, window X [0, 5], Y [0, 40], calc → intersect gives X ≈ 3.67.</span>
+<span class="mark">1p x<sup>1,6</sup> = 8 (of juiste GR-invoer) · 1p 3,67</span></div>
+<div class="tip">The bracket mistake on the GR is the most common error here. Book exercise 36 and the example on p67.</div></div>
+
+<div class="q"><span class="num">7</span><span class="p">6p</span><div class="ans">
+<div class="sub-a">a <b class="k">Methode:</b> haakjes uitwerken, wortels als machten, getallen apart en machten apart.
+<span class="calc">(2x)<sup>3</sup> = 8x<sup>3</sup>    ∛x = x<sup>1/3</sup>    √x = x<sup>1/2</sup>
+teller: 8x<sup>3</sup> · x<sup>1/3</sup> = 8x<sup>10/3</sup>
+noemer: 4x<sup>2</sup> · x<sup>1/2</sup> = 4x<sup>5/2</sup>
+f(x) = (8/4) · x<sup>10/3 − 5/2</sup> = 2x<sup>20/6 − 15/6</sup> = <b>2x<sup>5/6</sup></b></span>
+<span class="en">Numerator and denominator each become one number times one power of x; then divide numbers and subtract exponents.</span>
+<span class="mark">1p teller en noemer als macht · 1p 2x<sup>5/6</sup></span></div>
+<div class="sub-a">b <b class="k">Gegeven:</b> G = 0,50 kg = 500 g (de formule werkt in gram!). <b class="k">Gevraagd:</b> L.
+<span class="calc">0,012 · L<sup>3,1</sup> = 500
+L<sup>3,1</sup> = 500 / 0,012 = 41 666,7
+L = 41 666,7<sup>1/3,1</sup> = 30,92… → <b>L ≈ 30,9 cm</b></span>
+<span class="en">Convert kg to grams first, then divide by 0.012 and raise to the power 1/3.1. GR check: Y1 = 0.012X^3.1, Y2 = 500, window X [0, 50], Y [0, 1000], intersect gives X ≈ 30.92.</span>
+<span class="mark">1p G = 500 en vergelijking · 1p 30,9 cm</span></div>
+<div class="sub-a">c <b class="k">Methode:</b> L vrijmaken: delen door 0,012, dan tot de macht 1/3,1, dan (a·b)<sup>n</sup> = a<sup>n</sup>·b<sup>n</sup>.
+<span class="calc">L<sup>3,1</sup> = G / 0,012 = (1/0,012) · G
+L = (1/0,012)<sup>1/3,1</sup> · G<sup>1/3,1</sup>
+1/3,1 = 0,3225…    (1/0,012)<sup>0,3225…</sup> = 4,165…
+<b>L ≈ 4,17 · G<sup>0,32</sup></b></span>
+<span class="en">The number in front must also get the power 1/3.1. Use the unrounded exponent 1/3.1 when computing a, and round only at the end. Check: 4.165 · 500^0.3226 ≈ 30.9, the same as in b.</span>
+<span class="mark">1p L = (G/0,012)<sup>1/3,1</sup> · 1p a ≈ 4,17 en b ≈ 0,32</span></div></div>
+<div class="tip">a matches the example on p70 and exercise 41 (p71). b and c are like exercise 44 (giraffe, p72) and the example on p71. The usual error in c: writing (1/0.012)·G^0.32, so forgetting to raise the 1/0.012 to the power as well.</div></div>
+
+<h2>Deel C – Domein, bereik en gebroken functies <span class="pts">13 punten</span></h2>
+
+<div class="q"><span class="num">8</span><span class="p">3p</span><div class="ans">
+<div class="sub-a">a <span class="calc">D<sub>f</sub> = [−2, →⟩    B<sub>f</sub> = [1, →⟩</span>
+<span class="en">The graph starts at the closed end point (−2, 1): the x-values go from −2 to the right, the y-values from 1 upwards. Square brackets because −2 and 1 are included.</span><span class="mark">1p (beide)</span></div>
+<div class="sub-a">b <span class="calc">D<sub>g</sub> = ℝ    B<sub>g</sub> = ⟨←, 4]</span>
+<span class="en">A parabola is defined for every x. The highest point is the vertex, y = 4, and it goes down forever.</span><span class="mark">1p (beide)</span></div>
+<div class="sub-a">c Het eindpunt ligt waar x + b = 0, dus bij x = −2 → <b>b = 2</b>. In het eindpunt is √0 = 0, dus f(−2) = a = 1 → <b>a = 1</b>. Controle: f(2) = 1 + √4 = 3 ✓ (punt (2, 3) ligt op de grafiek).
+<span class="en">The part under the root is 0 at the start: x + b = 0 at x = −2 gives b = 2. At that point the root is 0, so the y-value 1 equals a.</span><span class="mark">1p (beide)</span></div></div>
+<div class="tip">An arrow always goes with ⟨ or ⟩, never with a square bracket. Book: warm-up p102, exercise 3 (p103), L1 (p124).</div></div>
+
+<div class="q"><span class="num">9</span><span class="p">4p</span><div class="ans">
+<div class="sub-a">a <b class="k">Methode:</b> onder de wortel mag niets negatiefs staan (domein); een wortel is altijd ≥ 0 (bereik).
+<span class="calc">12 − 3x ≥ 0 → −3x ≥ −12 → x ≤ 4    D<sub>f</sub> = ⟨←, 4]
+√(12 − 3x) ≥ 0 → 5 − √(…) ≤ 5    B<sub>f</sub> = ⟨←, 5]</span>
+<span class="en">Dividing by −3 flips the inequality sign. The minus in front of the root turns the range around: the largest value is 5 (at x = 4).</span>
+<span class="mark">1p domein · 1p bereik</span></div>
+<div class="sub-a">b <b class="k">Methode:</b> noemer nooit 0? → domein ℝ. Grootste waarde als de noemer zo klein mogelijk is.
+<span class="calc">x<sup>2</sup> + 4 ≥ 4, nooit 0 → D<sub>g</sub> = ℝ
+kleinste noemer bij x = 0: g(0) = 12/4 = 3 (maximum)
+x ver van 0: g(x) → 0, maar nooit 0 (en altijd positief)
+B<sub>g</sub> = ⟨0, 3]</span>
+<span class="en">x² + 4 is at least 4, so you never divide by 0. The fraction is biggest (3) when the bottom is smallest (x = 0); far out it comes close to 0 without reaching it, so 0 gets an angled bracket.</span>
+<span class="mark">1p domein ℝ met reden · 1p ⟨0, 3]</span></div></div>
+<div class="tip">Common errors: x ≥ 4 in a (forgetting to flip the sign) and [0, 3] in b. Book Example 1 (p103), exercises 5 and 6 (p103–104), L2d (p124).</div></div>
+
+<div class="q"><span class="num">10</span><span class="p">6p</span><div class="ans">
+<div class="sub-a">a <span class="calc">2x + 4 = 0 → x = −2    D<sub>f</sub> = ⟨←, −2⟩ ∪ ⟨−2, →⟩</span>
+<span class="en">Leave out the x where the denominator is 0; ∪ joins the two pieces.</span><span class="mark">1p</span></div>
+<div class="sub-a">b <span class="calc">verticale asymptoot: noemer 0 → <b>x = −2</b>
+x ver van 0 (bijv. f(1000) = 4 − 6/2004 ≈ 3,997): de breuk → 0, dus <b>y = 4</b></span>
+<span class="en">Vertical asymptote where the denominator is 0. For a horizontal asymptote, try a big x: the fraction shrinks to 0, so f(x) approaches 4.</span>
+<span class="mark">1p x = −2 · 1p y = 4</span></div>
+<div class="sub-a">c De breuk 6/(2x + 4) kan elke waarde aannemen behalve 0, dus f(x) kan alles zijn behalve 4.
+<span class="calc">B<sub>f</sub> = ⟨←, 4⟩ ∪ ⟨4, →⟩</span><span class="mark">1p</span>
+<span class="en">The only value never reached is the horizontal asymptote y = 4.</span></div>
+<div class="sub-a">d <b class="k">Methode:</b> noemer = 0 oplossen door ontbinden; horizontaal: teller is een getal, noemer groeit → breuk → 0.
+<span class="calc">x<sup>2</sup> − 2x − 8 = 0 → (x − 4)(x + 2) = 0 → x = 4 ∨ x = −2
+verticale asymptoten: <b>x = 4 en x = −2</b>
+x ver van 0: x<sup>2</sup> − 2x − 8 wordt heel groot, dus g(x) → 0: <b>y = 0</b></span>
+<span class="en">Factorise the quadratic in the denominator: two zeros give two vertical asymptotes. A fixed number divided by something huge goes to 0, so the x-axis is the horizontal asymptote.</span>
+<span class="mark">1p beide verticale asymptoten · 1p y = 0</span></div></div>
+<div class="tip">Writing "−2" instead of the equation "x = −2" costs the point. Book Example 2 (p107), exercise 15 (p108) and O15h (p109, same type of denominator), L4 (p124).</div></div>
+
+<h2>Deel D – Soorten functies en transformaties <span class="pts">12 punten</span></h2>
+
+<div class="q"><span class="num">11</span><span class="p">4p</span><div class="ans">
+<div class="sub-a">a k: <b>exponentiële functie</b> (x in de exponent) · l: <b>wortelfunctie</b> (x onder het wortelteken) · m: <b>gebroken functie</b> (x in de noemer) · n: <b>constante functie</b>
+<span class="mark">4 goed 2p · 3 goed 1p</span>
+<span class="en">Look where the x is: in the exponent = exponential; under a root = root function; in the denominator = rational function; no x at all = constant (not "linear").</span></div>
+<div class="sub-a">b <b class="k">Methode:</b> haakjes wegwerken, gelijksoortige termen samennemen, hoogste macht = graad.
+<span class="calc">p(x) = 2x<sup>5</sup> + x<sup>3</sup> − 6x<sup>3</sup> − 3x = 2x<sup>5</sup> − 5x<sup>3</sup> − 3x → polynoom, <b>graad 5</b>
+q(x) = 3x<sup>3</sup> − 6x<sup>2</sup> − 3x<sup>3</sup> + 4 = −6x<sup>2</sup> + 4 → polynoom, <b>graad 2</b>
+r(x) = x<sup>2</sup>√x + 1 = x<sup>2½</sup> + 1 → <b>geen polynoom</b> (exponent niet geheel)</span>
+<span class="en">Multiplying x² by 2x³ gives x⁵, so p has degree 5. In q the x³ terms cancel, leaving degree 2. r contains √x, so it is not a polynomial.</span>
+<span class="mark">3 goed 2p · 2 goed 1p</span></div></div>
+<div class="tip">q is the trap: it looks third-degree but the x³ cancels, like book exercise 19 (p111). See also exercise 18 (p110), 20 (p112), L5 and L6 (p125).</div></div>
+
+<div class="q"><span class="num">12</span><span class="p">8p</span><div class="ans">
+<div class="sub-a">a <b class="k">Methode:</b> 3 naar links → x vervangen door (x + 3); 2 omlaag → −2 achteraan.
+<span class="calc">y = (x + 3)<sup>2</sup> − 2(x + 3) − 2
+  = x<sup>2</sup> + 6x + 9 − 2x − 6 − 2
+  = <b>x<sup>2</sup> + 4x + 1</b></span>
+<span class="en">"To the left" feels like minus but is x + 3. Then expand the brackets and collect terms.</span>
+<span class="mark">1p (x + 3) invullen · 1p x<sup>2</sup> + 4x + 1</span></div>
+<div class="sub-a">b <b class="k">Methode:</b> eerst +4, dan de <u>hele</u> formule × −½ (haakjes!).
+<span class="calc">4 omhoog: 5 + √x
+× −½:    y = −½(5 + √x) = <b>−2½ − ½√x</b></span>
+<span class="en">Because the multiplication comes last, the +4 is multiplied by −½ as well: brackets around everything.</span>
+<span class="mark">1p haakjes om 5 + √x · 1p −2½ − ½√x</span></div>
+<div class="sub-a">c <span class="calc">eerst × −½: −½ − ½√x    dan 4 omhoog: y = <b>3½ − ½√x</b></span>
+Anders dan b: in b wordt de verschuiving van 4 ook met −½ vermenigvuldigd, hier niet. De volgorde doet ertoe.
+<span class="en">Same two steps, different order, different formula: in b the shift is multiplied too, here it is added after the multiplication.</span><span class="mark">1p formule + uitleg</span></div>
+<div class="sub-a">d Kijk naar de asymptoot en een punt: k heeft asymptoot y = 0 en gaat door (0, 1); h heeft asymptoot y = 3 en gaat door (0, 1) en (1, −1).
+<b>Eerst vermenigvuldigen t.o.v. de x-as met −2</b> (geeft −2 · 2<sup>x</sup>, asymptoot blijft y = 0, punt (0, 1) → (0, −2)), <b>daarna 3 omhoog verschuiven</b> (geeft 3 − 2 · 2<sup>x</sup>, asymptoot y = 3, punt (0, −2) → (0, 1)).
+<span class="en">Write h as −2·2^x + 3: the "−2 times" happens first, then "+3". In the other order (3 up, then ×−2) you would get −2·2^x − 6, which is wrong (like Janet in book exercise 29).</span>
+<span class="mark">1p beide transformaties · 1p juiste volgorde</span></div>
+<div class="sub-a">e <span class="calc">horizontale asymptoot <b>y = 3</b>    B<sub>h</sub> = <b>⟨←, 3⟩</b></span>
+<span class="en">−2·2^x is always negative, so h(x) = 3 + (negative) is always below 3 but comes as close as you like on the left.</span><span class="mark">1p (beide)</span></div></div>
+<div class="tip">Two traps: the sign of a left/right shift, and forgetting the brackets when you multiply after a shift. Theory p114–116, exercises 26 (p114), 28 and 29 (p115), 30 (p116), L7 (p125).</div></div>
+
+<h2>Deel E – Vergelijkingen oplossen <span class="pts">12 punten</span></h2>
+
+<div class="q"><span class="num">13</span><span class="p">5p</span><div class="ans">
+<div class="sub-a">a <b class="k">Methode:</b> beide kanten kwadrateren om de wortel weg te werken, abc-formule of ontbinden, en <b>controleren</b>: kwadrateren kan een valse oplossing opleveren.
+<span class="calc">(x − 2)<sup>2</sup> = x + 10
+x<sup>2</sup> − 4x + 4 = x + 10
+x<sup>2</sup> − 5x − 6 = 0
+(x − 6)(x + 1) = 0 → x = 6 ∨ x = −1
+controle x = 6:  6 − 2 = 4 en √16 = 4 ✓
+controle x = −1: −1 − 2 = −3 maar √9 = 3 ✗ (vervalt)
+<b>x = 6</b></span>
+<span class="en">Squaring removes the root. Remember (x − 2)² = x² − 4x + 4, not x² + 4. Then check: for x = −1 the left side is negative, but a square root is never negative, so x = −1 must be rejected.</span>
+<span class="mark">1p kwadrateren en herleiden · 1p x = 6 ∨ x = −1 · 1p controle, x = −1 vervalt</span></div>
+<div class="sub-a">b <b class="k">Methode:</b> substitutie x<sup>2</sup> = a, dan een kwadratische vergelijking.
+<span class="calc">a<sup>2</sup> − 7a − 18 = 0
+(a − 9)(a + 2) = 0 → a = 9 ∨ a = −2
+x<sup>2</sup> = 9 ∨ x<sup>2</sup> = −2 (geen oplossing)
+<b>x = 3 ∨ x = −3</b></span>
+<span class="en">Replace x² by a to get a normal quadratic. Then go back: x² = −2 has no solution, x² = 9 gives two.</span>
+<span class="mark">1p substitutie en a = 9 ∨ a = −2 · 1p x = ±3</span></div></div>
+<div class="tip">Not checking after squaring is the most common lost point in this chapter. Book Example 2 (p118), exercise 38D (p120), O34 c–d (p121), 45c (p122); for b Example 1 (p118) and 45d (p122).</div></div>
+
+<div class="q"><span class="num">14</span><span class="p">4p</span><div class="ans">
+<div class="sub-a">a <b class="k">Methode:</b> vorm A · B = A · C → A = 0 ∨ B = C, met A = x − 4.
+<span class="calc">(x − 4) · (x<sup>2</sup> + 1) = (x − 4) · 5
+x − 4 = 0 ∨ x<sup>2</sup> + 1 = 5
+x = 4 ∨ x<sup>2</sup> = 4
+<b>x = 4 ∨ x = 2 ∨ x = −2</b></span>
+<span class="en">Both sides share the factor (x − 4). Either that factor is 0, or the other parts are equal. Dividing by (x − 4) would lose x = 4.</span>
+<span class="mark">1p A·B = A·C toegepast · 1p drie oplossingen</span></div>
+<div class="sub-a">b <b class="k">Methode:</b> beide kanten × (x + 1), met x ≠ −1.
+<span class="calc">8 = (x − 1)(x + 1) = x<sup>2</sup> − 1
+x<sup>2</sup> = 9
+<b>x = 3 ∨ x = −3</b> (beide ≠ −1, dus allebei goed)</span>
+<span class="en">Multiply away the fraction. (x − 1)(x + 1) = x² − 1. Then check that neither answer makes the denominator 0. Check: 8/4 = 2 = 3 − 1 and 8/(−2) = −4 = −3 − 1.</span>
+<span class="mark">1p kruislings vermenigvuldigen · 1p x = ±3</span></div></div>
+<div class="tip">Book exercise 37b and 40 (p119–120) for a; exercise 34a (p119) and L8a (p125) for b.</div></div>
+
+<div class="q"><span class="num">15</span><span class="p">3p</span><div class="ans">
+<div class="sub-a">a <b class="k">GR:</b> Y1 = X^3 − 3X + 1, Y2 = √(X + 3), venster bijv. X [−3, 3], Y [−5, 5]. 2nd TRACE (CALC) → 5: intersect, drie keer (cursor bij elk snijpunt).
+<span class="calc"><b>x ≈ −1,71 ∨ x ≈ −0,23 ∨ x ≈ 1,91</b></span>
+<span class="en">"Los op" without "exact" means the GR is allowed. There are three crossing points; she must find all three by moving the cursor near each one. The root graph only starts at x = −3.</span>
+<span class="mark">1p invoer + intersect genoteerd · 1p alle drie de oplossingen</span></div>
+<div class="sub-a">b Lees af waar de grafiek van f <u>boven</u> die van g ligt (f is negatief bij x = −3, boven g tussen de eerste twee snijpunten, en weer boven g na het derde):
+<span class="calc"><b>−1,71 &lt; x &lt; −0,23 ∨ x &gt; 1,91</b>  (⟨−1,71; −0,23⟩ ∪ ⟨1,91; →⟩)</span>
+<span class="en">Between the intersection points the order of the graphs flips. Check with a test value: x = −1 gives f = 3 and g ≈ 1.41, so f is above g there.</span>
+<span class="mark">1p</span></div></div>
+<div class="tip">Same type as book exercise 38b (p120), O38c (p121) and L8b (p125). If she finds only one or two intersections, her window is too small or she didn't move the cursor.</div></div>
+</section>
+</body>
+</html>
