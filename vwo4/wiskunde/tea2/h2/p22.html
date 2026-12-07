@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.2 Gebroken exponenten – H2 Machtsfuncties</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="22">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H2 <span>Machtsfuncties</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H2</a> › 2.2 Gebroken exponenten</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H2</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=22a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=22b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto;display:block}.lab select{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:4px 8px;font-size:.9rem}.mt{font-family:"Cambria Math",Georgia,serif}</style>
+  <h1>½ 2.2 Gebroken exponenten</h1>
+  <p class="small">Leerdoelen: je weet wat een <b>macht met een gebroken exponent</b> betekent (g<sup>1/n</sup> = ⁿ√g en g<sup>m/n</sup> = ⁿ√(g<sup>m</sup>)) · je kunt wortels schrijven als macht en omgekeerd · je kunt <b>rekenen</b> met machten met een gebroken exponent (rekenregels, herleiden tot één macht, schrijven zonder negatieve en gebroken exponent).</p>
+
+  <h2>Opening: de schimmel in de petrischaal</h2>
+  <div class="two">
+    <div class="card">
+      <p>In een petrischaal wordt een schimmel onderzocht. De bedekte oppervlakte groeit in het begin <b>exponentieel</b>. Om 12.00 uur was de oppervlakte 100 mm² en een uur later 600 mm². Om 12.30 uur is de oppervlakte ook gemeten.</p>
+      <p>Groeifactor per uur: 600 : 100 = <b>6</b>. Noem de groeifactor per half uur g. Twee halve uren na elkaar geven g · g = g² = 6, dus <b>g = √6</b>.</p>
+      <p>Maar een half uur is een <b>half</b> keer zo lang als een uur: in de taal van machten is de groeifactor per half uur dus 6<sup>½</sup>. Conclusie: <b>6<sup>½</sup> = √6 ≈ 2,45</b>. Dat is het hele idee van deze paragraaf.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p22-fig01-schimmel.jpg" alt="Een petrischaal met schimmelkolonies op een oranje voedingsbodem. De bedekte oppervlakte groeit eerst exponentieel." loading="lazy"><figcaption>Een petrischaal met schimmelkolonies op een oranje voedingsbodem. De bedekte oppervlakte groeit eerst exponentieel.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p22-q1" data-ans="2"><div class="q">Een andere schimmel groeit met factor 8 per uur. Wat is de groeifactor per <b>derde</b> uur (20 minuten)?</div>
+    <div class="opts"><button>8 : 3 ≈ 2,67</button><button>√8 ≈ 2,83</button><button>8<sup>⅓</sup> = ∛8 = 2</button><button>8³ = 512</button></div>
+    <div class="fb" data-ok="Drie keer 20 minuten is een uur: g · g · g = g³ = 8, dus g = ∛8 = 8^⅓ = 2." data-no="Bij exponentiële groei vermenigvuldig je de groeifactoren. Welk getal moet je drie keer met zichzelf vermenigvuldigen om 8 te krijgen?"></div></div>
+
+  <h2>De betekenis van g<sup>1/n</sup></h2>
+  <div class="two">
+    <div class="card">
+      <p>In opgave 10 hoort de grafiek bij y = 3<sup>x</sup>. Bij x = 0,5 lees je af y ≈ 1,7. Met de rekenregel (g<sup>a</sup>)<sup>b</sup> = g<sup>a·b</sup> zie je waarom:</p>
+      <div class="formula">(3<sup>½</sup>)² = 3<sup>½ · 2</sup> = 3<sup>1</sup> = 3</div>
+      <p>3<sup>½</sup> is dus een <b>positief</b> getal waarvan het kwadraat 3 is. Dat is precies √3 ≈ 1,73. Op dezelfde manier: (4<sup>⅓</sup>)³ = 4<sup>1</sup> = 4, dus 4<sup>⅓</sup> = ∛4.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p22-fig02-grafiek-3x.jpg" alt="De grafiek van y = 3 tot de macht x voor x van 0 tot 1. Bij x = 0,5 ligt de grafiek bij ongeveer y = 1,7: dat is 3 tot de macht een half, dus wortel 3." loading="lazy"><figcaption>De grafiek van y = 3<sup>x</sup> voor x van 0 tot 1. Bij x = 0,5 ligt de grafiek bij y ≈ 1,7: dat is 3<sup>½</sup> = √3.</figcaption></figure></div>
+  </div>
+  <div class="card">
+    <h3>📘 Theorie</h3>
+    <div class="formula">g<sup>1/n</sup> = ⁿ√g &nbsp;&nbsp;(n een positief geheel getal)</div>
+    <p>Bij het herleiden van bijvoorbeeld 5√5 en p²·∛p:</p>
+    <ol class="plan"><li>schrijf je eerst de <b>wortel als een macht</b>;</li><li>vervolgens pas je de regel voor het <b>vermenigvuldigen van machten</b> toe (exponenten optellen).</li></ol>
+    <p><b>Omgekeerd</b> kun je een uitdrukking als x<sup>1¼</sup> schrijven als x<sup>1</sup> · x<sup>¼</sup> = x · ⁴√x.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:640px"><img src="img/p22-fig03-theorie-1n.jpg" alt="Theorieblok uit het boek: g tot de macht 1/n is de n-de-machtswortel van g. Voorbeelden: 11 tot de macht 1/5 is de vijfdemachtswortel van 11; 5 wortel 5 = 5 tot de macht anderhalf; a tot de vijfde maal vierdemachtswortel a = a tot de macht 5 1/4; x tot de macht 2 1/3 = x kwadraat maal derdemachtswortel x." loading="lazy"><figcaption>Theorie en voorbeeld uit het boek: g<sup>1/n</sup> = ⁿ√g. Rechts: 11<sup>1/5</sup> = ⁵√11 · 5√5 = 5<sup>1</sup>·5<sup>½</sup> = 5<sup>1½</sup> · a⁵·⁴√a = a<sup>5¼</sup> · x<sup>2⅓</sup> = x²·∛x.</figcaption></figure></div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p22-f1"><div class="flip-in"><div class="flip-f"><div class="big">√</div><b>√g als macht?</b></div><div class="flip-b">√g = g<sup>½</sup>. De gewone wortel is de <b>tweedemachtswortel</b>: de 2 staat er alleen niet bij.</div></div></div>
+    <div class="flip" data-id="p22-f2"><div class="flip-in"><div class="flip-f"><div class="big">∛</div><b>⁵√6 als macht?</b></div><div class="flip-b">⁵√6 = 6<sup>1/5</sup>. De <b>index</b> van de wortel wordt de <b>noemer</b> van de exponent.</div></div></div>
+    <div class="flip" data-id="p22-f3"><div class="flip-in"><div class="flip-f"><div class="big">k√k</div><b>k√k als één macht?</b></div><div class="flip-b">k√k = k<sup>1</sup> · k<sup>½</sup> = k<sup>1½</sup>. Vergeet de <b>onzichtbare exponent 1</b> van k niet!</div></div></div>
+    <div class="flip" data-id="p22-f4"><div class="flip-in"><div class="flip-f"><div class="big">✂️</div><b>a<sup>2 1/7</sup> zonder gebroken exponent?</b></div><div class="flip-b">Splits de gemengde exponent: a<sup>2 1/7</sup> = a² · a<sup>1/7</sup> = a² · ⁷√a.</div></div></div>
+  </div>
+  <div class="tip"><b>💡 Tip</b>Een gemengd getal als exponent (zoals 1¼) betekent 1 + ¼. Daardoor kun je de macht altijd splitsen in een <b>geheel deel</b> en een <b>wortel</b>: x<sup>1¼</sup> = x · ⁴√x.</div>
+  <div class="quiz" data-id="p22-q2" data-ans="1"><div class="q">Schrijf p³ · ⁴√p als één macht.</div>
+    <div class="opts"><button>p<sup>¾</sup></button><button>p<sup>3¼</sup></button><button>p<sup>12</sup></button><button>p<sup>4</sup></button></div>
+    <div class="fb" data-ok="⁴√p = p^¼, dus p³ · p^¼ = p^(3 + ¼) = p^(3¼)." data-no="Schrijf eerst ⁴√p als macht van p. Bij vermenigvuldigen tel je de exponenten op."></div></div>
+
+  <h2>Machten met een gebroken exponent: g<sup>m/n</sup></h2>
+  <div class="card">
+    <p>We weten dat 5<sup>⅓</sup> = ∛5. Wat is dan 5<sup>⅔</sup>? Schrijf ⅔ als 2 · ⅓ en gebruik weer (g<sup>a</sup>)<sup>b</sup> = g<sup>a·b</sup>:</p>
+    <div class="formula">5<sup>⅔</sup> = 5<sup>2 · ⅓</sup> = (5²)<sup>⅓</sup> = ∛(5²) = ∛25</div>
+    <p>Iets tot de macht ⅓ is de derdemachtswortel ervan. Zo vind je de algemene regel:</p>
+    <div class="formula">g<sup>m/n</sup> = ⁿ√(g<sup>m</sup>) &nbsp;&nbsp;met g ≥ 0 en n en m positieve gehele getallen</div>
+    <p><b>Alle regels</b> voor het rekenen met machten gelden ook voor machten waarvan de exponent geen geheel getal is.</p>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p22-f5"><div class="flip-in"><div class="flip-f"><div class="big">⬇️ = √</div><b>Wat doet de noemer n?</b></div><div class="flip-b">De <b>noemer</b> van de exponent is de <b>soort wortel</b>: g<sup>m/n</sup> → ⁿ√…</div></div></div>
+    <div class="flip" data-id="p22-f6"><div class="flip-in"><div class="flip-f"><div class="big">⬆️ = macht</div><b>Wat doet de teller m?</b></div><div class="flip-b">De <b>teller</b> is de gewone <b>macht</b> onder de wortel: 7<sup>2/5</sup> = ⁵√(7²) = ⁵√49.</div></div></div>
+    <div class="flip" data-id="p22-f7"><div class="flip-in"><div class="flip-f"><div class="big">➖</div><b>a<sup>−¾</sup> zonder negatieve exponent?</b></div><div class="flip-b">Negatieve exponent = "1 gedeeld door": a<sup>−¾</sup> = 1 / a<sup>¾</sup> = 1 / ⁴√(a³).</div></div></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil 1</b>Teller en noemer verwisselen. 7<sup>2/5</sup> is de <b>vijfdemachts</b>wortel van 7², dus ⁵√(7²), en <b>niet</b> √(7⁵).</div>
+  <div class="trap"><b>⚠️ Valkuil 2</b>Een negatieve exponent maakt het getal <b>niet negatief</b>. 4<sup>−½</sup> = 1/√4 = ½, en niet −2.</div>
+  <div class="quiz" data-id="p22-q3" data-ans="3"><div class="q">Welke uitdrukking is gelijk aan 7<sup>2/5</sup>?</div>
+    <div class="opts"><button>√(7⁵)</button><button>7² : 5</button><button>2 · ⁵√7</button><button>⁵√49</button></div>
+    <div class="fb" data-ok="Noemer 5 = vijfdemachtswortel, teller 2 = kwadraat: ⁵√(7²) = ⁵√49." data-no="Welk getal in de exponent geeft de soort wortel: de teller of de noemer?"></div></div>
+  <div class="quiz" data-id="p22-q4" data-ans="0"><div class="q">Bereken 9<sup>−½</sup>.</div>
+    <div class="opts"><button>⅓</button><button>−3</button><button>−4,5</button><button>3</button></div>
+    <div class="fb" data-ok="9^(−½) = 1 / 9^½ = 1/√9 = 1/3." data-no="Een negatieve exponent betekent 1 gedeeld door de macht. En wat is 9^½?"></div></div>
+
+  <div class="lab"><h4>🔬 Breukexponent-lab: g<sup>m/n</sup> op de grafiek van y = g<sup>x</sup></h4>
+    <svg id="p22expSvg" viewBox="0 0 420 260"></svg>
+    <label>Grondtal g = <b id="p22go"></b> <input type="range" id="p22g" min="1" max="32" value="8"></label>
+    <label>Teller m = <b id="p22mo"></b> <input type="range" id="p22m" min="-4" max="6" value="2"></label>
+    <label>Noemer n = <b id="p22no"></b> <input type="range" id="p22n" min="1" max="6" value="3"></label>
+    <div class="readout" id="p22expOut"></div>
+    <p class="small">Opdracht: stel 8<sup>⅔</sup>, 16<sup>¾</sup> en 27<sup>−⅓</sup> in en reken ze eerst zelf uit. Wanneer gaat de wortel precies op? Kijk ook wat er gebeurt met 4<sup>2/4</sup> en 4<sup>1/2</sup>.</p>
+  </div>
+
+  <h2>Een negatief grondtal: tegenspraak!</h2>
+  <div class="two">
+    <div class="card">
+      <p>Op het blaadje (opgave 14) wordt (−8)<sup>⅓</sup> op twee manieren berekend:</p>
+      <ul>
+        <li>(−8)<sup>⅓</sup> = ∛(−8) = <b>−2</b>, want (−2)³ = −8. Klopt.</li>
+        <li>⅓ = 2/6, dus (−8)<sup>⅓</sup> = (−8)<sup>2/6</sup> = ⁶√((−8)²) = ⁶√64 = <b>2</b>. Elke stap lijkt ook te kloppen!</li>
+      </ul>
+      <p>Dezelfde macht zou dan zowel −2 als 2 zijn. Dat kan niet. Daarom spreken we af:</p>
+      <div class="formula">Machten waarvan de exponent geen geheel getal is, bestaan alleen als het grondtal niet negatief is.</div>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p22-fig04-blaadje-min8.jpg" alt="Het blaadje uit opgave 14: (−8) tot de macht 1/3 is derdemachtswortel van −8 = −2, maar ook (−8) tot de macht 2/6 = zesdemachtswortel van (−8) kwadraat = zesdemachtswortel 64 = 2." loading="lazy"><figcaption>Het blaadje uit opgave 14: twee berekeningen van (−8)<sup>⅓</sup> die elkaar tegenspreken.</figcaption></figure></div>
+  </div>
+  <div class="tip"><b>💡 Let op het verschil</b>Een <b>wortel</b> van een negatief getal kan soms wél: ∛(−8) = −2. Alleen de <b>macht met een gebroken exponent</b> (−8)<sup>⅓</sup> gebruik je niet. Daarom staat er in opgaven vaak "(a &gt; 0)" of "(p &gt; 0)".</div>
+  <div class="card">
+    <h3>📘 Theorie en voorbeeld uit het boek</h3>
+    <div class="figrow"><figure class="bookfig" style="max-width:640px"><img src="img/p22-fig05-theorie-mn.jpg" alt="Theorieblok: g tot de macht m/n is de n-de-machtswortel van g tot de macht m, met g groter of gelijk aan 0 en n en m positieve gehele getallen. Voorbeelden: 3 tot de 4/7; 7 tot de 1/4 maal 7 tot de 1/3 = 7 tot de 7/12; 5 tot de 3 1/6 = 125 maal zesdemachtswortel 5; a tot de −3/4; p tot de −1 1/2 = 1 gedeeld door p wortel p." loading="lazy"><figcaption>Theorie: g<sup>m/n</sup> = ⁿ√(g<sup>m</sup>), met g ≥ 0. Rechts de voorbeelden: 3<sup>4/7</sup> = ⁷√(3⁴) · 7<sup>¼</sup>·7<sup>⅓</sup> = 7<sup>7/12</sup> = ¹²√(7⁷) · 5<sup>3⅙</sup> = 125·⁶√5 · a<sup>−¾</sup> = 1/⁴√(a³) · p<sup>−1½</sup> = 1/(p√p). Ze staan stap voor stap bij de rekenvoorbeelden.</figcaption></figure></div>
+  </div>
+
+  <h2>Rekenen met gebroken exponenten</h2>
+  <div class="card">
+    <p>De rekenregels uit 2.1 blijven gewoon gelden. Het werk bestaat bijna altijd uit drie stappen:</p>
+    <ol class="plan"><li><b>Wortels → machten</b> (√a = a<sup>½</sup>, ⁿ√(a<sup>m</sup>) = a<sup>m/n</sup>, a = a<sup>1</sup>, 1/a<sup>k</sup> = a<sup>−k</sup>).</li><li><b>Exponenten combineren</b> met de rekenregels; gebruik bij breuken een <b>gelijke noemer</b>.</li><li>Alleen als het gevraagd wordt: <b>terug naar wortels</b> (zonder negatieve en gebroken exponent).</li></ol>
+    <table>
+      <tr><th>Rekenregel</th><th>Voorbeeld met een gebroken exponent</th></tr>
+      <tr><td>g<sup>a</sup> · g<sup>b</sup> = g<sup>a+b</sup></td><td>√3 · ⁴√3 = 3<sup>½</sup> · 3<sup>¼</sup> = 3<sup>¾</sup></td></tr>
+      <tr><td>g<sup>a</sup> / g<sup>b</sup> = g<sup>a−b</sup></td><td>√3 / ∛3 = 3<sup>3/6 − 2/6</sup> = 3<sup>1/6</sup></td></tr>
+      <tr><td>(g<sup>a</sup>)<sup>b</sup> = g<sup>a·b</sup></td><td>(6²)<sup>1/8</sup> = 6<sup>2/8</sup> = 6<sup>¼</sup> = ⁴√6</td></tr>
+      <tr><td>(a · b)<sup>n</sup> = a<sup>n</sup> · b<sup>n</sup></td><td>∛(c · G²) = c<sup>⅓</sup> · G<sup>⅔</sup></td></tr>
+      <tr><td>1 / g<sup>a</sup> = g<sup>−a</sup></td><td>1 / (6√6) = 1 / 6<sup>1½</sup> = 6<sup>−1½</sup></td></tr>
+    </table>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>📝 Het blaadje van opgave 17</h3>
+      <p>⁶√2 · ∛2 · ¹²√(2⁵) = 2<sup>1/6</sup> · 2<sup>1/3</sup> · 2<sup>5/12</sup> = 2<sup>2/12 + 4/12 + 5/12</sup> = <b>2<sup>11/12</sup></b></p>
+      <p class="small">Maak eerst alle noemers gelijk (hier 12), dan pas optellen.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:260px"><img src="img/p22-fig06-blaadje-17.jpg" alt="Het blaadje uit opgave 17: zesdemachtswortel 2 maal derdemachtswortel 2 maal twaalfdemachtswortel 2 tot de vijfde wordt herleid tot 2 tot de 1/6 maal 2 tot de 1/3 maal 2 tot de ..., en dan 2 tot de 1/6 + 1/3 + ..." loading="lazy"><figcaption>Het blaadje uit opgave 17: drie wortels van 2 worden één macht van 2.</figcaption></figure></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil 3</b>Breuken optellen zonder gelijke noemer: ⅓ + ¼ = 4/12 + 3/12 = <b>7/12</b>, niet 2/7.</div>
+  <div class="trap"><b>⚠️ Valkuil 4</b>De "onzichtbare" exponenten vergeten: a = a<sup>1</sup> en √a = a<sup>½</sup>. En haakjes: (2a)² = 4a², maar 2a² blijft 2a². Bij (2a)²/(3√a) krijg je 4a² / (3a<sup>½</sup>) = <b>4/3 · a<sup>1½</sup></b>; het getal 4/3 deel je apart.</div>
+  <div class="quiz" data-id="p22-q5" data-ans="2"><div class="q">Schrijf √x · ∛x als één macht van x.</div>
+    <div class="opts"><button>x<sup>⅙</sup></button><button>x<sup>⅖</sup></button><button>x<sup>5/6</sup></button><button>x<sup>1½</sup></button></div>
+    <div class="fb" data-ok="x^½ · x^⅓ = x^(3/6 + 2/6) = x^(5/6)." data-no="Schrijf beide wortels als macht en tel de exponenten op, met een gelijke noemer."></div></div>
+  <div class="quiz" data-id="p22-q6" data-ans="1"><div class="q">Schrijf a<sup>−2</sup> · (√a)³ zonder negatieve en gebroken exponent (a &gt; 0).</div>
+    <div class="opts"><button>√a</button><button>1/√a</button><button>a√a</button><button>1/(a√a)</button></div>
+    <div class="fb" data-ok="(√a)³ = a^(3/2), dus a^(−2 + 3/2) = a^(−½) = 1/a^½ = 1/√a." data-no="(√a)³ = (a^½)³: vermenigvuldig de exponenten. Tel daarna −2 erbij op."></div></div>
+
+  <h2>Toepassing: de formule van Meeh</h2>
+  <div class="two">
+    <div class="card">
+      <p>Bij zoogdieren geldt voor het verband tussen de <b>huidoppervlakte</b> H (in dm²) en het <b>gewicht</b> G (in kg) bij benadering de <b>formule van Meeh</b>:</p>
+      <div class="formula">H = ∛(c · G²)</div>
+      <p>Hierin is c een constante die afhangt van de soort dier (zie de tabel). Met de rekenregels schrijf je de formule in de vorm H = a · G<sup>b</sup>:</p>
+      <div class="formula">H = (c · G²)<sup>⅓</sup> = c<sup>⅓</sup> · G<sup>⅔</sup></div>
+      <p>Voor de mens: a = 1404,9<sup>⅓</sup> ≈ 11,2 en b = ⅔, dus H ≈ 11,2 · G<sup>⅔</sup>.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:220px"><img src="img/p22-fig07-tabel-meeh.jpg" alt="Tabel uit opgave 20 met de constante c per dier: egel 421,9; muis 729,0; mens 1404,9; vleermuis 190 109,4 (de rand valt in de vouw van het boek)." loading="lazy"><figcaption>Tabel uit opgave 20: de constante c per dier (egel 421,9 · muis 729,0 · mens 1404,9). De laatste regel valt deels in de vouw van het boek.</figcaption></figure></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil 5</b>Eenheden! G moet in <b>kg</b>: 40 gram = 0,040 kg. En H komt in <b>dm²</b>; 1 dm² = 100 cm².</div>
+  <div class="tip"><b>💡 GR-tip</b>Typ een derdemachtswortel als <b>^(1/3)</b>, mét haakjes: 1404.9^(1/3). Zonder haakjes rekent de GR 1404,9¹ : 3 uit. Of gebruik MATH → ∛(.</div>
+  <div class="lab"><h4>🔬 Meeh-lab: huidoppervlakte en gewicht</h4>
+    <svg id="p22meehSvg" viewBox="0 0 420 260"></svg>
+    <label>Dier <select id="p22dier"><option value="421.9">egel (c = 421,9)</option><option value="729">muis (c = 729,0)</option><option value="1404.9" selected>mens (c = 1404,9)</option></select></label>
+    <label>Gewicht G = <b id="p22Go"></b> kg <input type="range" id="p22G" min="1" max="1000" value="700"></label>
+    <div class="readout" id="p22meehOut"></div>
+    <p class="small">Ontdek: wordt het gewicht 8 keer zo groot, hoeveel keer zo groot wordt H dan? (Tip: 8<sup>⅔</sup> = …)</p>
+  </div>
+
+  <h2>✅ Checklist begrippen en leerdoelen</h2>
+  <div class="grid">
+    <div class="flip" data-id="p22-f8"><div class="flip-in"><div class="flip-f"><div class="big">½</div><b>Macht met een gebroken exponent</b></div><div class="flip-b">g<sup>m/n</sup> = ⁿ√(g<sup>m</sup>), met g ≥ 0 en m, n positieve gehele getallen. Speciaal: g<sup>1/n</sup> = ⁿ√g.</div></div></div>
+    <div class="flip" data-id="p22-f9"><div class="flip-in"><div class="flip-f"><div class="big">🚫</div><b>Waarom g ≥ 0?</b></div><div class="flip-b">Bij een negatief grondtal krijg je tegenspraak: (−8)<sup>⅓</sup> zou −2 zijn, maar via (−8)<sup>2/6</sup> ook 2.</div></div></div>
+    <div class="flip" data-id="p22-f10"><div class="flip-in"><div class="flip-f"><div class="big">🧹</div><b>"Zonder negatieve en gebroken exponent"</b></div><div class="flip-b">Schrijf eindantwoorden met wortels en breukstrepen: a<sup>−1 7/12</sup> = 1/(a · ¹²√(a⁷)).</div></div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Leerdoel</th><th>Opgaven uit het boek</th></tr>
+    <tr><td>Je weet wat een macht met een gebroken exponent betekent</td><td>10, 11, 12, 13, 14, 16 (en O15a–c)</td></tr>
+    <tr><td>Je kunt rekenen met machten met een gebroken exponent</td><td>15, 17, 18, 19, 20 (en O15d–k, O19, U3, U4)</td></tr>
+  </table><p class="small">Lukt een leerdoel nog niet? Maak die opgaven opnieuw. Oefen daarna met Toets A en Toets B.</p></div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>½ 2.2 Gebroken exponenten – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+<div class="tip"><b>💡 Stappenplan voor herleiden</b>Wortels → machten (vergeet a = a<sup>1</sup> en √a = a<sup>½</sup> niet) → exponenten combineren met een gelijke noemer → als het gevraagd wordt terug naar wortels, zonder negatieve en gebroken exponent.</div>
+<div class="card example" data-id="p22-ex1">
+    <h3>Voorbeeld 1 – Wortels als macht en omgekeerd <span class="small">(2.2, voorbeeld bij g<sup>1/n</sup>)</span></h3>
+    <p>Herleid: <b>a</b> 11<sup>1/5</sup> zonder gebroken exponent · <b>b</b> 5√5 als één macht · <b>c</b> a⁵ · ⁴√a als één macht · <b>d</b> x<sup>2⅓</sup> zonder gebroken exponent.</p>
+    <div class="step"><span class="lbl">Methode</span>g<sup>1/n</sup> = ⁿ√g. Bij een product: eerst de wortel als macht schrijven, dan de exponenten optellen.</div>
+    <div class="step"><span class="lbl">a</span>11<sup>1/5</sup> = <b>⁵√11</b></div>
+    <div class="step"><span class="lbl">b</span>5√5 = 5<sup>1</sup> · 5<sup>½</sup> = <b>5<sup>1½</sup></b></div>
+    <div class="step"><span class="lbl">c</span>a⁵ · ⁴√a = a⁵ · a<sup>¼</sup> = <b>a<sup>5¼</sup></b></div>
+    <div class="step"><span class="lbl">d</span>x<sup>2⅓</sup> = x<sup>2 + ⅓</sup> = x² · x<sup>⅓</sup> = <b>x² · ∛x</b></div>
+    <div class="step"><span class="lbl">Controle</span>Met de GR: 5^1.5 ≈ 11,18 en 5·√5 ≈ 11,18 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p22-ex2">
+    <h3>Voorbeeld 2 – Gebroken en negatieve exponenten <span class="small">(2.2, voorbeeld bij g<sup>m/n</sup>)</span></h3>
+    <p>Herleid tot een vorm zonder negatieve en gebroken exponent: <b>a</b> 3<sup>4/7</sup> · <b>b</b> 7<sup>¼</sup> · 7<sup>⅓</sup> · <b>c</b> 5<sup>3⅙</sup> · <b>d</b> a<sup>−¾</sup> · <b>e</b> p<sup>−1½</sup> (a, p &gt; 0).</p>
+    <div class="step"><span class="lbl">Methode</span>g<sup>m/n</sup> = ⁿ√(g<sup>m</sup>); g<sup>−k</sup> = 1/g<sup>k</sup>; een gemengde exponent splits je in een geheel deel en een breuk.</div>
+    <div class="step"><span class="lbl">a</span>3<sup>4/7</sup> = <b>⁷√(3⁴)</b> (= ⁷√81)</div>
+    <div class="step"><span class="lbl">b</span>7<sup>¼</sup> · 7<sup>⅓</sup> = 7<sup>¼ + ⅓</sup> = 7<sup>3/12 + 4/12</sup> = 7<sup>7/12</sup> = <b>¹²√(7⁷)</b></div>
+    <div class="step"><span class="lbl">c</span>5<sup>3⅙</sup> = 5³ · 5<sup>⅙</sup> = <b>125 · ⁶√5</b></div>
+    <div class="step"><span class="lbl">d</span>a<sup>−¾</sup> = 1 / a<sup>¾</sup> = <b>1 / ⁴√(a³)</b></div>
+    <div class="step"><span class="lbl">e</span>p<sup>−1½</sup> = 1 / p<sup>1½</sup> = 1 / (p<sup>1</sup> · p<sup>½</sup>) = <b>1 / (p√p)</b></div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p22-ex3">
+    <h3>Voorbeeld 3 – Bereken exact, zonder GR <span class="small">(2.2, extra)</span></h3>
+    <p>Bereken exact: <b>a</b> 8<sup>⅔</sup> · <b>b</b> 16<sup>−¾</sup> · <b>c</b> 27<sup>1⅓</sup> · <b>d</b> 4<sup>−½</sup>.</p>
+    <div class="step"><span class="lbl">Redenering</span>Neem eerst de wortel (de noemer), dan de macht (de teller): g<sup>m/n</sup> = (ⁿ√g)<sup>m</sup>. Dat geeft kleine getallen. Dat mag, want (ⁿ√g)<sup>m</sup> = (g<sup>1/n</sup>)<sup>m</sup> = g<sup>m/n</sup>.</div>
+    <div class="step"><span class="lbl">a</span>8<sup>⅔</sup> = (∛8)² = 2² = <b>4</b></div>
+    <div class="step"><span class="lbl">b</span>16<sup>−¾</sup> = 1 / 16<sup>¾</sup> = 1 / (⁴√16)³ = 1 / 2³ = <b>⅛</b></div>
+    <div class="step"><span class="lbl">c</span>27<sup>1⅓</sup> = 27 · 27<sup>⅓</sup> = 27 · 3 = <b>81</b></div>
+    <div class="step"><span class="lbl">d</span>4<sup>−½</sup> = 1/√4 = <b>½</b> (positief!)</div>
+    <div class="step"><span class="lbl">Controle</span>GR: 16^(-3/4) = 0,125 = ⅛ ✔ (haakjes om −3/4!)</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p22-ex4">
+    <h3>Voorbeeld 4 – Herleiden tot één macht <span class="small">(2.2, in de stijl van opgave 17 en 18)</span></h3>
+    <p>Schrijf <b>a</b> ⁴√5 · ∛(5²) / ⁶√5 als één macht van 5 · <b>b</b> 1 / (p · ⁵√(p³)) zonder wortels als één macht (p &gt; 0).</p>
+    <div class="step"><span class="lbl">a Wortels → machten</span>5<sup>¼</sup> · 5<sup>⅔</sup> / 5<sup>⅙</sup></div>
+    <div class="step"><span class="lbl">a Combineren</span>5<sup>¼ + ⅔ − ⅙</sup> = 5<sup>3/12 + 8/12 − 2/12</sup> = 5<sup>9/12</sup></div>
+    <div class="step"><span class="lbl">a Antwoord</span><b>5<sup>¾</sup></b> (vereenvoudig de breuk 9/12 = ¾)</div>
+    <div class="step"><span class="lbl">b Wortels → machten</span>1 / (p<sup>1</sup> · p<sup>3/5</sup>) = 1 / p<sup>1 3/5</sup></div>
+    <div class="step"><span class="lbl">b Antwoord</span><b>p<sup>−1 3/5</sup></b> (of p<sup>−8/5</sup>)</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p22-ex5">
+    <h3>Voorbeeld 5 – Zo eenvoudig mogelijk, zonder negatieve en gebroken exponent <span class="small">(2.2, in de stijl van opgave 19)</span></h3>
+    <p>Schrijf zo eenvoudig mogelijk en zonder negatieve en gebroken exponent (a &gt; 0): <span class="mt">(3a)² · ∛a / (a√a)</span>.</p>
+    <div class="step"><span class="lbl">Stap 1</span>Haakjes uitwerken: (3a)² = 9a². Let op: ook de 3 wordt gekwadrateerd.</div>
+    <div class="step"><span class="lbl">Stap 2</span>Wortels → machten: 9a² · a<sup>⅓</sup> / (a<sup>1</sup> · a<sup>½</sup>)</div>
+    <div class="step"><span class="lbl">Stap 3</span>Exponenten combineren (noemer 6): 9a<sup>2 + ⅓ − 1 − ½</sup> = 9a<sup>12/6 + 2/6 − 6/6 − 3/6</sup> = 9a<sup>5/6</sup></div>
+    <div class="step"><span class="lbl">Antwoord</span><b>9 · ⁶√(a⁵)</b></div>
+    <div class="step"><span class="lbl">Controle</span>Neem a = 2: (6)² · ∛2 / (2√2) ≈ 36 · 1,2599 / 2,8284 ≈ 16,04 en 9 · ⁶√32 ≈ 9 · 1,7818 ≈ 16,04 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p22-ex6">
+    <h3>Voorbeeld 6 – De formule van Meeh voor een egel <span class="small">(2.2, in de stijl van opgave 20)</span></h3>
+    <p>Voor de huidoppervlakte H (in dm²) van een zoogdier met gewicht G (in kg) geldt H = ∛(c · G²). Voor een egel is c = 421,9. <b>a</b> Bereken de huidoppervlakte van een egel van 800 gram in hele cm². <b>b</b> Schrijf de formule voor de egel in de vorm H = a · G<sup>b</sup>; rond a af op één decimaal.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:200px"><img src="img/p22-fig07-tabel-meeh.jpg" alt="Tabel met de constante c per dier: egel 421,9; muis 729,0; mens 1404,9." loading="lazy"><figcaption>Tabel met de constante c per dier.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Gegeven</span>c = 421,9; G = 800 g = <b>0,800 kg</b></div>
+    <div class="step"><span class="lbl">a Invullen</span>H = ∛(421,9 · 0,800²) = ∛(421,9 · 0,64) = ∛270,016 ≈ 6,4634 dm²</div>
+    <div class="step"><span class="lbl">a Antwoord</span>1 dm² = 100 cm², dus H ≈ 646,34 cm² ≈ <b>646 cm²</b></div>
+    <div class="step"><span class="lbl">b Redenering</span>∛(c · G²) = (c · G²)<sup>⅓</sup> = c<sup>⅓</sup> · (G²)<sup>⅓</sup> = c<sup>⅓</sup> · G<sup>⅔</sup></div>
+    <div class="step"><span class="lbl">b Invullen</span>421,9<sup>⅓</sup> ≈ 7,5001… (GR: 421.9^(1/3))</div>
+    <div class="step"><span class="lbl">b Antwoord</span><b>H ≈ 7,5 · G<sup>⅔</sup></b>, dus a ≈ 7,5 en b = ⅔</div>
+    <div class="step"><span class="lbl">Controle</span>7,5 · 0,8<sup>⅔</sup> ≈ 7,5 · 0,8618 ≈ 6,46 dm² ✔ (zelfde als bij a)</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=22a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Gebroken exponenten. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="22a"></div></a>
+  <a class="testcard B" href="toets.html?t=22b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="22b"></div></a></div>
+  <div class="nextbar"><a href="p21.html">◀ 2.1 Negatieve exponenten</a> <a href="p23.html">2.3 Machtsfuncties ▶</a></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p22.js"></script>
+</body>
+</html>

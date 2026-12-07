@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.1 Negatieve exponenten – H2 Machtsfuncties</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="21">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H2 <span>Machtsfuncties</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H2</a> › 2.1 Negatieve exponenten</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H2</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=21a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=21b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+
+  <style>#p21konSvg,#p21strSvg{display:block;width:100%;max-width:560px;margin:0 auto}</style>
+  <h1>➖ 2.1 Negatieve exponenten</h1>
+  <p class="small">Leerdoelen: je weet wat een macht met een negatieve exponent betekent (en wat g<sup>0</sup> is) · je kunt rekenen met machten met een negatieve exponent en herleiden tot de vorm a · x<sup>b</sup>.</p>
+
+  <h2>🐇 Een konijnenplaag</h2>
+  <div class="two">
+    <div class="card">
+      <p>Op een eiland zijn in 2012 <b>300 konijnen</b> geteld. Sindsdien verdubbelt het aantal elk jaar. Neem aan dat het aantal ook in de jaren vóór 2012 elk jaar verdubbelde. Dan past de formule</p>
+      <div class="formula">A = 300 · 2<sup>t</sup> &nbsp; met t = 0 in 2012</div>
+      <p>Vooruit in de tijd vermenigvuldig je elk jaar met 2. <b>Terug</b> in de tijd deel je elk jaar door 2: 2011 → 150, 2010 → 75.</p>
+      <p>Het jaar 2010 hoort bij <b>t = −2</b>. De formule klopt dus alleen als 300 · 2<sup>−2</sup> = 75, dus als <b>2<sup>−2</sup> = ¼</b>. Precies dat leer je in deze paragraaf.</p>
+      <div class="quiz" data-id="p21-q1" data-ans="1"><div class="q">Hoeveel konijnen waren er volgens de formule in 2011 (t = −1)?</div>
+        <div class="opts"><button>−600</button><button>150</button><button>298</button><button>600</button></div>
+        <div class="fb" data-ok="Eén jaar terug = één keer delen door 2: 300 · 2⁻¹ = 300 · ½ = 150." data-no="Een negatieve t betekent: terug in de tijd. Wat doe je dan met het aantal?"></div></div>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p21-fig01-konijnen.jpg" alt="Figuur 1 – Tabel bij de konijnenplaag: t = −2, −1, 0, 1, 2 met A = …, …, 300, 600, 1200. De vakjes bij negatieve t vul je in door terug te rekenen." loading="lazy"><figcaption>Figuur 1 – Tabel bij de konijnenplaag: t = −2, −1, 0, 1, 2 met A = …, …, 300, 600, 1200. De vakjes bij negatieve t vul je in door terug te rekenen (halveren).</figcaption></figure></div>
+  </div>
+  <div class="lab"><h4>🔬 Konijnen-lab: A = 300 · g<sup>t</sup></h4>
+    <svg id="p21konSvg" viewBox="0 0 420 260"></svg>
+    <label>tijd t = <b id="p21kto"></b> jaar (t = 0 in 2012) <input type="range" id="p21kt" min="-5" max="3" step="1" value="-2"></label>
+    <label>groeifactor g = <b id="p21kgo"></b> <input type="range" id="p21kg" min="2" max="3" step="1" value="2"></label>
+    <div class="readout" id="p21konOut"></div>
+  </div>
+  <p class="small">Schuif t naar links: de grafiek komt steeds dichter bij de t-as, maar A wordt nooit 0 of negatief. Een negatieve exponent geeft dus een <b>klein positief</b> getal.</p>
+
+  <h2>🔍 Het patroon: steeds delen</h2>
+  <div class="card">
+    <p>Schrijf de machten van 3 op een rij. Elke stap naar rechts deel je door 3. Ga gewoon door voorbij 3<sup>1</sup>:</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:420px"><img src="img/p21-fig02-tabel-machten-3.jpg" alt="Figuur 2 – Rijtje 3 tot de 5e, 3 tot de 4e, … , 3 tot de 0, 3 tot de −1, 3 tot de −2. Tussen elke twee vakjes staat een pijl met : 3." loading="lazy"><figcaption>Figuur 2 – Het rijtje 3<sup>5</sup>, 3<sup>4</sup>, …, 3<sup>0</sup>, 3<sup>−1</sup>, 3<sup>−2</sup>: elke pijl betekent <b>: 3</b> (delen door 3).</figcaption></figure></div>
+    <table>
+      <tr><th>macht</th><td>3<sup>5</sup></td><td>3<sup>4</sup></td><td>3<sup>3</sup></td><td>3<sup>2</sup></td><td>3<sup>1</sup></td><td>3<sup>0</sup></td><td>3<sup>−1</sup></td><td>3<sup>−2</sup></td><td>3<sup>−3</sup></td><td>3<sup>−4</sup></td></tr>
+      <tr><th>waarde</th><td>243</td><td>81</td><td>27</td><td>9</td><td>3</td><td><b>1</b></td><td><b>⅓</b></td><td><b>1/9</b></td><td><b>1/27</b></td><td><b>1/81</b></td></tr>
+    </table>
+    <p>Met een letter werkt het net zo (figuur 3): a<sup>1</sup> : a = 1, dus <b>a<sup>0</sup> = 1</b>; nog eens delen geeft <b>a<sup>−1</sup> = 1/a</b> en <b>a<sup>−2</sup> = 1/a<sup>2</sup></b>.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:320px"><img src="img/p21-fig03-rij-machten-a.jpg" alt="Figuur 3 – Rijtje a tot de 3e, a kwadraat, a tot de 1, a tot de 0, a tot de −1, a tot de −2, met tussen elke twee machten : a." loading="lazy"><figcaption>Figuur 3 – a<sup>3</sup>, a<sup>2</sup>, a<sup>1</sup>, a<sup>0</sup>, a<sup>−1</sup>, a<sup>−2</sup>: elke stap is <b>: a</b>.</figcaption></figure></div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p21-f1"><div class="flip-in"><div class="flip-f"><div class="big">3⁰</div><b>Wat is 3<sup>0</sup>?</b></div><div class="flip-b">3<sup>1</sup> : 3 = 3 : 3 = <b>1</b>. Elk getal (behalve 0) tot de macht 0 is 1.</div></div></div>
+    <div class="flip" data-id="p21-f2"><div class="flip-in"><div class="flip-f"><div class="big">3⁻²</div><b>Wat is 3<sup>−2</sup>?</b></div><div class="flip-b">Twee keer delen door 3 vanaf 1: 1 : 3 : 3 = <b>1/9</b> = 1/3<sup>2</sup>.</div></div></div>
+    <div class="flip" data-id="p21-f3"><div class="flip-in"><div class="flip-f"><div class="big">a⁻¹</div><b>Wat is a<sup>−1</sup>?</b></div><div class="flip-b">a<sup>0</sup> : a = 1 : a = <b>1/a</b>. Een "omgekeerde" van a.</div></div></div>
+    <div class="flip" data-id="p21-f4"><div class="flip-in"><div class="flip-f"><div class="big">0⁰</div><b>Waarom bestaat 0<sup>0</sup> niet?</b></div><div class="flip-b">Het rijtje 3<sup>0</sup>, 2<sup>0</sup>, 1<sup>0</sup> zegt: 1. Het rijtje 0<sup>3</sup>, 0<sup>2</sup>, 0<sup>1</sup> zegt: 0. Twee verschillende uitkomsten, én k<sup>0</sup> = k<sup>1</sup> : k is delen door 0. Dus <b>k<sup>0</sup> bestaat niet voor k = 0</b>.</div></div></div>
+  </div>
+
+  <h2>📘 Theorie: macht met een negatieve exponent</h2>
+  <div class="card">
+    <div class="figrow"><figure class="bookfig" style="max-width:640px"><img src="img/p21-fig04-theorie.jpg" alt="Figuur 4 – Theorieblok uit het boek: g tot de −n is 1 gedeeld door g tot de n; g tot de 0 is 1 voor elk getal g ongelijk aan 0. Voorbeeld: 7 tot de 0 is 1, a tot de 0 is 1, 3 tot de −2 is 1/9, a tot de −4 is 1 gedeeld door a tot de 4." loading="lazy"><figcaption>Figuur 4 – Theorie en voorbeeld uit het boek: 7<sup>0</sup> = 1, a<sup>0</sup> = 1 (a ≠ 0), 3<sup>−2</sup> = 1/3<sup>2</sup> (= 1/9), a<sup>−4</sup> = 1/a<sup>4</sup>.</figcaption></figure></div>
+    <div class="formula">g<sup>−n</sup> = 1/g<sup>n</sup> &nbsp;&nbsp;&nbsp;&nbsp; g<sup>0</sup> = 1 &nbsp;(voor elk getal g ≠ 0)</div>
+    <p>Alle <b>rekenregels voor machten</b> gelden ook voor machten met een negatieve exponent.</p>
+    <div class="trap"><b>⚠️ Valkuil</b>Een negatieve exponent maakt het getal <b>niet</b> negatief! 2<sup>−3</sup> = 1/8 = 0,125 (positief). Het minteken in de exponent betekent: <b>"1 gedeeld door"</b>.</div>
+    <div class="quiz" data-id="p21-q2" data-ans="2"><div class="q">Wat is 2<sup>−3</sup>?</div>
+      <div class="opts"><button>−8</button><button>−6</button><button>⅛</button><button>−⅛</button></div>
+      <div class="fb" data-ok="2⁻³ = 1/2³ = 1/8. Positief!" data-no="Gebruik g⁻ⁿ = 1/gⁿ. Wordt het antwoord echt negatief?"></div></div>
+  </div>
+
+  <h2>🧰 De vijf rekenregels</h2>
+  <div class="two">
+    <div class="figrow"><figure class="bookfig" style="max-width:260px"><img src="img/p21-fig07-rekenregels.jpg" alt="Figuur 5 – De vijf rekenregels voor machten, genummerd 1 tot en met 5: vermenigvuldigen, delen, macht van een macht, negatieve exponent en exponent nul." loading="lazy"><figcaption>Figuur 5 – De vijf rekenregels voor machten (genummerd 1–5, zoals in opdracht O3).</figcaption></figure></div>
+    <div class="grid">
+      <div class="flip" data-id="p21-f5"><div class="flip-in"><div class="flip-f"><div class="big">✖️</div><b>Regel 1: g<sup>a</sup> · g<sup>b</sup></b></div><div class="flip-b">= g<sup>a+b</sup>: exponenten <b>optellen</b>.<br>a<sup>2</sup> · a<sup>−6</sup> = a<sup>2+−6</sup> = a<sup>−4</sup> = 1/a<sup>4</sup></div></div></div>
+      <div class="flip" data-id="p21-f6"><div class="flip-in"><div class="flip-f"><div class="big">➗</div><b>Regel 2: g<sup>a</sup> / g<sup>b</sup></b></div><div class="flip-b">= g<sup>a−b</sup>: exponenten <b>aftrekken</b>.<br>p<sup>3</sup>/p<sup>−2</sup> = p<sup>3−(−2)</sup> = p<sup>5</sup> (min min is plus)</div></div></div>
+      <div class="flip" data-id="p21-f7"><div class="flip-in"><div class="flip-f"><div class="big">🔁</div><b>Regel 3: (g<sup>a</sup>)<sup>b</sup></b></div><div class="flip-b">= g<sup>a·b</sup>: exponenten <b>vermenigvuldigen</b>.<br>(q<sup>5</sup>)<sup>−2</sup> = q<sup>−10</sup></div></div></div>
+      <div class="flip" data-id="p21-f8"><div class="flip-in"><div class="flip-f"><div class="big">↕️</div><b>Regel 4: g<sup>−n</sup></b></div><div class="flip-b">= 1/g<sup>n</sup>. En andersom: 1/g<sup>n</sup> = g<sup>−n</sup>.<br>t<sup>−3</sup> = 1/t<sup>3</sup></div></div></div>
+      <div class="flip" data-id="p21-f9"><div class="flip-in"><div class="flip-f"><div class="big">0️⃣</div><b>Regel 5: g<sup>0</sup></b></div><div class="flip-b">= 1 (g ≠ 0). Een factor x<sup>0</sup> mag je dus wegstrepen: 5p · p<sup>0</sup> = 5p.</div></div></div>
+    </div>
+  </div>
+  <div class="lab"><h4>🔬 Wegstreep-lab: waarom de regels werken</h4>
+    <svg id="p21strSvg" viewBox="0 0 420 225"></svg>
+    <label>m = <b id="p21smo"></b> <input type="range" id="p21sm" min="-6" max="6" step="1" value="2"></label>
+    <label>n = <b id="p21sno"></b> <input type="range" id="p21sn" min="-6" max="6" step="1" value="-6"></label>
+    <label>bewerking: <b id="p21sopo"></b> <input type="range" id="p21sop" min="0" max="1" step="1" value="0"></label>
+    <div class="readout" id="p21strOut"></div>
+  </div>
+  <p class="small">Elke a in de teller tegen een a in de noemer streep je weg (a/a = 1). Blijven er a's in de noemer over, dan is de exponent negatief.</p>
+
+  <h2>✏️ Schrijven zonder negatieve exponent</h2>
+  <div class="card">
+    <p>Opdracht 3 vraagt: <b>vereenvoudig en schrijf zonder negatieve exponent en zonder exponent nul</b>. Werk eerst met de regels en schrijf pas aan het eind de negatieve exponent als breuk.</p>
+    <table>
+      <tr><th>Opgave</th><th>Uitwerking</th></tr>
+      <tr><td>t<sup>−3</sup></td><td>= 1/t<sup>3</sup></td></tr>
+      <tr><td>5p · p<sup>0</sup> / (p<sup>2</sup>)<sup>3</sup></td><td>= 5p / p<sup>6</sup> = 5p<sup>1−6</sup> = 5p<sup>−5</sup> = 5/p<sup>5</sup></td></tr>
+      <tr><td>2a<sup>−8</sup></td><td>= 2/a<sup>8</sup> &nbsp;(de 2 blijft boven!)</td></tr>
+      <tr><td>7a<sup>4</sup> · 3a<sup>2</sup> · a<sup>−8</sup></td><td>= 21a<sup>4+2−8</sup> = 21a<sup>−2</sup> = 21/a<sup>2</sup></td></tr>
+    </table>
+    <div class="trap"><b>⚠️ Valkuil: bij wie hoort de exponent?</b>In 2a<sup>−8</sup> hoort de −8 alleen bij a: 2a<sup>−8</sup> = 2/a<sup>8</sup>, <b>niet</b> 1/(2a<sup>8</sup>).<br>Met haakjes is het anders: (2a)<sup>−1</sup> = 1/(2a), maar 2a<sup>−1</sup> = 2/a.</div>
+    <div class="quiz" data-id="p21-q3" data-ans="0"><div class="q">Vereenvoudig 3a<sup>2</sup> · a<sup>−5</sup> en schrijf zonder negatieve exponent.</div>
+      <div class="opts"><button>3/a<sup>3</sup></button><button>1/(3a<sup>3</sup>)</button><button>3a<sup>3</sup></button><button>−3a<sup>3</sup></button></div>
+      <div class="fb" data-ok="3a²⁺⁻⁵ = 3a⁻³ = 3/a³. De 3 blijft in de teller." data-no="Eerst de exponenten optellen: 2 + −5. Daarna: hoort de 3 bij de negatieve exponent?"></div></div>
+  </div>
+
+  <h2>⬆️ Geen variabele in de noemer</h2>
+  <div class="two">
+    <div class="card">
+      <p>Je kunt regel 4 ook <b>andersom</b> gebruiken: 1/a<sup>8</sup> = a<sup>−8</sup>. Zo werk je de variabele uit de noemer weg (opdracht 4).</p>
+      <div class="formula">5/a<sup>8</sup> = 5 · 1/a<sup>8</sup> = 5a<sup>−8</sup></div>
+      <div class="formula">1/(4p<sup>2</sup>) = ¼ · 1/p<sup>2</sup> = ¼p<sup>−2</sup></div>
+      <div class="trap"><b>⚠️ Valkuil (Elsa, E1)</b>Elsa schrijft 1/(5a<sup>2</sup>) als 5a<sup>−2</sup>. Fout: de 5 staat óók in de noemer en wordt dus <b>⅕</b>. Goed is 1/(5a<sup>2</sup>) = ⅕a<sup>−2</sup> = 0,2a<sup>−2</sup>.</div>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p21-fig05-blaadje-herleiden.jpg" alt="Figuur 6 – Kladblaadje van opdracht 4: 5 gedeeld door a tot de 8 is 5 keer 1 gedeeld door a tot de 8 is 5 keer a tot de … ; 1 gedeeld door 4p kwadraat is een kwart keer 1 gedeeld door p kwadraat is een kwart keer p tot de … . De exponenten moet je zelf invullen." loading="lazy"><figcaption>Figuur 6 – Het begin van de herleidingen in opdracht 4. Op de puntjes komt −8 en −2.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p21-q4" data-ans="3"><div class="q">Schrijf 2/(9a<sup>8</sup>) zonder variabele in de noemer.</div>
+    <div class="opts"><button>9/2 · a<sup>−8</sup></button><button>2/9 · a<sup>8</sup></button><button>18a<sup>−8</sup></button><button>2/9 · a<sup>−8</sup></button></div>
+    <div class="fb" data-ok="2/(9a⁸) = 2/9 · 1/a⁸ = 2/9 · a⁻⁸." data-no="Splits in (getal) · 1/a⁸. Het getal 9 blijft in de noemer van de breuk 2/9."></div></div>
+
+  <h2>⬇️ Een negatieve exponent in de noemer</h2>
+  <div class="two">
+    <div class="figrow"><figure class="bookfig" style="max-width:320px"><img src="img/p21-fig06-addy-bert.jpg" alt="Figuur 7 – Kladblaadje van opdracht 6. Addy: 7 gedeeld door a tot de −3 = 7 keer a tot de 0 gedeeld door a tot de −3 = 7 keer a tot de 0 min −3 = 7a tot de 3. Bert: teller en noemer keer a tot de 3, dan 7a tot de 3 gedeeld door a tot de 0 = 7a tot de 3." loading="lazy"><figcaption>Figuur 7 – Twee manieren om 7/a<sup>−3</sup> te herschrijven (opdracht 6): Addy boven, Bert onder. Allebei komen ze op 7a<sup>3</sup>.</figcaption></figure></div>
+    <div class="card">
+      <p><b>Addy</b> zet er a<sup>0</sup> (= 1) bij in de teller. Dan staat er boven en onder een macht van a en gebruikt ze regel 2: a<sup>0−(−3)</sup> = a<sup>3</sup>.</p>
+      <p><b>Bert</b> vermenigvuldigt teller en noemer met a<sup>3</sup>. In de noemer komt a<sup>−3</sup> · a<sup>3</sup> = a<sup>0</sup> = 1.</p>
+      <div class="tip"><b>💡 Snelle regel</b>Een macht met een negatieve exponent mag van de noemer naar de teller (en andersom), als je het teken van de exponent omdraait: 8/a<sup>−9</sup> = 8a<sup>9</sup>. Het getal ervoor verhuist niet mee: 4/(2x<sup>−3</sup>) = 4x<sup>3</sup>/2 = 2x<sup>3</sup>.</div>
+    </div>
+  </div>
+  <div class="quiz" data-id="p21-q5" data-ans="1"><div class="q">Herleid 10x<sup>2</sup>/(4x<sup>−3</sup>).</div>
+    <div class="opts"><button>2,5x<sup>−1</sup></button><button>2,5x<sup>5</sup></button><button>2,5x<sup>6</sup></button><button>6x<sup>5</sup></button></div>
+    <div class="fb" data-ok="10/4 = 2,5 en x²⁻⁽⁻³⁾ = x⁵. Min min is plus!" data-no="Getallen apart delen. Bij de exponent: 2 − (−3) = …"></div></div>
+
+  <h2>🎯 Herleiden tot de vorm a · x<sup>b</sup></h2>
+  <div class="two">
+    <div class="card">
+      <p>De vorm <b>a · x<sup>b</sup></b> betekent: <b>één getal</b> keer <b>één macht van x</b>. Die vorm gebruik je in het hele hoofdstuk. Een negatieve exponent b mag hier gewoon blijven staan.</p>
+      <p><b>Stappenplan</b> (zoals Ruby in O5):</p>
+      <ol>
+        <li>Werk haakjes en x<sup>0</sup> weg (regel 3 en 5).</li>
+        <li>Teller en noemer elk tot één getal en één macht (regel 1).</li>
+        <li>Deel de getallen en trek de exponenten af (regel 2).</li>
+      </ol>
+      <p>Ruby: 16x<sup>2</sup> · x<sup>3</sup> / (8 · (x<sup>4</sup>)<sup>2</sup> · x<sup>0</sup>) = 16x<sup>5</sup>/(8x<sup>8</sup>) = 2x<sup>5</sup>/x<sup>8</sup> = <b>2x<sup>−3</sup></b>.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:270px"><img src="img/p21-fig08-ruby.jpg" alt="Figuur 8 – Kladblaadje van Ruby (opdracht O5): 16x kwadraat keer x tot de 3 gedeeld door 8 keer (x tot de 4) kwadraat keer x tot de 0, in drie genummerde stappen herleid tot 2x tot de −3." loading="lazy"><figcaption>Figuur 8 – Ruby herleidt een breuk in drie stappen tot 2x<sup>−3</sup> (opdracht O5).</figcaption></figure></div>
+  </div>
+  <div class="card">
+    <h3>Haakjes: de macht geldt ook voor het getal</h3>
+    <div class="formula">(3x<sup>2</sup>)<sup>5</sup> = 3<sup>5</sup> · x<sup>10</sup> = 243x<sup>10</sup> &nbsp;&nbsp;&nbsp; (2x<sup>−5</sup>)<sup>−2</sup> = 2<sup>−2</sup> · x<sup>10</sup> = ¼x<sup>10</sup></div>
+    <div class="grid">
+      <div class="flip" data-id="p21-f10"><div class="flip-in"><div class="flip-f"><div class="big">(−4)⁶</div><b>Even macht van een negatief getal</b></div><div class="flip-b">Is <b>positief</b>: (−4x)<sup>6</sup> = 4096x<sup>6</sup>.</div></div></div>
+      <div class="flip" data-id="p21-f11"><div class="flip-in"><div class="flip-f"><div class="big">(−2)⁵</div><b>Oneven macht van een negatief getal</b></div><div class="flip-b">Is <b>negatief</b>: (−2x)<sup>5</sup> = −32x<sup>5</sup>.</div></div></div>
+    </div>
+    <div class="trap"><b>⚠️ Valkuil</b>(3x<sup>2</sup>)<sup>5</sup> is <b>niet</b> 3x<sup>10</sup>: de 3 moet ook tot de 5e. En (x<sup>2</sup>)<sup>3</sup> = x<sup>6</sup>, niet x<sup>5</sup> (vermenigvuldigen, niet optellen).</div>
+    <div class="quiz" data-id="p21-q6" data-ans="2"><div class="q">Herleid 6x<sup>2</sup> · (x<sup>3</sup>)<sup>2</sup> / (3x) tot de vorm a · x<sup>b</sup>.</div>
+      <div class="opts"><button>2x<sup>6</sup></button><button>3x<sup>7</sup></button><button>2x<sup>7</sup></button><button>2x<sup>4</sup></button></div>
+      <div class="fb" data-ok="(x³)² = x⁶, teller 6x⁸; 6x⁸/(3x) = 2x⁷." data-no="Eerst (x³)² = x⁶ (regel 3), dan x² · x⁶ (regel 1), dan delen door 3x¹ (regel 2)."></div></div>
+  </div>
+  <div class="tip"><b>💡 Controleer met een getal</b>Twijfel je over een herleiding? Vul x = 2 in de opgave én in je antwoord in (met je GR). Komt er hetzelfde uit, dan klopt het (bijna zeker).</div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>➖ 2.1 Negatieve exponenten – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+
+<div class="card example" data-id="p21-ex1">
+    <h3>Voorbeeld 1 – Terugrekenen met een negatieve exponent <span class="small">(2.1, inleiding)</span></h3>
+    <p>Het aantal konijnen op een eiland is A = 300 · 2<sup>t</sup>, met t in jaren en t = 0 in 2012. Hoeveel konijnen waren er in 2009?</p>
+    <div class="step"><span class="lbl">Gegeven</span>A = 300 · 2<sup>t</sup>; t = 0 in 2012</div>
+    <div class="step"><span class="lbl">Gevraagd</span>A in 2009</div>
+    <div class="step"><span class="lbl">Redenering</span>2009 ligt 3 jaar vóór 2012, dus t = 2009 − 2012 = <b>−3</b>.</div>
+    <div class="step"><span class="lbl">Invullen</span>A = 300 · 2<sup>−3</sup> = 300 · 1/2<sup>3</sup> = 300/8 = 37,5</div>
+    <div class="step"><span class="lbl">Antwoord</span>Er waren ongeveer <b>38 konijnen</b> (een aantal konijnen is een geheel getal).</div>
+    <div class="step"><span class="lbl">Controle</span>Halveren vanaf 2012: 300 → 150 (2011) → 75 (2010) → 37,5 (2009) ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p21-ex2">
+    <h3>Voorbeeld 2 – Zonder negatieve exponent en zonder exponent nul <span class="small">(2.1, theorie + opdracht 3)</span></h3>
+    <p>Schrijf zonder negatieve exponent en zonder exponent nul: <b>a</b> 7<sup>0</sup> &nbsp; <b>b</b> 3<sup>−2</sup> &nbsp; <b>c</b> a<sup>−4</sup> &nbsp; <b>d</b> 2a<sup>−8</sup> &nbsp; <b>e</b> a<sup>2</sup> · a<sup>−6</sup></p>
+    <div class="figrow"><figure class="bookfig" style="max-width:560px"><img src="img/p21-fig04-theorie.jpg" alt="Theorieblok: g tot de −n is 1 gedeeld door g tot de n, en g tot de 0 is 1." loading="lazy"><figcaption>Gebruik de theorie: g<sup>−n</sup> = 1/g<sup>n</sup> en g<sup>0</sup> = 1.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Formule</span>g<sup>−n</sup> = 1/g<sup>n</sup> &nbsp; en &nbsp; g<sup>0</sup> = 1 (g ≠ 0)</div>
+    <div class="step"><span class="lbl">a en b</span>7<sup>0</sup> = <b>1</b> &nbsp;&nbsp; 3<sup>−2</sup> = 1/3<sup>2</sup> = <b>1/9</b></div>
+    <div class="step"><span class="lbl">c</span>a<sup>−4</sup> = <b>1/a<sup>4</sup></b></div>
+    <div class="step"><span class="lbl">d</span>Alleen a heeft de exponent −8: 2a<sup>−8</sup> = 2 · 1/a<sup>8</sup> = <b>2/a<sup>8</sup></b> (niet 1/(2a<sup>8</sup>)!)</div>
+    <div class="step"><span class="lbl">e</span>Eerst regel 1: a<sup>2</sup> · a<sup>−6</sup> = a<sup>2+−6</sup> = a<sup>−4</sup> = <b>1/a<sup>4</sup></b></div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p21-ex3">
+    <h3>Voorbeeld 3 – Geen variabele in de noemer <span class="small">(2.1, opdracht 4)</span></h3>
+    <p>Schrijf zonder variabele in de noemer: <b>a</b> 5/a<sup>8</sup> &nbsp; <b>b</b> 1/(4p<sup>2</sup>) &nbsp; <b>c</b> 4/(24p<sup>4</sup>)</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p21-fig05-blaadje-herleiden.jpg" alt="Kladblaadje: 5 gedeeld door a tot de 8 = 5 keer 1 gedeeld door a tot de 8 = 5 keer a tot de …" loading="lazy"><figcaption>Het kladblaadje uit opdracht 4: splits eerst het getal af.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Methode</span>Splits in (getal) · 1/(macht) en gebruik 1/g<sup>n</sup> = g<sup>−n</sup>.</div>
+    <div class="step"><span class="lbl">a</span>5/a<sup>8</sup> = 5 · 1/a<sup>8</sup> = 5 · a<sup>−8</sup> = <b>5a<sup>−8</sup></b></div>
+    <div class="step"><span class="lbl">b</span>1/(4p<sup>2</sup>) = ¼ · 1/p<sup>2</sup> = ¼ · p<sup>−2</sup> = <b>¼p<sup>−2</sup></b></div>
+    <div class="step"><span class="lbl">c</span>Eerst de breuk vereenvoudigen: 4/24 = 1/6. Dan 4/(24p<sup>4</sup>) = 1/6 · 1/p<sup>4</sup> = <b>⅙p<sup>−4</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span>Vul p = 1 in bij c: 4/24 = 0,1666… en ⅙ · 1 = 0,1666… ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p21-ex4">
+    <h3>Voorbeeld 4 – Negatieve exponent in de noemer <span class="small">(2.1, opdracht 6–8)</span></h3>
+    <p>Herleid: <b>a</b> 7/a<sup>−3</sup> &nbsp; <b>b</b> 6x<sup>4</sup>/(5x<sup>−3</sup>) &nbsp; <b>c</b> 4x<sup>5</sup> · x<sup>−3</sup> / (10x<sup>−7</sup>)</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p21-fig06-addy-bert.jpg" alt="Kladblaadje van Addy en Bert: twee manieren om 7 gedeeld door a tot de −3 te herschrijven tot 7a tot de 3." loading="lazy"><figcaption>Addy (boven) en Bert (onder) herschrijven 7/a<sup>−3</sup>.</figcaption></figure></div>
+    <div class="step"><span class="lbl">a (Addy)</span>7/a<sup>−3</sup> = 7 · a<sup>0</sup>/a<sup>−3</sup> = 7 · a<sup>0−(−3)</sup> = <b>7a<sup>3</sup></b></div>
+    <div class="step"><span class="lbl">a (Bert)</span>Teller en noemer keer a<sup>3</sup>: 7a<sup>3</sup>/(a<sup>−3</sup> · a<sup>3</sup>) = 7a<sup>3</sup>/a<sup>0</sup> = 7a<sup>3</sup>/1 = <b>7a<sup>3</sup></b></div>
+    <div class="step"><span class="lbl">b</span>Getallen: 6/5 = 1⅕. Exponent: 4 − (−3) = 7. Dus 6x<sup>4</sup>/(5x<sup>−3</sup>) = <b>1⅕x<sup>7</sup></b> (= 1,2x<sup>7</sup>)</div>
+    <div class="step"><span class="lbl">c</span>Teller: 4x<sup>5+−3</sup> = 4x<sup>2</sup>. Dan 4x<sup>2</sup>/(10x<sup>−7</sup>) = 4/10 · x<sup>2−(−7)</sup> = <b>⅖x<sup>9</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span>Min min is plus: bij delen door een negatieve exponent wordt de exponent <b>groter</b>.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p21-ex5">
+    <h3>Voorbeeld 5 – Herleiden tot a · x<sup>b</sup> <span class="small">(2.1, opdracht O5 en 9)</span></h3>
+    <p>Herleid tot de vorm a · x<sup>b</sup>: <b>a</b> 16x<sup>2</sup> · x<sup>3</sup> / (8 · (x<sup>4</sup>)<sup>2</sup> · x<sup>0</sup>) &nbsp; <b>b</b> 6x<sup>2</sup> · (−2x)<sup>5</sup> / (−4(x<sup>2</sup>)<sup>−3</sup>)</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:250px"><img src="img/p21-fig08-ruby.jpg" alt="Ruby herleidt de breuk in drie genummerde stappen tot 2x tot de −3." loading="lazy"><figcaption>Ruby's uitwerking van a, in drie stappen.</figcaption></figure></div>
+    <div class="step"><span class="lbl">a stap 1</span>Regel 1 en 5: x<sup>2</sup> · x<sup>3</sup> = x<sup>5</sup> en x<sup>0</sup> = 1 → 16x<sup>5</sup>/(8 · (x<sup>4</sup>)<sup>2</sup>)</div>
+    <div class="step"><span class="lbl">a stap 2</span>Regel 3: (x<sup>4</sup>)<sup>2</sup> = x<sup>8</sup>, en 16/8 = 2 → 2x<sup>5</sup>/x<sup>8</sup></div>
+    <div class="step"><span class="lbl">a stap 3</span>Regel 2: x<sup>5−8</sup> = x<sup>−3</sup> → <b>2x<sup>−3</sup></b></div>
+    <div class="step"><span class="lbl">b teller</span>(−2x)<sup>5</sup> = (−2)<sup>5</sup> · x<sup>5</sup> = −32x<sup>5</sup> (oneven macht → negatief), dus 6x<sup>2</sup> · −32x<sup>5</sup> = −192x<sup>7</sup></div>
+    <div class="step"><span class="lbl">b noemer</span>(x<sup>2</sup>)<sup>−3</sup> = x<sup>−6</sup>, dus −4x<sup>−6</sup></div>
+    <div class="step"><span class="lbl">b antwoord</span>−192x<sup>7</sup>/(−4x<sup>−6</sup>) = 48x<sup>7−(−6)</sup> = <b>48x<sup>13</sup></b> (min gedeeld door min is plus)</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p21-ex6">
+    <h3>Voorbeeld 6 – Uitdagend: p en q berekenen <span class="small">(2.1, in de stijl van U2)</span></h3>
+    <p>De uitdrukking (x<sup>q</sup>)<sup>3</sup> · px<sup>5</sup> / (2 · (x<sup>−2</sup>)<sup>q</sup> · x<sup>4</sup>) kun je herleiden tot de vorm a · x<sup>b</sup>. Bereken p en q zodat de breuk na herleiden voor elke waarde van x gelijk is aan 1.</p>
+    <div class="step"><span class="lbl">Redenering</span>a · x<sup>b</sup> = 1 voor <b>elke</b> x kan alleen als a = 1 en b = 0 (want x<sup>0</sup> = 1).</div>
+    <div class="step"><span class="lbl">Teller</span>(x<sup>q</sup>)<sup>3</sup> · p · x<sup>5</sup> = p · x<sup>3q</sup> · x<sup>5</sup> = p · x<sup>3q+5</sup></div>
+    <div class="step"><span class="lbl">Noemer</span>2 · x<sup>−2q</sup> · x<sup>4</sup> = 2 · x<sup>−2q+4</sup></div>
+    <div class="step"><span class="lbl">Breuk</span>p/2 · x<sup>3q+5−(−2q+4)</sup> = p/2 · x<sup>5q+1</sup></div>
+    <div class="step"><span class="lbl">Oplossen</span>p/2 = 1 → <b>p = 2</b>; &nbsp; 5q + 1 = 0 → <b>q = −⅕</b> (= −0,2)</div>
+    <div class="step"><span class="lbl">Controle</span>Met p = 2 en q = −0,2: x<sup>−0,6</sup> · 2x<sup>5</sup> / (2x<sup>0,4</sup> · x<sup>4</sup>) = x<sup>4,4</sup>/x<sup>4,4</sup> = 1 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=21a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Negatieve exponenten. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="21a"></div></a>
+  <a class="testcard B" href="toets.html?t=21b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="21b"></div></a></div>
+  <div class="nextbar"> <a href="p22.html">2.2 Gebroken exponenten ▶</a></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p21.js"></script>
+</body>
+</html>

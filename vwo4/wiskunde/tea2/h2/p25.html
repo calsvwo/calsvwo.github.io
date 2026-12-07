@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.5 Herleiden – H2 Machtsfuncties</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="25">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H2 <span>Machtsfuncties</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H2</a> › 2.5 Herleiden</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H2</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=25a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=25b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto}.p25 i{font-family:Georgia,serif}.p25steps{margin:6px 0 6px 18px}.p25steps li{margin:3px 0}</style>
+<div class="p25">
+  <h1>🔄 2.5 Herleiden</h1>
+  <p class="small">Leerdoelen: je kunt het <b>functievoorschrift</b> van een machtsfunctie <b>vereenvoudigen</b> tot de vorm <i>f</i>(<i>x</i>) = <i>b</i> · <i>x</i><sup><i>a</i></sup> · je kunt een machtsformule <b>herleiden</b> waarbij je de ene variabele uitdrukt in de andere (van <i>P</i> = … <i>Q</i><sup>…</sup> naar <i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup>).</p>
+
+  <h2>Eén verband, twee formules</h2>
+  <div class="two">
+    <div class="card">
+      <p>De huidoppervlakte van een mens hangt onder andere af van zijn gewicht en zijn lengte. Voor een man van 80 kg geldt voor het verband tussen de huidoppervlakte <i>H</i> in m² en de lengte <i>L</i> in cm:</p>
+      <div class="formula"><i>H</i> = 0,0463 · <i>L</i><sup>0,725</sup></div>
+      <p>De formule wordt ook wel geschreven als</p>
+      <div class="formula"><i>L</i> = 69,3636 · <i>H</i><sup>1,379</sup></div>
+      <p>Het is <b>hetzelfde verband</b>: in de eerste formule is <i>H</i> uitgedrukt in <i>L</i>, in de tweede <i>L</i> in <i>H</i>. De tweede formule is de eerste, <b>herleid</b>. Hoe je dat doet, leer je in deze paragraaf.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p25-fig01-sumo.jpg" alt="Twee sumoworstelaars in de ring. Bij zware mensen hangt de huidoppervlakte af van gewicht en lengte." loading="lazy"><figcaption>Twee sumoworstelaars in de ring. De huidoppervlakte <i>H</i> van een mens hangt af van zijn gewicht en zijn lengte <i>L</i>.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p25-q1" data-ans="2"><div class="q">Een man van 80 kg is 1,90 m lang. Hoe groot is zijn huidoppervlakte volgens <i>H</i> = 0,0463 · <i>L</i><sup>0,725</sup>?</div>
+    <div class="opts"><button>0,07 m²</button><button>0,73 m²</button><button>2,08 m²</button><button>8,80 m²</button></div>
+    <div class="fb" data-ok="L = 190 (in cm!): H = 0,0463 · 190^0,725 ≈ 2,08 m². De tweede formule geeft met H = 2,08 weer L ≈ 190 cm." data-no="Let op de eenheid: L staat in cm, dus vul 190 in en niet 1,90."></div></div>
+  <div class="trap"><b>⚠️ Valkuil</b>Kijk altijd in welke <b>eenheid</b> een variabele in de formule staat. 1,90 m wordt <i>L</i> = 190; 750 gram wordt 0,75 als de formule in kg werkt.</div>
+
+  <h2>De rekenregels voor machten (herhaling)</h2>
+  <p>Bij herleiden heb je alle rekenregels uit 2.1 en 2.2 nodig. Klik op de kaarten en test jezelf.</p>
+  <div class="grid">
+    <div class="flip" data-id="p25-f1"><div class="flip-in"><div class="flip-f"><div class="big">✖️</div><b><i>g</i><sup><i>a</i></sup> · <i>g</i><sup><i>b</i></sup> = ?</b></div><div class="flip-b"><i>g</i><sup><i>a</i>+<i>b</i></sup><br>Vermenigvuldigen → exponenten <b>optellen</b>. Bijv. <i>x</i><sup>3</sup> · <i>x</i><sup>½</sup> = <i>x</i><sup>3½</sup>.</div></div></div>
+    <div class="flip" data-id="p25-f2"><div class="flip-in"><div class="flip-f"><div class="big">➗</div><b><i>g</i><sup><i>a</i></sup> / <i>g</i><sup><i>b</i></sup> = ?</b></div><div class="flip-b"><i>g</i><sup><i>a</i>−<i>b</i></sup><br>Delen → exponenten <b>aftrekken</b>. Bijv. <i>x</i><sup>6</sup> / <i>x</i><sup>2</sup> = <i>x</i><sup>4</sup>.</div></div></div>
+    <div class="flip" data-id="p25-f3"><div class="flip-in"><div class="flip-f"><div class="big">🔁</div><b>(<i>g</i><sup><i>a</i></sup>)<sup><i>b</i></sup> = ?</b></div><div class="flip-b"><i>g</i><sup><i>a</i>·<i>b</i></sup><br>Macht van een macht → exponenten <b>vermenigvuldigen</b>. Bijv. (<i>x</i><sup>2</sup>)<sup>4</sup> = <i>x</i><sup>8</sup>.</div></div></div>
+    <div class="flip" data-id="p25-f4"><div class="flip-in"><div class="flip-f"><div class="big">🧩</div><b>(<i>a</i> · <i>b</i>)<sup><i>n</i></sup> = ?</b></div><div class="flip-b"><i>a</i><sup><i>n</i></sup> · <i>b</i><sup><i>n</i></sup><br>Ook het <b>getal</b> gaat tot de macht! (2<i>x</i><sup>3</sup>)<sup>2</sup> = 4<i>x</i><sup>6</sup>.</div></div></div>
+    <div class="flip" data-id="p25-f5"><div class="flip-in"><div class="flip-f"><div class="big">√</div><b><sup><i>n</i></sup>√(<i>x</i><sup><i>m</i></sup>) als macht?</b></div><div class="flip-b"><i>x</i><sup><i>m</i>/<i>n</i></sup><br>√<i>x</i> = <i>x</i><sup>½</sup>, ∛<i>x</i> = <i>x</i><sup>⅓</sup>, <sup>5</sup>√(<i>x</i><sup>2</sup>) = <i>x</i><sup>2/5</sup>.</div></div></div>
+    <div class="flip" data-id="p25-f6"><div class="flip-in"><div class="flip-f"><div class="big">➖</div><b>1 / <i>x</i><sup><i>n</i></sup> als macht?</b></div><div class="flip-b"><i>x</i><sup>−<i>n</i></sup><br>Zo haal je <i>x</i> uit de noemer: 3 / (<i>x</i>√<i>x</i>) = 3<i>x</i><sup>−1½</sup>.</div></div></div>
+  </div>
+
+  <h2>Functievoorschriften vereenvoudigen</h2>
+  <div class="two">
+    <div class="card">
+      <h3>📘 Theorie</h3>
+      <p>Functievoorschriften waarin machten van de variabele voorkomen, kun je met behulp van de <b>rekenregels voor machten</b> herleiden tot eenvoudigere vormen. Het doel is meestal de vorm</p>
+      <div class="formula"><i>f</i>(<i>x</i>) = <i>b</i> · <i>x</i><sup><i>a</i></sup></div>
+      <p>dus <b>één getal</b> keer <b>één macht van <i>x</i></b>.</p>
+      <h3>🪜 Stappenplan</h3>
+      <ol class="p25steps">
+        <li>Schrijf elke <b>wortel als macht</b>: √<i>x</i> = <i>x</i><sup>½</sup>, <sup><i>n</i></sup>√(<i>x</i><sup><i>m</i></sup>) = <i>x</i><sup><i>m</i>/<i>n</i></sup>.</li>
+        <li>Werk de <b>haakjes</b> uit: (4<i>x</i><sup>2</sup>)<sup>3</sup> = 4<sup>3</sup> · <i>x</i><sup>6</sup> = 64<i>x</i><sup>6</sup>.</li>
+        <li>Neem in de teller en in de noemer de machten van <i>x</i> samen: <b>exponenten optellen</b>.</li>
+        <li>Deel: getallen gewoon delen, <b>exponenten aftrekken</b>.</li>
+      </ol>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:460px"><img src="img/p25-fig02-theorie-voorbeeld-vereenvoudigen.jpg" alt="Theorie en voorbeeld uit het boek: herleid f(x) = (4x²)³ · negende-machtswortel(x⁶) / (8x³ · √x) voor x > 0 tot f(x) = 8x tot de macht 3 1/6." loading="lazy"><figcaption>Theorie en voorbeeld uit het boek: (4<i>x</i><sup>2</sup>)<sup>3</sup> · <sup>9</sup>√(<i>x</i><sup>6</sup>) / (8<i>x</i><sup>3</sup> · √<i>x</i>) wordt eerst 64<i>x</i><sup>6</sup> · <i>x</i><sup>6/9</sup> / (8<i>x</i><sup>3</sup> · <i>x</i><sup>½</sup>), dan 64<i>x</i><sup>6⅔</sup> / 8<i>x</i><sup>3½</sup> = 8<i>x</i><sup>3⅙</sup>.</figcaption></figure></div>
+  </div>
+  <div class="card">
+    <h3>✏️ Opgave 40a: <i>f</i>(<i>x</i>) = <i>x</i> · √<i>x</i> · ∛<i>x</i></h3>
+    <div class="formula"><i>x</i><sup>1</sup> · <i>x</i><sup>½</sup> · <i>x</i><sup>⅓</sup> = <i>x</i><sup>1 + 3/6 + 2/6</sup> = <i>x</i><sup>1⅚</sup></div>
+    <p class="small">Breuken optellen: maak ze gelijknamig (hier zesden).</p>
+  </div>
+  <div class="quiz" data-id="p25-q2" data-ans="1"><div class="q">Schrijf <i>x</i><sup>2</sup> · ∛<i>x</i> als één macht van <i>x</i>.</div>
+    <div class="opts"><button><i>x</i><sup>⅔</sup></button><button><i>x</i><sup>2⅓</sup></button><button><i>x</i><sup>6</sup></button><button><i>x</i><sup>5</sup></button></div>
+    <div class="fb" data-ok="∛x = x^⅓ en vermenigvuldigen = optellen: x^(2 + ⅓) = x^(2⅓)." data-no="Schrijf eerst ∛x als x^⅓. Bij vermenigvuldigen tel je de exponenten op (niet vermenigvuldigen)."></div></div>
+
+  <div class="two">
+    <div class="trap"><b>⚠️ Valkuil: het getal vergeten</b>(2<i>x</i><sup>3</sup>)<sup>2</sup> = 2<sup>2</sup> · (<i>x</i><sup>3</sup>)<sup>2</sup> = <b>4</b><i>x</i><sup>6</sup>, niet 2<i>x</i><sup>6</sup>. En √(4<i>x</i>) = √4 · √<i>x</i> = <b>2</b><i>x</i><sup>½</sup>.</div>
+    <div class="trap"><b>⚠️ Valkuil: waar hoort de min bij?</b>3 / (<i>x</i>√<i>x</i>) = 3<i>x</i><sup>−1½</sup>: de 3 blijft in de teller. (2<i>x</i>)<sup>−1</sup> = 1/(2<i>x</i>) is iets anders dan 2<i>x</i><sup>−1</sup> = 2/<i>x</i>.</div>
+  </div>
+  <div class="card">
+    <h3>✏️ Opgave 40b en c: waarom alleen voor <i>x</i> &gt; 0?</h3>
+    <p><i>g</i>(<i>x</i>) = 3/(<i>x</i>√<i>x</i>) · (<i>x</i><sup>2</sup>)<sup>4</sup> · 5<i>x</i><sup>−3</sup> = 3<i>x</i><sup>−1½</sup> · <i>x</i><sup>8</sup> · 5<i>x</i><sup>−3</sup> = 15<i>x</i><sup>−1½ + 8 − 3</sup> = 15<i>x</i><sup>3½</sup>.</p>
+    <p>In het oorspronkelijke voorschrift staat <i>x</i>√<i>x</i> in de <b>noemer</b>. Voor <i>x</i> = 0 deel je door 0: <i>g</i>(0) bestaat niet. De herleide vorm 15<i>x</i><sup>3½</sup> geeft wel 0. Daarom geldt de herleiding alleen voor <b><i>x</i> &gt; 0</b>. Ook machten met een gebroken exponent spreek je alleen af voor <i>x</i> &gt; 0.</p>
+  </div>
+  <div class="quiz" data-id="p25-q3" data-ans="3"><div class="q">Herleid voor <i>x</i> &gt; 0: <i>f</i>(<i>x</i>) = 8<i>x</i><sup>2</sup> · ∛<i>x</i> / (2<i>x</i><sup>3</sup>)<sup>2</sup> &nbsp;(opdracht O41)</div>
+    <div class="opts"><button>4<i>x</i><sup>−3⅔</sup></button><button>2<i>x</i><sup>−⅔</sup></button><button>2<i>x</i><sup>3⅔</sup></button><button>2<i>x</i><sup>−3⅔</sup></button></div>
+    <div class="fb" data-ok="Teller 8x^(2⅓), noemer 4x^6 → (8/4) · x^(2⅓ − 6) = 2x^(−3⅔)." data-no="Werk (2x³)² uit tot 4x^6 (getal ook kwadrateren!), en trek dan de exponenten af: 2⅓ − 6."></div></div>
+
+  <h2>De ene variabele uitdrukken in de andere</h2>
+  <div class="two">
+    <div class="card">
+      <h3>📘 Theorie</h3>
+      <p>Bij het herleiden van machtsformules waarbij je de ene variabele uit wilt drukken in de andere, gebruik je dezelfde regel als bij het oplossen van vergelijkingen (2.4):</p>
+      <div class="formula"><i>x</i><sup><i>a</i></sup> = <i>c</i> geeft (<i>x</i><sup><i>a</i></sup>)<sup>1/<i>a</i></sup> = <i>c</i><sup>1/<i>a</i></sup> en hieruit volgt <i>x</i> = <i>c</i><sup>1/<i>a</i></sup></div>
+      <h3>🪜 Stappenplan (opgave 42: <i>p</i> = 10 · <i>q</i><sup>1,25</sup>)</h3>
+      <ol class="p25steps">
+        <li><b>Wissel</b> linker- en rechterkant: 10 · <i>q</i><sup>1,25</sup> = <i>p</i>.</li>
+        <li><b>Deel</b> beide kanten door het getal: <i>q</i><sup>1,25</sup> = <sup>1</sup>⁄<sub>10</sub><i>p</i>.</li>
+        <li>Beide kanten <b>tot de macht 1/exponent</b>: <i>q</i> = (<sup>1</sup>⁄<sub>10</sub><i>p</i>)<sup>1/1,25</sup>.</li>
+        <li>Splits met (<i>a</i> · <i>b</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup> · <i>b</i><sup><i>n</i></sup>: <i>q</i> = (<sup>1</sup>⁄<sub>10</sub>)<sup>1/1,25</sup> · <i>p</i><sup>1/1,25</sup>.</li>
+        <li><b>Reken uit</b> met de GR en rond af: 1/1,25 = 0,8 en 0,1<sup>0,8</sup> ≈ 0,158, dus <i>q</i> ≈ 0,16 · <i>p</i><sup>0,8</sup>.</li>
+      </ol>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:240px"><img src="img/p25-fig03-blaadje-opgave42.jpg" alt="Blaadje bij opgave 42 met de stappen 1 tot en met 5 om p = 10 · q tot de macht 1,25 te herleiden tot q = ... · p tot de macht ...." loading="lazy"><figcaption>Het blaadje van opgave 42: in vijf stappen van <i>p</i> = 10 · <i>q</i><sup>1,25</sup> naar <i>q</i> ≈ … · <i>p</i><sup>…</sup>.</figcaption></figure></div>
+  </div>
+  <div class="figrow"><figure class="bookfig" style="max-width:520px"><img src="img/p25-fig04-theorie-voorbeeld-omschrijven.jpg" alt="Theorie en voorbeeld uit het boek: herleid P = 0,7 · Q tot de macht 2,5 tot de vorm Q = a · P tot de macht b; uitkomst Q ≈ 1,15 · P tot de macht 0,4." loading="lazy"><figcaption>Theorie en voorbeeld uit het boek: <i>P</i> = 0,7 · <i>Q</i><sup>2,5</sup> geeft <i>Q</i><sup>2,5</sup> = <sup>1</sup>⁄<sub>0,7</sub><i>P</i>, dan <i>Q</i> = (<sup>1</sup>⁄<sub>0,7</sub><i>P</i>)<sup>0,4</sup> = (<sup>1</sup>⁄<sub>0,7</sub>)<sup>0,4</sup> · <i>P</i><sup>0,4</sup> ≈ 1,15 · <i>P</i><sup>0,4</sup>.</figcaption></figure><figure class="bookfig" style="max-width:240px"><img src="img/p25-fig06-blaadje-O43.jpg" alt="Blaadje bij opdracht O43: P = 0,5 · Q tot de macht 0,4 wordt in vijf stappen herleid; stap 2 is Q tot de macht 0,4 = 2 · P." loading="lazy"><figcaption>Opdracht O43: <i>P</i> = 0,5 · <i>Q</i><sup>0,4</sup>. Delen door 0,5 is keer 2, dus <i>Q</i><sup>0,4</sup> = 2<i>P</i> en <i>Q</i> = (2<i>P</i>)<sup>2,5</sup> = 2<sup>2,5</sup> · <i>P</i><sup>2,5</sup> ≈ 5,66 · <i>P</i><sup>2,5</sup>.</figcaption></figure></div>
+  <div class="grid">
+    <div class="flip" data-id="p25-f7"><div class="flip-in"><div class="flip-f"><div class="big">¼ → 4</div><b><i>P</i> = <i>Q</i><sup>¼</sup> → <i>Q</i> = ?</b></div><div class="flip-b"><i>Q</i> = <i>P</i><sup>4</sup>, want 1/(¼) = 4. Mooie exponenten geven een <b>exact</b> antwoord.</div></div></div>
+    <div class="flip" data-id="p25-f8"><div class="flip-in"><div class="flip-f"><div class="big">0,125 → 8</div><b><i>P</i> = 0,25 · <i>Q</i><sup>0,125</sup> → <i>Q</i> = ?</b></div><div class="flip-b"><i>Q</i><sup>0,125</sup> = 4<i>P</i>, dus <i>Q</i> = (4<i>P</i>)<sup>8</sup> = 4<sup>8</sup> · <i>P</i><sup>8</sup> = 65 536 · <i>P</i><sup>8</sup>.</div></div></div>
+    <div class="flip" data-id="p25-f9"><div class="flip-in"><div class="flip-f"><div class="big">−3 → −⅓</div><b><i>P</i> = 1000 · <i>Q</i><sup>−3</sup> → <i>Q</i> = ?</b></div><div class="flip-b"><i>Q</i><sup>−3</sup> = <i>P</i>/1000, dus <i>Q</i> = (<sup>1</sup>⁄<sub>1000</sub>)<sup>−⅓</sup> · <i>P</i><sup>−⅓</sup> = 10 · <i>P</i><sup>−⅓</sup>. De <b>min blijft staan</b>.</div></div></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil: alleen <i>P</i> tot de macht doen</b>(<sup>1</sup>⁄<sub>0,7</sub><i>P</i>)<sup>0,4</sup> is <b>niet</b> <sup>1</sup>⁄<sub>0,7</sub><i>P</i><sup>0,4</sup>. Het getal gaat óók tot de macht 0,4: (<sup>1</sup>⁄<sub>0,7</sub>)<sup>0,4</sup> ≈ 1,15.</div>
+  <div class="trap"><b>⚠️ Valkuil: de min kwijtraken</b>Bij <i>s</i> = 400 · <i>r</i><sup>−1½</sup> is de nieuwe exponent 1/(−1,5) = <b>−⅔</b>, niet ⅔.</div>
+  <div class="tip"><b>💡 Tip: niet tussendoor afronden</b>Reken het getal <i>a</i> uit met de <b>onafgeronde</b> exponent (bijv. 1/0,76 = 1,3157…, in de GR laten staan). Rond pas aan het eind af op twee decimalen.</div>
+  <div class="quiz" data-id="p25-q4" data-ans="0"><div class="q">Herleid <i>P</i> = 4 · <i>Q</i><sup>2</sup> tot de vorm <i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup> (<i>Q</i> &gt; 0).</div>
+    <div class="opts"><button><i>Q</i> = 0,5 · <i>P</i><sup>0,5</sup></button><button><i>Q</i> = 0,25 · <i>P</i><sup>0,5</sup></button><button><i>Q</i> = 2 · <i>P</i><sup>0,5</sup></button><button><i>Q</i> = 0,25 · <i>P</i><sup>2</sup></button></div>
+    <div class="fb" data-ok="Q² = P/4 → Q = (¼)^½ · P^½ = 0,5 · P^0,5." data-no="Deel eerst door 4 en doe dan beide kanten tot de macht ½. Vergeet niet dat ook ¼ tot de macht ½ gaat."></div></div>
+  <div class="quiz" data-id="p25-q5" data-ans="2"><div class="q">Herleid <i>P</i> = 25 · <i>Q</i><sup>3,5</sup> tot <i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup> (twee decimalen). &nbsp;(opgave 43b)</div>
+    <div class="opts"><button><i>Q</i> ≈ 0,04 · <i>P</i><sup>0,29</sup></button><button><i>Q</i> ≈ 2,51 · <i>P</i><sup>0,29</sup></button><button><i>Q</i> ≈ 0,40 · <i>P</i><sup>0,29</sup></button><button><i>Q</i> ≈ 0,40 · <i>P</i><sup>3,5</sup></button></div>
+    <div class="fb" data-ok="Q^3,5 = P/25 → Q = (1/25)^(1/3,5) · P^(1/3,5) ≈ 0,40 · P^0,29." data-no="1/3,5 ≈ 0,2857. Bereken (1/25)^0,2857… met de GR."></div></div>
+
+  <div class="lab"><h4>🔬 Omdraai-lab: van <i>P</i> = <i>c</i> · <i>Q</i><sup><i>n</i></sup> naar <i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup></h4>
+    <svg id="p25omSvg" viewBox="0 0 420 250"></svg>
+    <label>Getal <i>c</i> = <b id="p25co"></b> <input type="range" id="p25c" min="1" max="100" value="7"></label>
+    <label>Exponent <i>n</i> = <b id="p25no"></b> <input type="range" id="p25n" min="-60" max="60" value="50"></label>
+    <label>Kies een waarde <i>Q</i> = <b id="p25qo"></b> <input type="range" id="p25q" min="1" max="100" value="20"></label>
+    <div class="readout" id="p25omOut"></div>
+    <p class="small">Opdracht: begin bij het voorbeeld uit het boek (<i>c</i> = 0,7 en <i>n</i> = 2,5) en controleer <i>Q</i> ≈ 1,15 · <i>P</i><sup>0,4</sup>. Maak <i>n</i> negatief: wat gebeurt er met <i>b</i>? Bij welke <i>n</i> wordt <i>P</i> precies twee keer zo groot als <i>Q</i> twee keer zo groot wordt?</p>
+  </div>
+
+  <h2>Herleiden in een context</h2>
+  <div class="two">
+    <div class="card">
+      <h3>🦒 Hersenen van zoogdieren (opgave 44)</h3>
+      <p>Bij volwassen zoogdieren geldt bij benadering <i>H</i> = 0,012 · <i>L</i><sup>0,67</sup>, met <i>L</i> het gemiddelde lichaamsgewicht en <i>H</i> het gemiddelde hersengewicht, <b>beide in kg</b>.</p>
+      <ul>
+        <li>Giraffe: <i>H</i> = 750 g = <b>0,75 kg</b> → <i>L</i><sup>0,67</sup> = 62,5 → <i>L</i> = 62,5<sup>1/0,67</sup> ≈ 479 kg.</li>
+        <li>Wordt <i>L</i> twee keer zo groot, dan wordt <i>H</i> vermenigvuldigd met 2<sup>0,67</sup> ≈ 1,59: <b>niet</b> twee keer zo groot!</li>
+        <li>Herleid: <i>L</i> ≈ 736,03 · <i>H</i><sup>1,49</sup>.</li>
+      </ul>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p25-fig05-giraffen.jpg" alt="Een volwassen giraffe en een jonge giraffe. Bij opgave 44 over het verband tussen lichaamsgewicht en hersengewicht." loading="lazy"><figcaption>Een volwassen en een jonge giraffe (opgave 44). Een giraffe heeft gemiddeld een hersengewicht van 750 gram.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p25-q6" data-ans="1"><div class="q">Gegeven <i>y</i> = 5 · <i>x</i><sup>3</sup>. Wat gebeurt er met <i>y</i> als <i>x</i> twee keer zo groot wordt?</div>
+    <div class="opts"><button><i>y</i> wordt 2 keer zo groot</button><button><i>y</i> wordt 8 keer zo groot</button><button><i>y</i> wordt 10 keer zo groot</button><button><i>y</i> wordt 6 keer zo groot</button></div>
+    <div class="fb" data-ok="5 · (2x)³ = 2³ · 5x³ = 8 · y. Algemeen: x keer k → y keer k^n." data-no="Vul 2x in: 5 · (2x)³. Welke factor komt er dan voor 5x³ te staan?"></div></div>
+  <div class="card">
+    <h3>✈️ Draagvermogen van een vliegtuig (opgave 45)</h3>
+    <p>Voor de vleugeloppervlakte <i>Q</i> (m²) en het <b>draagvermogen</b> <i>G</i> (kg; het maximale gewicht inclusief personen en vracht) geldt <i>Q</i> = 0,1 · <i>G</i><sup>0,67</sup>. Herleid: <i>G</i> = 10<sup>1/0,67</sup> · <i>Q</i><sup>1/0,67</sup> ≈ 31,08 · <i>Q</i><sup>1,49</sup>.</p>
+    <div class="tip"><b>💡 Tip</b>Wil je met de herleide formule <b>verder rekenen</b> (opgave 45c), gebruik dan de oorspronkelijke formule of de onafgeronde getallen. Met de afgeronde exponent 1,49 wijkt het antwoord duizenden kilo's af!</div>
+  </div>
+
+  <h2>🔥 Uitdaging: terugrekenen (U10)</h2>
+  <div class="card">
+    <p>De formule <i>P</i> = <i>m</i> · <i>Q</i><sup>1⅓</sup> is te herleiden tot <i>Q</i> = <sup>1</sup>⁄<sub>8</sub> · <i>P</i><sup><i>b</i></sup>. Herleid eerst algemeen: <i>Q</i><sup>4/3</sup> = <i>P</i>/<i>m</i>, dus <i>Q</i> = (<sup>1</sup>⁄<sub><i>m</i></sub>)<sup>¾</sup> · <i>P</i><sup>¾</sup>. Dan is <i>b</i> = ¾ en (<sup>1</sup>⁄<sub><i>m</i></sub>)<sup>¾</sup> = <sup>1</sup>⁄<sub>8</sub>, dus <i>m</i><sup>¾</sup> = 8.</p>
+    <div class="quiz" data-id="p25-q7" data-ans="2"><div class="q">Uit <i>m</i><sup>¾</sup> = 8 volgt <i>m</i> = …</div>
+      <div class="opts"><button>6</button><button>4</button><button>16</button><button>10⅔</button></div>
+      <div class="fb" data-ok="m = 8^(4/3) = (∛8)^4 = 2^4 = 16." data-no="Gebruik x^a = c → x = c^(1/a): m = 8^(4/3). Reken eerst ∛8 uit."></div></div>
+  </div>
+
+  <h2>✅ Checklist begrippen en leerdoelen</h2>
+  <div class="grid">
+    <div class="flip" data-id="p25-f10"><div class="flip-in"><div class="flip-f"><div class="big">🔄</div><b>Herleiden</b></div><div class="flip-b">Een formule omschrijven tot een <b>gelijke</b>, eenvoudigere vorm, met de rekenregels voor machten.</div></div></div>
+    <div class="flip" data-id="p25-f11"><div class="flip-in"><div class="flip-f"><div class="big"><i>b</i>·<i>x</i><sup><i>a</i></sup></div><b>Vorm <i>f</i>(<i>x</i>) = <i>b</i> · <i>x</i><sup><i>a</i></sup></b></div><div class="flip-b">Wortels → machten, haakjes uitwerken, exponenten optellen (×) en aftrekken (÷). Geldt voor <i>x</i> &gt; 0.</div></div></div>
+    <div class="flip" data-id="p25-f12"><div class="flip-in"><div class="flip-f"><div class="big"><i>Q</i> = …</div><b>Variabele uitdrukken in de andere</b></div><div class="flip-b"><i>P</i> = <i>c</i> · <i>Q</i><sup><i>n</i></sup> → <i>Q</i> = (<sup>1</sup>⁄<sub><i>c</i></sub>)<sup>1/<i>n</i></sup> · <i>P</i><sup>1/<i>n</i></sup>.</div></div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Leerdoel</th><th>Opgaven</th><th>Extra oefening</th></tr>
+    <tr><td>Het functievoorschrift van een machtsfunctie vereenvoudigen</td><td>40, O41, 41</td><td>L7, E13, E14, T1</td></tr>
+    <tr><td>Een machtsformule herleiden waarbij je de ene variabele uitdrukt in de andere</td><td>42, O43, 43, 44, 45, U10</td><td>L8, E15, E16, T2</td></tr>
+  </table><p class="small">Opgavenummers uit het boek. Lukt een leerdoel nog niet? Maak die opgaven opnieuw.</p></div>
+</div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>🔄 2.5 Herleiden – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+<div class="card example" data-id="p25-ex1">
+    <h3>Voorbeeld 1 – Herleiden tot <i>b</i> · <i>x</i><sup><i>a</i></sup> <span class="small">(2.5, voorbeeld)</span></h3>
+    <p>Herleid <i>f</i>(<i>x</i>) = (4<i>x</i><sup>2</sup>)<sup>3</sup> · <sup>9</sup>√(<i>x</i><sup>6</sup>) / (8<i>x</i><sup>3</sup> · √<i>x</i>) voor <i>x</i> &gt; 0 tot de vorm <i>f</i>(<i>x</i>) = <i>b</i> · <i>x</i><sup><i>a</i></sup>.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:400px"><img src="img/p25-fig02-theorie-voorbeeld-vereenvoudigen.jpg" alt="Het voorbeeld uit het boek met de uitwerking in drie stappen." loading="lazy"><figcaption>Het voorbeeld uit het boek, met de oplossing in drie regels.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Gegeven</span><i>f</i>(<i>x</i>) = (4<i>x</i><sup>2</sup>)<sup>3</sup> · <sup>9</sup>√(<i>x</i><sup>6</sup>) / (8<i>x</i><sup>3</sup> · √<i>x</i>), <i>x</i> &gt; 0</div>
+    <div class="step"><span class="lbl">Gevraagd</span><i>f</i>(<i>x</i>) = <i>b</i> · <i>x</i><sup><i>a</i></sup></div>
+    <div class="step"><span class="lbl">Redenering</span>Wortels als macht: <sup>9</sup>√(<i>x</i><sup>6</sup>) = <i>x</i><sup>6/9</sup> = <i>x</i><sup>⅔</sup> en √<i>x</i> = <i>x</i><sup>½</sup>. Haakjes: (4<i>x</i><sup>2</sup>)<sup>3</sup> = 4<sup>3</sup> · <i>x</i><sup>6</sup> = 64<i>x</i><sup>6</sup>.</div>
+    <div class="step"><span class="lbl">Invullen</span><i>f</i>(<i>x</i>) = 64<i>x</i><sup>6</sup> · <i>x</i><sup>6/9</sup> / (8<i>x</i><sup>3</sup> · <i>x</i><sup>½</sup>) = 64<i>x</i><sup>6⅔</sup> / 8<i>x</i><sup>3½</sup></div>
+    <div class="step"><span class="lbl">Invullen</span>64 : 8 = 8 en 6⅔ − 3½ = 6<sup>4</sup>⁄<sub>6</sub> − 3<sup>3</sup>⁄<sub>6</sub> = 3⅙</div>
+    <div class="step"><span class="lbl">Antwoord</span><i>f</i>(<i>x</i>) = <b>8<i>x</i><sup>3⅙</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span>Neem <i>x</i> = 2: origineel (16)<sup>3</sup> · 2<sup>⅔</sup> / (64 · √2) ≈ 71,8 en 8 · 2<sup>3⅙</sup> ≈ 71,8 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p25-ex2">
+    <h3>Voorbeeld 2 – Een macht in de noemer <span class="small">(2.5, opdracht O41)</span></h3>
+    <p>Herleid voor <i>x</i> &gt; 0 het functievoorschrift <i>f</i>(<i>x</i>) = 8<i>x</i><sup>2</sup> · ∛<i>x</i> / (2<i>x</i><sup>3</sup>)<sup>2</sup> tot de vorm <i>f</i>(<i>x</i>) = <i>b</i> · <i>x</i><sup><i>a</i></sup>.</p>
+    <div class="step"><span class="lbl">Gegeven</span><i>f</i>(<i>x</i>) = 8<i>x</i><sup>2</sup> · ∛<i>x</i> / (2<i>x</i><sup>3</sup>)<sup>2</sup></div>
+    <div class="step"><span class="lbl">Gevraagd</span><i>f</i>(<i>x</i>) = <i>b</i> · <i>x</i><sup><i>a</i></sup></div>
+    <div class="step"><span class="lbl">Redenering</span>a. ∛<i>x</i> = <i>x</i><sup>⅓</sup> &nbsp; b. teller: 8<i>x</i><sup>2</sup> · <i>x</i><sup>⅓</sup> = 8<i>x</i><sup>2⅓</sup> &nbsp; c. noemer: (2<i>x</i><sup>3</sup>)<sup>2</sup> = 2<sup>2</sup> · (<i>x</i><sup>3</sup>)<sup>2</sup> = 4<i>x</i><sup>6</sup></div>
+    <div class="step"><span class="lbl">Formule</span><i>g</i><sup><i>a</i></sup> / <i>g</i><sup><i>b</i></sup> = <i>g</i><sup><i>a</i>−<i>b</i></sup></div>
+    <div class="step"><span class="lbl">Invullen</span><i>f</i>(<i>x</i>) = 8<i>x</i><sup>2⅓</sup> / 4<i>x</i><sup>6</sup> = <sup>8</sup>⁄<sub>4</sub> · <i>x</i><sup>2⅓ − 6</sup></div>
+    <div class="step"><span class="lbl">Antwoord</span><i>f</i>(<i>x</i>) = <b>2<i>x</i><sup>−3⅔</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span>Negatieve exponent: logisch, want in de noemer staat een hogere macht van <i>x</i> (6) dan in de teller (2⅓).</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p25-ex3">
+    <h3>Voorbeeld 3 – <i>Q</i> uitdrukken in <i>P</i> <span class="small">(2.5, voorbeeld)</span></h3>
+    <p>Herleid <i>P</i> = 0,7 · <i>Q</i><sup>2,5</sup> tot de vorm <i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup>. Rond de waarden van <i>a</i> en <i>b</i> zo nodig af op twee decimalen.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:420px"><img src="img/p25-fig04-theorie-voorbeeld-omschrijven.jpg" alt="Theorie en voorbeeld uit het boek: P = 0,7 · Q tot de macht 2,5 herleiden." loading="lazy"><figcaption>Theorie en voorbeeld uit het boek: <i>x</i><sup><i>a</i></sup> = <i>c</i> geeft <i>x</i> = <i>c</i><sup>1/<i>a</i></sup>.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Gegeven</span><i>P</i> = 0,7 · <i>Q</i><sup>2,5</sup></div>
+    <div class="step"><span class="lbl">Gevraagd</span><i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup></div>
+    <div class="step"><span class="lbl">Formule</span><i>x</i><sup><i>a</i></sup> = <i>c</i> → <i>x</i> = <i>c</i><sup>1/<i>a</i></sup> en (<i>a</i> · <i>b</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup> · <i>b</i><sup><i>n</i></sup></div>
+    <div class="step"><span class="lbl">Invullen</span>0,7<i>Q</i><sup>2,5</sup> = <i>P</i> geeft <i>Q</i><sup>2,5</sup> = <sup>1</sup>⁄<sub>0,7</sub><i>P</i> &nbsp;(ofwel <i>Q</i><sup>2,5</sup> = 1,428…<i>P</i>)</div>
+    <div class="step"><span class="lbl">Invullen</span><i>Q</i> = (<sup>1</sup>⁄<sub>0,7</sub><i>P</i>)<sup>1/2,5</sup> ofwel <i>Q</i> = (<sup>1</sup>⁄<sub>0,7</sub><i>P</i>)<sup>0,4</sup></div>
+    <div class="step"><span class="lbl">Invullen</span><i>Q</i> = (<sup>1</sup>⁄<sub>0,7</sub>)<sup>0,4</sup> · <i>P</i><sup>0,4</sup> en (<sup>1</sup>⁄<sub>0,7</sub>)<sup>0,4</sup> = 1,1533…</div>
+    <div class="step"><span class="lbl">Antwoord</span><i>Q</i> ≈ <b>1,15 · <i>P</i><sup>0,4</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span><i>Q</i> = 2 → <i>P</i> = 0,7 · 2<sup>2,5</sup> ≈ 3,96 → 1,15 · 3,96<sup>0,4</sup> ≈ 2,0 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p25-ex4">
+    <h3>Voorbeeld 4 – Een negatieve exponent <span class="small">(2.5, opgave 43e)</span></h3>
+    <p>Herleid <i>P</i> = 1,46 · <i>Q</i><sup>−0,76</sup> tot de vorm <i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup>. Rond de waarden van <i>a</i> en <i>b</i> af op twee decimalen.</p>
+    <div class="step"><span class="lbl">Gegeven</span><i>P</i> = 1,46 · <i>Q</i><sup>−0,76</sup></div>
+    <div class="step"><span class="lbl">Gevraagd</span><i>Q</i> = <i>a</i> · <i>P</i><sup><i>b</i></sup></div>
+    <div class="step"><span class="lbl">Invullen</span><i>Q</i><sup>−0,76</sup> = <sup>1</sup>⁄<sub>1,46</sub><i>P</i></div>
+    <div class="step"><span class="lbl">Invullen</span><i>Q</i> = (<sup>1</sup>⁄<sub>1,46</sub><i>P</i>)<sup>1/−0,76</sup> = (<sup>1</sup>⁄<sub>1,46</sub>)<sup>−1,3157…</sup> · <i>P</i><sup>−1,3157…</sup></div>
+    <div class="step"><span class="lbl">Redenering</span>(<sup>1</sup>⁄<sub>1,46</sub>)<sup>−1,3157…</sup> = 1,46<sup>1,3157…</sup> ≈ 1,645. Laat 1/−0,76 onafgerond in de GR staan!</div>
+    <div class="step"><span class="lbl">Antwoord</span><i>Q</i> ≈ <b>1,65 · <i>P</i><sup>−1,32</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span>Een negatieve exponent blijft negatief: als <i>Q</i> groter wordt, wordt <i>P</i> kleiner, en omgekeerd. ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p25-ex5">
+    <h3>Voorbeeld 5 – Het hersengewicht van een giraffe <span class="small">(2.5, opgave 44)</span></h3>
+    <p>Bij volwassen zoogdieren geldt bij benadering <i>H</i> = 0,012 · <i>L</i><sup>0,67</sup>, met <i>L</i> het gemiddelde lichaamsgewicht en <i>H</i> het gemiddelde hersengewicht, beide in kg. (a) Giraffes hebben een gemiddeld hersengewicht van 750 gram. Bereken het gemiddelde lichaamsgewicht. (b) Beredeneer wat er met <i>H</i> gebeurt als het lichaamsgewicht verdubbelt. (c) Herleid de formule tot de vorm <i>L</i> = <i>p</i> · <i>H</i><sup><i>q</i></sup>; rond <i>p</i> en <i>q</i> af op twee decimalen.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:280px"><img src="img/p25-fig05-giraffen.jpg" alt="Een volwassen en een jonge giraffe." loading="lazy"><figcaption>Een volwassen en een jonge giraffe.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Gegeven</span><i>H</i> = 0,012 · <i>L</i><sup>0,67</sup> (kg); <i>H</i> = 750 g = <b>0,75 kg</b></div>
+    <div class="step"><span class="lbl">a Invullen</span>0,012 · <i>L</i><sup>0,67</sup> = 0,75 → <i>L</i><sup>0,67</sup> = 0,75 / 0,012 = 62,5 → <i>L</i> = 62,5<sup>1/0,67</sup> ≈ 479</div>
+    <div class="step"><span class="lbl">a Antwoord</span>Een giraffe weegt gemiddeld ongeveer <b>479 kg</b>. (Of met de GR: Y1 = 0,012X^0,67, Y2 = 0,75, intersect.)</div>
+    <div class="step"><span class="lbl">b Redenering</span><i>L</i> wordt 2<i>L</i>: <i>H</i> = 0,012 · (2<i>L</i>)<sup>0,67</sup> = 2<sup>0,67</sup> · 0,012 · <i>L</i><sup>0,67</sup>, met 2<sup>0,67</sup> ≈ 1,59. <i>H</i> wordt dus <b>1,59 keer zo groot</b>, niet 2 keer.</div>
+    <div class="step"><span class="lbl">c Invullen</span><i>L</i><sup>0,67</sup> = <i>H</i> / 0,012 → <i>L</i> = (<sup>1</sup>⁄<sub>0,012</sub>)<sup>1/0,67</sup> · <i>H</i><sup>1/0,67</sup>; 1/0,67 = 1,4925… en (<sup>1</sup>⁄<sub>0,012</sub>)<sup>1,4925…</sup> ≈ 736,03</div>
+    <div class="step"><span class="lbl">c Antwoord</span><i>L</i> ≈ <b>736,03 · <i>H</i><sup>1,49</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span>736,03 · 0,75<sup>1,4925…</sup> ≈ 479 kg: zelfde antwoord als bij a ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p25-ex6">
+    <h3>Voorbeeld 6 – Het draagvermogen van een vliegtuig <span class="small">(2.5, opgave 45)</span></h3>
+    <p>Voor vliegtuigen geldt <i>Q</i> = 0,1 · <i>G</i><sup>0,67</sup>, met <i>Q</i> de vleugeloppervlakte in m² en <i>G</i> het draagvermogen in kg. (a) Bereken de vleugeloppervlakte van een Boeing 747 met een draagvermogen van 360 000 kg. (b) Schrijf de formule als <i>G</i> = <i>a</i> · <i>Q</i><sup><i>b</i></sup>, met <i>a</i> en <i>b</i> in twee decimalen. (c) Een vliegtuig weegt 150 000 kg en heeft een vleugeloppervlakte van 350 m². Bereken hoeveel kg personen en vracht dit vliegtuig maximaal mag meenemen.</p>
+    <div class="step"><span class="lbl">a Invullen</span><i>Q</i> = 0,1 · 360 000<sup>0,67</sup> ≈ 528</div>
+    <div class="step"><span class="lbl">a Antwoord</span>De vleugeloppervlakte is ongeveer <b>528 m²</b>.</div>
+    <div class="step"><span class="lbl">b Invullen</span><i>G</i><sup>0,67</sup> = <i>Q</i> / 0,1 = 10<i>Q</i> → <i>G</i> = 10<sup>1/0,67</sup> · <i>Q</i><sup>1/0,67</sup></div>
+    <div class="step"><span class="lbl">b Antwoord</span><i>G</i> ≈ <b>31,08 · <i>Q</i><sup>1,49</sup></b>, dus <i>a</i> ≈ 31,08 en <i>b</i> ≈ 1,49</div>
+    <div class="step"><span class="lbl">c Redenering</span>Het draagvermogen bij <i>Q</i> = 350 is het maximale totale gewicht. Trek daar het eigen gewicht van af. Reken met de <b>oorspronkelijke</b> formule (onafgeronde exponent).</div>
+    <div class="step"><span class="lbl">c Invullen</span><i>G</i> = (350 / 0,1)<sup>1/0,67</sup> = 3500<sup>1,4925…</sup> ≈ 194 829 kg → 194 829 − 150 000 ≈ 44 829 kg</div>
+    <div class="step"><span class="lbl">c Antwoord</span>Het vliegtuig mag maximaal ongeveer <b>44 800 kg</b> personen en vracht meenemen.</div>
+    <div class="step"><span class="lbl">Controle</span>Met de afgeronde formule 31,08 · 350<sup>1,49</sup> krijg je ongeveer 41 900 kg: bijna 3000 kg verschil. Daarom niet met afgeronde exponenten verder rekenen.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=25a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Herleiden. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="25a"></div></a>
+  <a class="testcard B" href="toets.html?t=25b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="25b"></div></a></div>
+  <div class="nextbar"><a href="p24.html">◀ 2.4 Vergelijkingen oplossen</a> </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p25.js"></script>
+</body>
+</html>

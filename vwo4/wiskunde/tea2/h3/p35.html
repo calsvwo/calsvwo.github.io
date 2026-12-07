@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.5 Vergelijkingen oplossen – H3 Functies en grafieken</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="35">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H3 <span>Functies en grafieken</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H3</a> › 3.5 Vergelijkingen oplossen</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H3</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=35a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=35b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto;display:block}.ok{color:#22c55e;font-weight:700}.no{color:#ef4444;font-weight:700}</style>
+  <h1>🎯 3.5 Vergelijkingen oplossen</h1>
+  <p class="small">Leerdoelen: aan de vraagstelling zien of je een vergelijking met de <b>GR</b> mag oplossen · vergelijkingen <b>exact</b> en <b>algebraïsch</b> oplossen met substitutie, A · B = A · C, wegwerken van breuken en kwadrateren · na kwadrateren <b>controleren of de oplossing voldoet</b> · vergelijkingen met de GR oplossen (intersect).</p>
+
+  <h2>Instap: hoe oud is opa Joost?</h2>
+  <div class="two">
+    <div class="card">
+      <p>Opa Joost heeft drie kleinkinderen: Eric, Bo en Kevin. Eric is 4 jaar ouder dan Bo en Bo is 4 jaar ouder dan Kevin. De leeftijd van opa Joost is het <b>kwadraat</b> van de leeftijd van Kevin. Samen zijn ze precies <b>100 jaar</b> oud.</p>
+      <p>Noem de leeftijd van Kevin <i>k</i>. Dan is Bo <i>k</i> + 4, Eric <i>k</i> + 8 en opa <i>k</i>².</p>
+      <div class="formula"><i>k</i>² + <i>k</i> + (<i>k</i> + 4) + (<i>k</i> + 8) = 100 → <i>k</i>² + 3<i>k</i> − 88 = 0</div>
+      <div class="quiz" data-id="p35-q1" data-ans="2"><div class="q">Los op: <i>k</i>² + 3<i>k</i> − 88 = 0. Hoe oud is Kevin?</div>
+        <div class="opts"><button>11 jaar</button><button>−11 of 8 jaar</button><button>8 jaar</button><button>10 jaar</button></div>
+        <div class="fb" data-ok="(k + 11)(k − 8) = 0 → k = −11 of k = 8. Een leeftijd is niet negatief, dus k = 8: Kevin 8, Bo 12, Eric 16, opa 64. Controle: 8 + 12 + 16 + 64 = 100." data-no="Ontbind: welke twee getallen hebben product −88 en som 3? Denk eraan dat een leeftijd niet negatief kan zijn."></div></div>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p35-fig01-opa-joost.jpg" alt="Opa Joost ligt in het gras tussen zijn kleinkinderen." loading="lazy"><figcaption>Opa Joost en zijn kleinkinderen. Een vergelijking geeft twee uitkomsten, maar alleen <i>k</i> = 8 past bij de situatie: <b>controleer altijd of een oplossing voldoet</b>.</figcaption></figure></div>
+  </div>
+
+  <h2>Exact of benaderen? Lees de vraag!</h2>
+  <div class="card">
+    <p>Annet en Yvonne lossen 18<i>x</i>² − 17<i>x</i> = 15 op. Annet gebruikt de abc-formule en vindt <i>x</i> = −<sup>5</sup>⁄<sub>9</sub> en <i>x</i> = 1½. Yvonne gebruikt haar GR en vindt <i>x</i> = −0,56 en <i>x</i> = 1,5. Wie heeft gelijk?</p>
+    <p>Allebei, maar: −0,56 is een <b>benadering</b> (afgerond) van −<sup>5</sup>⁄<sub>9</sub> = −0,5555… Alleen Annets antwoorden zijn <b>exact</b>. Met de GR krijg je soms een exact antwoord (1,5), maar meestal een benadering.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:600px"><img src="img/p35-fig02-theorie-exact.jpg" alt="Theorie: aan de opdracht zie je of je de rekenmachine mag gebruiken." loading="lazy"><figcaption>Theorie (blz. 118) – Bij <b>Bereken</b> of <b>Los op</b> mag je kiezen: algebraïsch of met de GR. Bij <b>Bereken exact</b> of <b>Los algebraïsch op</b> moet je algebra gebruiken; bij ‘bereken exact’ geef je ook een exact antwoord.</figcaption></figure></div>
+    <table>
+      <tr><th>In de opdracht staat…</th><th>GR gebruiken?</th><th>Wat voor antwoord?</th></tr>
+      <tr><td><b>Bereken …</b> / <b>Los op …</b></td><td>✅ mag (je mag kiezen)</td><td>benadering is goed (rond af zoals gevraagd)</td></tr>
+      <tr><td><b>Los algebraïsch op …</b></td><td>❌ niet om op te lossen; alleen aan het eind om af te ronden</td><td>vaak gevraagd: “geef een benadering in twee decimalen”</td></tr>
+      <tr><td><b>Bereken exact …</b> / <b>Los exact op …</b></td><td>❌ nee</td><td>exact: breuken en wortels laten staan, bijv. √11 of 2 + ½√18</td></tr>
+    </table>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p35-f1"><div class="flip-in"><div class="flip-f"><div class="big">🧮</div><b>“Los op x³ + x² = 43”</b></div><div class="flip-b">Er staat niet ‘exact’ of ‘algebraïsch’: de <b>GR mag</b>. Y1 = X^3 + X^2, Y2 = 43, intersect: <i>x</i> ≈ 3,20.</div></div></div>
+    <div class="flip" data-id="p35-f2"><div class="flip-in"><div class="flip-f"><div class="big">✍️</div><b>“Los algebraïsch op en rond af”</b></div><div class="flip-b">Alle stappen met algebra op papier. Pas aan het eind reken je een uitkomst als ∛(5½) uit met de rekenmachine: ≈ 1,765.</div></div></div>
+    <div class="flip" data-id="p35-f3"><div class="flip-in"><div class="flip-f"><div class="big">💎</div><b>“Bereken exact”</b></div><div class="flip-b">Algebra én een exact antwoord. √11 is exact; 3,3 of 3,3166 is <b>afgerond</b> en dus fout.</div></div></div>
+    <div class="flip" data-id="p35-f4"><div class="flip-in"><div class="flip-f"><div class="big">⭕</div><b>Exact: omtrek van een cirkel met straal 1½?</b></div><div class="flip-b">Omtrek = 2π · 1½ = <b>3π</b>, oppervlakte = π · (1½)² = <b>2¼π</b>. Niet 9,42! Bij de aarde (diameter ‘ongeveer’ 12 732 km) heeft ‘exact’ geen zin: de gegevens zijn zelf al afgerond.</div></div></div>
+  </div>
+  <div class="quiz" data-id="p35-q2" data-ans="3"><div class="q">De opdracht is: <b>Bereken exact</b> de oplossingen van <i>x</i>² = 12. Welk antwoord is goed?</div>
+    <div class="opts"><button><i>x</i> ≈ −3,46 ∨ <i>x</i> ≈ 3,46</button><button><i>x</i> = 2√3</button><button><i>x</i> = 6 ∨ <i>x</i> = −6</button><button><i>x</i> = −2√3 ∨ <i>x</i> = 2√3</button></div>
+    <div class="fb" data-ok="Exact betekent: wortels laten staan. √12 = √4 · √3 = 2√3, en vergeet de negatieve oplossing niet." data-no="Afgeronde decimalen zijn niet exact, en x² = 12 heeft twéé oplossingen."></div></div>
+
+  <h2>De algebra-gereedschapskist</h2>
+  <p>Met deze vier trucs los je de meeste vergelijkingen van deze paragraaf exact op. Klik op de kaarten.</p>
+  <div class="grid">
+    <div class="flip" data-id="p35-f5"><div class="flip-in"><div class="flip-f"><div class="big">🔁</div><b>Substitutie: stel <i>x</i>² = <i>a</i></b></div><div class="flip-b"><i>x</i>⁴ − 10<i>x</i>² = 11 wordt <i>a</i>² − 10<i>a</i> − 11 = 0: een gewone kwadratische vergelijking. Daarna terug: <i>x</i>² = <i>a</i>. Werkt ook met √<i>x</i> = <i>u</i>.</div></div></div>
+    <div class="flip" data-id="p35-f6"><div class="flip-in"><div class="flip-f"><div class="big">A·B=A·C</div><b>Gemeenschappelijke factor</b></div><div class="flip-b">A · B = A · C ⟺ <b>A = 0 ∨ B = C</b>. Dus níet delen door A: dan raak je de oplossing A = 0 kwijt.</div></div></div>
+    <div class="flip" data-id="p35-f7"><div class="flip-in"><div class="flip-f"><div class="big">➗</div><b>Breuk wegwerken</b></div><div class="flip-b">Vermenigvuldig beide kanten met de noemer (bijv. met <i>x</i>, <i>x</i> ≠ 0) of vermenigvuldig kruislings: <sup>A</sup>⁄<sub>B</sub> = <sup>C</sup>⁄<sub>D</sub> → A · D = B · C. Controleer daarna dat geen noemer 0 wordt.</div></div></div>
+    <div class="flip" data-id="p35-f8"><div class="flip-in"><div class="flip-f"><div class="big">√²</div><b>Wortel wegwerken</b></div><div class="flip-b">Zet de wortel <b>alleen</b> aan één kant en <b>kwadrateer</b> beide kanten. Daarna altijd <b>controleren of de oplossing voldoet</b> in de oorspronkelijke vergelijking!</div></div></div>
+  </div>
+
+  <h3>🔁 Substitutie (voorbeeld 1, blz. 118)</h3>
+  <div class="card">
+    <div class="two">
+      <div>
+        <p><b>Los algebraïsch op en rond af op één decimaal: <i>x</i>⁴ − 10<i>x</i>² = 11.</b></p>
+        <div class="formula">stel <i>x</i>² = <i>a</i>: <i>a</i>² − 10<i>a</i> − 11 = 0<br>(<i>a</i> + 1)(<i>a</i> − 11) = 0<br><i>a</i> = −1 ∨ <i>a</i> = 11<br><i>x</i>² = −1 ∨ <i>x</i>² = 11</div>
+        <p>Alleen <i>x</i>² = 11 heeft oplossingen: <i>x</i> = −√11 ≈ −3,3 ∨ <i>x</i> = √11 ≈ 3,3.</p>
+      </div>
+      <div>
+        <div class="trap"><b>⚠️ Valkuil</b><i>x</i>² = 11 heeft <b>twee</b> oplossingen: vergeet −√11 niet. En <i>x</i>² = −1 heeft <b>geen</b> oplossing: een kwadraat is nooit negatief.</div>
+        <div class="tip"><b>💡 Tip</b>Herken je <i>x</i>⁴ en <i>x</i>² (of <i>x</i> en √<i>x</i>) in één vergelijking? Dan is substitutie je eerste idee. Vaak kun je ook meteen ontbinden: <i>x</i>⁴ − 7<i>x</i>² + 12 = (<i>x</i>² − 3)(<i>x</i>² − 4).</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>A · B = A · C</h3>
+  <div class="card">
+    <p>Herleid de vergelijking zó dat links en rechts <b>dezelfde factor</b> A staat. Voorbeeld (opgave 37): <i>x</i>³ + 6<i>x</i>² = 4(<i>x</i> + 6).</p>
+    <div class="formula"><i>x</i>²(<i>x</i> + 6) = 4(<i>x</i> + 6)<br><i>x</i> + 6 = 0 ∨ <i>x</i>² = 4<br><i>x</i> = −6 ∨ <i>x</i> = −2 ∨ <i>x</i> = 2</div>
+    <p>Het werkt ook als de factor een macht is: (<i>x</i> − 3) · 2<sup><i>x</i></sup> = 2<i>x</i> − 6 = 2(<i>x</i> − 3) geeft <i>x</i> − 3 = 0 ∨ 2<sup><i>x</i></sup> = 2, dus <i>x</i> = 3 ∨ <i>x</i> = 1.</p>
+    <div class="trap"><b>⚠️ Valkuil</b>Deel je <i>x</i>²(<i>x</i> + 6) = 4(<i>x</i> + 6) door (<i>x</i> + 6), dan houd je <i>x</i>² = 4 over en ben je <i>x</i> = −6 kwijt. Hetzelfde bij <i>x</i>⁴ = 6<i>x</i>²: niet delen door <i>x</i>², maar <i>x</i>²(<i>x</i>² − 6) = 0 → ook <i>x</i> = 0.</div>
+    <div class="quiz" data-id="p35-q3" data-ans="1"><div class="q">Los exact op: (<i>x</i> − 5)(<i>x</i> + 1) = 3(<i>x</i> − 5).</div>
+      <div class="opts"><button><i>x</i> = 2</button><button><i>x</i> = 5 ∨ <i>x</i> = 2</button><button><i>x</i> = 5 ∨ <i>x</i> = −1</button><button><i>x</i> = −5 ∨ <i>x</i> = 2</button></div>
+      <div class="fb" data-ok="A = x − 5: x − 5 = 0 ∨ x + 1 = 3, dus x = 5 ∨ x = 2." data-no="Schrijf het als A · B = A · C met A = x − 5. Dan A = 0 óf B = C."></div></div>
+  </div>
+
+  <h3>➗ Vergelijkingen met breuken</h3>
+  <div class="card">
+    <div class="two">
+      <div>
+        <p><b>Vermenigvuldigen met de noemer</b> (opgave 34a): <sup>−3</sup>⁄<sub><i>x</i></sub> + 4 = <i>x</i></p>
+        <div class="formula">× <i>x</i> (<i>x</i> ≠ 0): −3 + 4<i>x</i> = <i>x</i>²<br><i>x</i>² − 4<i>x</i> + 3 = 0<br>(<i>x</i> − 1)(<i>x</i> − 3) = 0 → <i>x</i> = 1 ∨ <i>x</i> = 3</div>
+      </div>
+      <div>
+        <p><b>Kruislings vermenigvuldigen</b> (E14b): <sup><i>x</i></sup>⁄<sub><i>x</i> + 4</sub> = <sup>7</sup>⁄<sub><i>x</i> − 3</sub></p>
+        <div class="formula"><i>x</i>(<i>x</i> − 3) = 7(<i>x</i> + 4)<br><i>x</i>² − 10<i>x</i> − 28 = 0<br><i>x</i> = 5 ± √53</div>
+      </div>
+    </div>
+    <p><b>Eerst de breuk alleen zetten</b> (opgave 35c, nulpunten van <i>h</i>(<i>x</i>) = 1 − <sup>4</sup>⁄<sub>2<i>x</i>² + <i>x</i> + 3</sub>): <sup>4</sup>⁄<sub>2<i>x</i>² + <i>x</i> + 3</sub> = 1 → 2<i>x</i>² + <i>x</i> + 3 = 4 → (2<i>x</i> − 1)(<i>x</i> + 1) = 0 → <i>x</i> = ½ ∨ <i>x</i> = −1.</p>
+    <div class="tip"><b>💡 Tip</b>Controleer na het wegwerken van een breuk dat je oplossing geen noemer 0 maakt. Bij 34a: <i>x</i> = 0 is niet toegestaan, maar 1 en 3 zijn goed.</div>
+  </div>
+
+  <h3>√² Wortelvergelijkingen: kwadrateren en controleren</h3>
+  <div class="card">
+    <div class="figrow"><figure class="bookfig" style="max-width:620px"><img src="img/p35-fig03-voorbeelden-1-2.jpg" alt="Voorbeeld 1 en 2 van blz. 118." loading="lazy"><figcaption>Voorbeeld 1 (substitutie <i>x</i>² = <i>a</i>) en voorbeeld 2 (kwadrateren) van blz. 118. De laatste regel luidt: “Alleen de eerste oplossing voldoet.”</figcaption></figure></div>
+    <p><b>Los exact op: 2<i>x</i> − 1 = √(<i>x</i> + 2½).</b></p>
+    <div class="formula">(2<i>x</i> − 1)² = <i>x</i> + 2½ &nbsp;(gekwadrateerd)<br>4<i>x</i>² − 4<i>x</i> + 1 = <i>x</i> + 2½<br>4<i>x</i>² − 5<i>x</i> − 1½ = 0<br><i>D</i> = 25 − 4 · 4 · −1½ = 49<br><i>x</i> = <sup>5 + 7</sup>⁄<sub>8</sub> = 1½ ∨ <i>x</i> = <sup>5 − 7</sup>⁄<sub>8</sub> = −¼</div>
+    <p><b>Controle</b> in de oorspronkelijke vergelijking:</p>
+    <table>
+      <tr><th></th><th>links: 2<i>x</i> − 1</th><th>rechts: √(<i>x</i> + 2½)</th><th>voldoet?</th></tr>
+      <tr><td><i>x</i> = 1½</td><td>2</td><td>√4 = 2</td><td class="ok">✓ ja</td></tr>
+      <tr><td><i>x</i> = −¼</td><td>−1½</td><td>√2¼ = 1½</td><td class="no">✗ nee</td></tr>
+    </table>
+    <p>Dus alleen <i>x</i> = 1½. <b>Waarom ontstaat zo’n schijnoplossing?</b> Een wortel is nooit negatief. Door te kwadrateren los je eigenlijk óók 2<i>x</i> − 1 = −√(<i>x</i> + 2½) op, want (−1½)² = (1½)². In het lab hieronder zie je dat als de roze stippellijn.</p>
+    <div class="trap"><b>⚠️ Valkuil</b>Na kwadrateren is het werk <b>niet klaar</b>. Vul elke uitkomst in de <b>oorspronkelijke</b> vergelijking in. Snelle check: de kant zonder wortel mag niet negatief zijn.</div>
+    <div class="tip"><b>💡 Tip</b>Zet de wortel eerst <b>alleen</b>: 3 − √(5 + 2<i>x</i>²) = 0 → √(5 + 2<i>x</i>²) = 3 → 5 + 2<i>x</i>² = 9 → <i>x</i> = ±√2. Kwadrateer je meteen 3 − √(…), dan krijg je een dubbel product en blijft er een wortel over.</div>
+  </div>
+
+  <div class="lab"><h4>🔬 Wortel-lab: welke uitkomst voldoet?</h4>
+    <svg id="p35wSvg" viewBox="0 0 420 280"></svg>
+    <p class="small">Vergelijking: <b><i>a</i>·<i>x</i> + <i>b</i> = √(<i>x</i> + <i>c</i>)</b>. Blauw: linkerkant. Groen: de wortel. Roze stippel: −√(<i>x</i> + <i>c</i>), de tak die er door het kwadrateren ‘bij’ komt.</p>
+    <label><i>a</i> = <b id="p35wao"></b> <input type="range" id="p35wa" min="-2" max="3" step="0.5" value="2"></label>
+    <label><i>b</i> = <b id="p35wbo"></b> <input type="range" id="p35wb" min="-4" max="4" step="0.5" value="-1"></label>
+    <label><i>c</i> = <b id="p35wco"></b> <input type="range" id="p35wc" min="-2" max="6" step="0.5" value="2.5"></label>
+    <div class="readout" id="p35wOut"></div>
+    <p class="small">Opdracht: de beginstand is voorbeeld 2 (<i>x</i> = 1½ voldoet, <i>x</i> = −¼ niet). Zet daarna <i>a</i> = 1, <i>b</i> = 0, <i>c</i> = 2: los <i>x</i> = √(<i>x</i> + 2) op. Kun je instellingen vinden waarbij <b>allebei</b> de uitkomsten voldoen? (Tip: dan moet de blauwe lijn de groene tak twee keer snijden, bijv. <i>a</i> = 0,5, <i>b</i> = 1,5, <i>c</i> = 3.)</p>
+  </div>
+  <div class="quiz" data-id="p35-q4" data-ans="0"><div class="q">Je lost <i>x</i> = √(4<i>x</i> + 12) op door te kwadrateren en vindt <i>x</i> = 6 ∨ <i>x</i> = −2. Wat is de oplossing?</div>
+    <div class="opts"><button>alleen <i>x</i> = 6</button><button>alleen <i>x</i> = −2</button><button><i>x</i> = 6 ∨ <i>x</i> = −2</button><button>geen van beide</button></div>
+    <div class="fb" data-ok="x = −2: links −2, rechts √4 = 2 → voldoet niet. x = 6: 6 = √36 ✓." data-no="Vul beide uitkomsten in de oorspronkelijke vergelijking in. Kan een wortel negatief zijn?"></div></div>
+
+  <h2>Kun je deze vergelijking exact oplossen?</h2>
+  <div class="two">
+    <div class="card">
+      <div class="figrow"><figure class="bookfig" style="max-width:460px"><img src="img/p35-fig04-theorie-herleiden.jpg" alt="Theorie blz. 119: algebra of rekenmachine." loading="lazy"><figcaption>Theorie (blz. 119) – Soms is algebra veel sneller dan de GR; eerst <b>herleiden</b> of <b>vereenvoudigen</b> helpt. Veel vergelijkingen kun je alleen met de GR oplossen.</figcaption></figure></div>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>✅ Exact op te lossen</th><th>❌ (Nog) alleen met de GR</th></tr>
+        <tr><td>lineair: 0,2<i>x</i> + 7 = 0,3<i>x</i> − 1 (balansmethode)</td><td><i>x</i>³ + 2<i>x</i>² = 15 (geen gemeenschappelijke factor)</td></tr>
+        <tr><td>kwadratisch: 2<i>x</i>² − 5<i>x</i> = 7 (ontbinden of abc-formule)</td><td>50 · 0,8<sup><i>x</i></sup> = 17 (onbekende in de exponent)</td></tr>
+        <tr><td>2<i>x</i>⁴ − 5<i>x</i>³ + 2<i>x</i>² = 0 (<i>x</i>² buiten haakjes)</td><td>8(<i>x</i> + 2)² = <i>x</i>³ + 1 (derdegraads, niet te ontbinden)</td></tr>
+        <tr><td>2<i>x</i> + 1 = √(4<i>x</i> + 10) (kwadrateren + controle)</td><td>(2<i>x</i> − 3)⁴ = √(<i>x</i> + 20)</td></tr>
+      </table>
+      <p class="small">Soms lijkt een vergelijking alleen met de GR te kunnen, maar wordt hij na haakjes wegwerken toch exact oplosbaar: (<i>x</i> − 1)(<i>x</i> − 2)(<i>x</i> − 3) = −6 → <i>x</i>³ − 6<i>x</i>² + 11<i>x</i> = 0 → <i>x</i>(<i>x</i>² − 6<i>x</i> + 11) = 0 → <i>x</i> = 0 (want <i>D</i> = −8 &lt; 0).</p>
+    </div>
+  </div>
+  <div class="quiz" data-id="p35-q5" data-ans="2"><div class="q">Welke vergelijking kun je met de methodes van 3.5 <b>exact</b> oplossen?</div>
+    <div class="opts"><button><i>x</i>³ + <i>x</i>² = 43</button><button>10<i>x</i>² + 1 = <i>x</i>³</button><button><i>x</i>⁴ − 7<i>x</i>² + 12 = 0</button><button>0,3<i>x</i>³ − 8<i>x</i>² + <i>x</i> = 10</button></div>
+    <div class="fb" data-ok="Stel x² = a: a² − 7a + 12 = 0 → (a − 3)(a − 4) = 0 → x = ±√3 ∨ x = ±2." data-no="Zoek de vergelijking waarin alleen x⁴ en x² (en een getal) staan: substitutie!"></div></div>
+
+  <h2>Oplossen met de GR</h2>
+  <div class="two">
+    <div class="card">
+      <h3>🖩 Stappenplan intersect</h3>
+      <ol>
+        <li>Linkerkant in <b>Y1</b>, rechterkant in <b>Y2</b>.</li>
+        <li>Kies een <b>venster</b> waarin je álle snijpunten ziet (bijv. −10 ≤ <i>x</i> ≤ 10 en −10 ≤ <i>y</i> ≤ 10, en daarna groter of kleiner maken).</li>
+        <li><b>2nd TRACE (CALC) → 5: intersect</b>, één keer per snijpunt (cursor in de buurt zetten).</li>
+        <li>Schrijf op wat je hebt ingevoerd en rond af zoals gevraagd: “<i>x</i> ≈ 1,95”.</li>
+      </ol>
+      <p>Opgave 38A: <i>x</i>³ + 2<i>x</i>² = 15 → Y1 = X^3 + 2X^2, Y2 = 15 → <i>x</i> ≈ 1,95. Opgave 38C: 50 · 0,8<sup><i>x</i></sup> = 17 → <i>x</i> ≈ 4,83.</p>
+    </div>
+    <div class="card">
+      <h3>🔍 Aflezen en controleren door invullen</h3>
+      <div class="figrow"><figure class="bookfig" style="max-width:280px"><img src="img/p35-fig05-grafieken-39.jpg" alt="Grafieken van f en g uit opgave 39." loading="lazy"><figcaption>Opgave 39 – <i>f</i>(<i>x</i>) = (<i>x</i> + 1)(<i>x</i> − 3)² (rood) en <i>g</i>(<i>x</i>) = 4(<i>x</i> + 1) (groene lijn) snijden elkaar zichtbaar in (−1, 0) en (1, 8).</figcaption></figure></div>
+      <p>Controle door invullen: <i>f</i>(1) = 2 · 4 = 8 en <i>g</i>(1) = 4 · 2 = 8 ✓. Maar algebraïsch: (<i>x</i> + 1)(<i>x</i> − 3)² = 4(<i>x</i> + 1) → <i>x</i> = −1 ∨ (<i>x</i> − 3)² = 4 → <i>x</i> = 1 ∨ <i>x</i> = <b>5</b>. Er is een <b>derde</b> snijpunt, buiten het plaatje!</p>
+    </div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Een te klein venster verstopt oplossingen. In voorbeeld 2 van blz. 131 (3<i>x</i>² = 2<sup><i>x</i></sup>, venster −10 ≤ <i>y</i> ≤ 10) zie je alleen <i>x</i> ≈ −0,49 en <i>x</i> ≈ 0,75. Een exponentiële functie wint uiteindelijk altijd van een kwadraat: er is nog een derde snijpunt bij <i>x</i> ≈ 7,33 (<i>y</i> ≈ 161). Probeer het in het lab.</div>
+
+  <div class="lab"><h4>🔬 Venster-lab: 3<i>x</i>² = 2<sup><i>x</i></sup></h4>
+    <svg id="p35vSvg" viewBox="0 0 420 280"></svg>
+    <label>Xmax = <b id="p35vxo"></b> <span class="small">(Xmin = −2)</span> <input type="range" id="p35vx" min="2" max="10" step="0.5" value="3"></label>
+    <label>Ymax = <b id="p35vyo"></b> <span class="small">(Ymin = −Ymax/5)</span> <input type="range" id="p35vy" min="0" max="5" step="1" value="0"></label>
+    <div class="readout" id="p35vOut"></div>
+    <p class="small">Opdracht: hoe groot moeten Xmax en Ymax minstens zijn om alle drie de snijpunten te zien?</p>
+  </div>
+
+  <h2>Ongelijkheden: eerst de vergelijking</h2>
+  <div class="card">
+    <p>Opgave 41: <i>f</i>(<i>x</i>) = √(−<i>x</i>² + 5<i>x</i> + 6) en <i>g</i>(<i>x</i>) = √(<i>x</i> + 2). Los exact op: <i>f</i>(<i>x</i>) &lt; <i>g</i>(<i>x</i>).</p>
+    <ol>
+      <li><b>Domein</b>: −<i>x</i>² + 5<i>x</i> + 6 ≥ 0 → (<i>x</i> − 6)(<i>x</i> + 1) ≤ 0 → <i>D<sub>f</sub></i> = [−1, 6].</li>
+      <li><b>Gelijkstellen</b>: −<i>x</i>² + 5<i>x</i> + 6 = <i>x</i> + 2 → <i>x</i>² − 4<i>x</i> − 4 = 0 → <i>x</i> = 2 − 2√2 ∨ <i>x</i> = 2 + 2√2. Beide kanten zijn wortels, dus beide voldoen.</li>
+      <li><b>Schets of plot</b>: aan de randen van het domein ligt <i>f</i> onder <i>g</i> (<i>f</i>(−1) = 0 &lt; 1), in het midden erboven (<i>f</i>(2) = √12 &gt; 2).</li>
+      <li><b>Antwoord</b>: −1 ≤ <i>x</i> &lt; 2 − 2√2 ∨ 2 + 2√2 &lt; <i>x</i> ≤ 6.</li>
+    </ol>
+    <div class="tip"><b>💡 Tip</b>Bij een ongelijkheid los je altijd eerst de <b>vergelijking</b> op (exact of met de GR). Daarna lees je uit een schets af waar de ene grafiek onder of boven de andere ligt. Vergeet de grenzen van het domein niet.</div>
+  </div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>🎯 3.5 Vergelijkingen oplossen – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+<div class="tip"><b>💡 Eerst lezen, dan rekenen</b>Kijk vóór je begint naar het opdrachtwoord: <b>Los op</b> (GR mag) · <b>Los algebraïsch op</b> (algebra, aan het eind afronden) · <b>Los exact op / Bereken exact</b> (algebra en een exact antwoord). Bij een wortel: kwadrateren en daarna <b>controleren of de oplossing voldoet</b>.</div>
+
+<div class="card example" data-id="p35-ex1">
+  <h3>Voorbeeld 1 – Substitutie <span class="small">(3.5, voorbeeld 1, blz. 118)</span></h3>
+  <p>Los algebraïsch op en rond je antwoord af op één decimaal: <i>x</i>⁴ − 10<i>x</i>² = 11.</p>
+  <div class="step"><span class="lbl">Gevraagd</span>Algebraïsch oplossen (geen intersect), aan het eind afronden op 1 decimaal.</div>
+  <div class="step"><span class="lbl">Redenering</span>Er staan alleen <i>x</i>⁴ en <i>x</i>²: stel <i>x</i>² = <i>a</i>, dan is <i>x</i>⁴ = <i>a</i>².</div>
+  <div class="step"><span class="lbl">Invullen</span><i>a</i>² − 10<i>a</i> − 11 = 0<br>(<i>a</i> + 1)(<i>a</i> − 11) = 0<br><i>a</i> = −1 ∨ <i>a</i> = 11</div>
+  <div class="step"><span class="lbl">Redenering</span>Terug naar <i>x</i>: <i>x</i>² = −1 ∨ <i>x</i>² = 11. Een kwadraat is nooit negatief, dus alleen <i>x</i>² = 11 heeft oplossingen.</div>
+  <div class="step"><span class="lbl">Antwoord</span><i>x</i> = −√11 ≈ <b>−3,3</b> ∨ <i>x</i> = √11 ≈ <b>3,3</b></div>
+  <div class="step"><span class="lbl">Controle</span>(√11)⁴ − 10 · (√11)² = 121 − 110 = 11 ✓ (voor −√11 net zo).</div>
+  <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+</div>
+
+<div class="card example" data-id="p35-ex2">
+  <h3>Voorbeeld 2 – Wortel wegwerken en controleren <span class="small">(3.5, voorbeeld 2, blz. 118)</span></h3>
+  <p>Los exact op: 2<i>x</i> − 1 = √(<i>x</i> + 2½).</p>
+  <div class="step"><span class="lbl">Redenering</span>De wortel staat al alleen aan de rechterkant: kwadrateer beide kanten.</div>
+  <div class="step"><span class="lbl">Invullen</span>(2<i>x</i> − 1)² = <i>x</i> + 2½ (gekwadrateerd)<br>4<i>x</i>² − 4<i>x</i> + 1 = <i>x</i> + 2½<br>4<i>x</i>² − 5<i>x</i> − 1½ = 0</div>
+  <div class="step"><span class="lbl">Formule</span><i>D</i> = <i>b</i>² − 4<i>ac</i> = 25 − 4 · 4 · −1½ = 25 + 24 = 49<br><i>x</i> = <sup>5 + 7</sup>⁄<sub>8</sub> = 1½ ∨ <i>x</i> = <sup>5 − 7</sup>⁄<sub>8</sub> = −¼</div>
+  <div class="step"><span class="lbl">Controle</span><i>x</i> = 1½: links 2 · 1½ − 1 = 2; rechts √4 = 2 ✓<br><i>x</i> = −¼: links 2 · −¼ − 1 = −1½; rechts √2¼ = 1½ ✗</div>
+  <div class="step"><span class="lbl">Antwoord</span>Alleen de eerste oplossing voldoet: <b><i>x</i> = 1½</b>.</div>
+  <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+</div>
+
+<div class="card example" data-id="p35-ex3">
+  <h3>Voorbeeld 3 – Een exact antwoord met een wortel <span class="small">(voorbeeld 3, blz. 131)</span></h3>
+  <p>Los exact op: <i>x</i> − 1 = √(2<i>x</i> + 1½).</p>
+  <div class="figrow"><figure class="bookfig" style="max-width:600px"><img src="img/p35-fig06-voorbeelden-1-3.jpg" alt="De drie voorbeelden van blz. 131." loading="lazy"><figcaption>Blz. 131 – Voorbeeld 1 (algebraïsch, afronden), voorbeeld 2 (met de GR) en voorbeeld 3 (exact). In het boek stopt voorbeeld 3 na de twee uitkomsten: de controle moet je zelf nog doen!</figcaption></figure></div>
+  <div class="step"><span class="lbl">Invullen</span>(<i>x</i> − 1)² = 2<i>x</i> + 1½<br><i>x</i>² − 2<i>x</i> + 1 = 2<i>x</i> + 1½<br><i>x</i>² − 4<i>x</i> − ½ = 0</div>
+  <div class="step"><span class="lbl">Formule</span><i>D</i> = (−4)² − 4 · 1 · −½ = 16 + 2 = 18<br><i>x</i> = <sup>4 + √18</sup>⁄<sub>2</sub> = 2 + ½√18 ∨ <i>x</i> = <sup>4 − √18</sup>⁄<sub>2</sub> = 2 − ½√18</div>
+  <div class="step"><span class="lbl">Controle</span>Na kwadrateren altijd controleren. Snel: de linkerkant <i>x</i> − 1 mag niet negatief zijn, dus <i>x</i> ≥ 1.<br>2 + ½√18 ≈ 4,12 ≥ 1 ✓ (links 3,12; rechts √9,74 ≈ 3,12)<br>2 − ½√18 ≈ −0,12: links ≈ −1,12 &lt; 0 ✗</div>
+  <div class="step"><span class="lbl">Antwoord</span><b><i>x</i> = 2 + ½√18</b> (= 2 + 1½√2, want √18 = 3√2). Exact laten staan, niet 4,12!</div>
+  <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+</div>
+
+<div class="card example" data-id="p35-ex4">
+  <h3>Voorbeeld 4 – A · B = A · C <span class="small">(in de stijl van opgave 39 en 40)</span></h3>
+  <p>Los exact op: (<i>x</i> + 1)(<i>x</i> − 4)² = 9(<i>x</i> + 1).</p>
+  <div class="step"><span class="lbl">Redenering</span>Links en rechts staat de factor A = <i>x</i> + 1. Dus A = 0 ∨ B = C. Niet delen door <i>x</i> + 1!</div>
+  <div class="step"><span class="lbl">Invullen</span><i>x</i> + 1 = 0 ∨ (<i>x</i> − 4)² = 9<br><i>x</i> = −1 ∨ <i>x</i> − 4 = 3 ∨ <i>x</i> − 4 = −3</div>
+  <div class="step"><span class="lbl">Antwoord</span><b><i>x</i> = −1 ∨ <i>x</i> = 1 ∨ <i>x</i> = 7</b></div>
+  <div class="step"><span class="lbl">Controle</span><i>x</i> = 7: links 8 · 9 = 72, rechts 9 · 8 = 72 ✓. <i>x</i> = 1: links 2 · 9 = 18, rechts 9 · 2 = 18 ✓. <i>x</i> = −1: 0 = 0 ✓.</div>
+  <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+</div>
+
+<div class="card example" data-id="p35-ex5">
+  <h3>Voorbeeld 5 – Een vergelijking met breuken <span class="small">(in de stijl van E14b)</span></h3>
+  <p>Los algebraïsch op en geef een benadering in twee decimalen: <sup><i>x</i></sup>⁄<sub><i>x</i> + 2</sub> = <sup>3</sup>⁄<sub><i>x</i> − 4</sub>.</p>
+  <div class="step"><span class="lbl">Redenering</span>Twee breuken die gelijk zijn: kruislings vermenigvuldigen. Let op: <i>x</i> ≠ −2 en <i>x</i> ≠ 4.</div>
+  <div class="step"><span class="lbl">Invullen</span><i>x</i>(<i>x</i> − 4) = 3(<i>x</i> + 2)<br><i>x</i>² − 4<i>x</i> = 3<i>x</i> + 6<br><i>x</i>² − 7<i>x</i> − 6 = 0</div>
+  <div class="step"><span class="lbl">Formule</span><i>D</i> = 49 + 24 = 73<br><i>x</i> = <sup>7 + √73</sup>⁄<sub>2</sub> ∨ <i>x</i> = <sup>7 − √73</sup>⁄<sub>2</sub></div>
+  <div class="step"><span class="lbl">Antwoord</span><i>x</i> ≈ <b>7,77</b> ∨ <i>x</i> ≈ <b>−0,77</b> (pas nu de rekenmachine gebruiken voor de decimalen)</div>
+  <div class="step"><span class="lbl">Controle</span>Geen van beide maakt een noemer 0, dus beide tellen. Invullen <i>x</i> = 7,772: links 7,772 / 9,772 ≈ 0,795; rechts 3 / 3,772 ≈ 0,795 ✓</div>
+  <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+</div>
+
+<div class="card example" data-id="p35-ex6">
+  <h3>Voorbeeld 6 – Oplossen met de GR <span class="small">(voorbeeld 2, blz. 131, uitgebreid)</span></h3>
+  <p>Los op: 3<i>x</i>² = 2<sup><i>x</i></sup>.</p>
+  <div class="step"><span class="lbl">Redenering</span>Er staat alleen ‘Los op’, dus de GR mag. De onbekende staat in een exponent en in een kwadraat: algebraïsch lukt dit niet.</div>
+  <div class="step"><span class="lbl">Invullen</span>Invoer: y<sub>1</sub> = 3<i>x</i>² en y<sub>2</sub> = 2<sup><i>x</i></sup>. Venster: −10 ≤ <i>x</i> ≤ 10 en −10 ≤ <i>y</i> ≤ 10.<br>Optie snijpunten (intersect) geeft <i>x</i> = −0,487… en <i>x</i> = 0,748…</div>
+  <div class="step"><span class="lbl">Controle</span>Zijn dit álle oplossingen? 2<sup><i>x</i></sup> groeit uiteindelijk sneller dan 3<i>x</i>². Bij <i>x</i> = 7 is 3<i>x</i>² = 147 &gt; 2⁷ = 128, bij <i>x</i> = 8 is 192 &lt; 256: daartussen ligt nóg een snijpunt. Met Ymax = 200 vind je <i>x</i> = 7,334…</div>
+  <div class="step"><span class="lbl">Antwoord</span><b><i>x</i> ≈ −0,49 ∨ <i>x</i> ≈ 0,75 ∨ <i>x</i> ≈ 7,33</b>. Het boek noemt alleen de eerste twee; het derde snijpunt valt buiten het venster.</div>
+  <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+</div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=35a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Vergelijkingen oplossen. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="35a"></div></a>
+  <a class="testcard B" href="toets.html?t=35b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="35b"></div></a></div>
+  <div class="nextbar"><a href="p34.html">◀ 3.4 Grafieken verschuiven en vermenigvuldigen</a> </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p35.js"></script>
+</body>
+</html>

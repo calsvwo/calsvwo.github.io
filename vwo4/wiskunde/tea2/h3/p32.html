@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.2 Gebroken functies – H3 Functies en grafieken</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="32">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H3 <span>Functies en grafieken</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H3</a> › 3.2 Gebroken functies</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H3</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=32a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=32b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto;display:block}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}.fr>span:last-child{padding:0 .2em}table.vals td,table.vals th{text-align:center;padding:4px 8px}</style>
+  <h1>〰️ 3.2 Gebroken functies</h1>
+  <p class="small">Leerdoelen: je weet wat een <b>gebroken functie</b> is · je kunt het <b>domein</b> van een gebroken functie bepalen (noemer ≠ 0, met het symbool ∪) · je kunt <b>vergelijkingen van de asymptoten</b> van een grafiek geven · je kunt het <b>bereik</b> van een gebroken functie geven · je herkent ook horizontale asymptoten bij <b>exponentiële</b> functies.</p>
+
+  <h2>Verkennen: rechthoeken met oppervlakte 12</h2>
+  <div class="two">
+    <div class="card">
+      <p>In een assenstelsel zijn rechthoeken getekend met oppervlakte 12. Elke rechthoek heeft één zijde op de x-as en één zijde op de y-as. De hoekpunten met een stip liggen op de grafiek van een functie.</p>
+      <p>Breedte × hoogte = 12, dus x · y = 12, oftewel</p>
+      <div class="formula">f(x) = <span class="fr"><span>12</span><span>x</span></span></div>
+      <p class="small">Controle: (2, 6), (3, 4), (4, 3) en (6, 2) geven allemaal 12. Hoe breder de rechthoek, hoe lager hij is: de grafiek daalt, maar komt <b>nooit</b> op de x-as.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p32-fig01-rechthoeken.jpg" alt="Figuur 1 – Rechthoeken met oppervlakte 12 vanuit de oorsprong, bijvoorbeeld 2 bij 6, 3 bij 4 en 6 bij 2. De rechterbovenhoeken liggen op een dalende kromme: de grafiek van y = 12/x." loading="lazy"><figcaption>Figuur 1 – Rechthoeken met oppervlakte 12 vanuit de oorsprong, bijvoorbeeld 2 bij 6, 3 bij 4 en 6 bij 2. De rechterbovenhoeken liggen op een dalende kromme: de grafiek van y = 12/x.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p32-q1" data-ans="2"><div class="q">Een rechthoek uit dit plaatje is 2,5 breed. Hoe hoog is hij?</div>
+    <div class="opts"><button>9,5</button><button>30</button><button>4,8</button><button>6</button></div>
+    <div class="fb" data-ok="y = 12/x = 12 / 2,5 = 4,8." data-no="Breedte × hoogte = 12. Dus hoogte = 12 gedeeld door de breedte."></div></div>
+
+  <h2>Wat gebeurt er als de noemer 0 wordt?</h2>
+  <div class="card">
+    <p>Neem de functie <b>k(x) = <span class="fr"><span>6</span><span>x − 3</span></span> + 2</b> (opgave 10). Bekijk de tabel:</p>
+    <table class="vals">
+      <tr><th>x</th><td>−100</td><td>−5</td><td>0</td><td>2</td><td>2,9</td><td>3</td><td>3,1</td><td>10</td><td>100</td></tr>
+      <tr><th>k(x)</th><td>≈ 1,94</td><td>1,25</td><td>0</td><td>−4</td><td>−58</td><td>–</td><td>62</td><td>≈ 2,86</td><td>≈ 2,06</td></tr>
+    </table>
+    <p class="small">k(2,9) = 6 / (−0,1) + 2 = −60 + 2 = −58 en k(3,1) = 6 / 0,1 + 2 = 60 + 2 = 62.</p>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p32-f1"><div class="flip-in"><div class="flip-f"><div class="big">🚫 x = 3</div><b>Waarom geen k(3)?</b></div><div class="flip-b">De noemer is dan 3 − 3 = 0, en <b>delen door 0 kan niet</b>. x = 3 hoort niet bij het domein.</div></div></div>
+    <div class="flip" data-id="p32-f2"><div class="flip-in"><div class="flip-f"><div class="big">↕️</div><b>x heel dicht bij 3</b></div><div class="flip-b">De noemer is bijna 0, dus de breuk wordt heel groot: links van 3 heel groot <b>negatief</b>, rechts van 3 heel groot <b>positief</b>. De grafiek schiet langs de lijn x = 3 omlaag/omhoog.</div></div></div>
+    <div class="flip" data-id="p32-f3"><div class="flip-in"><div class="flip-f"><div class="big">↔️</div><b>x ver van 0</b></div><div class="flip-b">De breuk 6/(x − 3) komt dicht bij 0, dus k(x) komt dicht bij <b>2</b>: van boven voor grote positieve x, van onder voor grote negatieve x.</div></div></div>
+  </div>
+
+  <h2>Theorie: gebroken functies en asymptoten</h2>
+  <div class="two">
+    <div class="card">
+      <p>Bij <b>gebroken functies</b> komt de variabele in de <b>noemer</b> voor.</p>
+      <p>Bij de grafieken van gebroken functies zijn er vaak lijnen waar de grafiek op den duur willekeurig dicht naar nadert. Zulke lijnen heten <b>asymptoten</b>. Ook de grafieken van andere soorten functies kunnen asymptoten hebben.</p>
+      <ul>
+        <li><b>Verticale asymptoot</b>: een verticale lijn x = … waarlangs de grafiek omhoog of omlaag schiet.</li>
+        <li><b>Horizontale asymptoot</b>: een horizontale lijn y = … waar de grafiek naartoe gaat als x ver van 0 ligt.</li>
+      </ul>
+      <p class="small">Een asymptoot teken je <b>gestippeld</b>.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:280px"><img src="img/p32-fig02-asymptoten.jpg" alt="Figuur 2 – Grafiek van een gebroken functie f met een gestippelde verticale asymptoot x = 3 en een gestippelde horizontale asymptoot y = 4. Eén tak ligt rechtsboven het snijpunt van de twee lijnen, de andere linksonder." loading="lazy"><figcaption>Figuur 2 – Grafiek van een gebroken functie f met een gestippelde <b>verticale asymptoot</b> x = 3 en een gestippelde <b>horizontale asymptoot</b> y = 4. Eén tak ligt rechtsboven het snijpunt van de twee lijnen, de andere linksonder.</figcaption></figure></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Een breukstreep alleen maakt nog geen gebroken functie! f(x) = <span class="fr"><span>x</span><span>2</span></span> + 1 = ½x + 1 is gewoon een <b>lineaire</b> functie: in de noemer staat alleen het getal 2. De <b>x</b> moet in de noemer staan.</div>
+  <div class="quiz" data-id="p32-q2" data-ans="1"><div class="q">Welke functie is een gebroken functie?</div>
+    <div class="opts"><button>f(x) = <span class="fr"><span>x + 5</span><span>7</span></span></button><button>g(x) = <span class="fr"><span>12</span><span>3x + 5</span></span></button><button>h(x) = <span class="fr"><span>x²</span><span>4</span></span> − 1</button><button>k(x) = 3 · 2<sup>x</sup></button></div>
+    <div class="fb" data-ok="Alleen bij g staat de x in de noemer." data-no="Kijk waar de x staat: in de teller, in de exponent of in de noemer?"></div></div>
+
+  <h2>Het domein van een gebroken functie</h2>
+  <div class="card">
+    <p>Voor het bepalen van het domein van een gebroken functie gebruik je dat de <b>noemer ongelijk aan nul</b> moet zijn. Als het domein uit meer dan één interval bestaat, wordt het symbool <b>∪</b> (<b>vereniging</b>) gebruikt.</p>
+    <div class="formula">noemer ≠ 0 &nbsp;→&nbsp; die x-waarden vallen uit het domein</div>
+    <table>
+      <tr><th>Functie</th><th>Noemer = 0?</th><th>Domein</th></tr>
+      <tr><td>f(x) = 3 − <span class="fr"><span>1</span><span>8 + 4x</span></span></td><td>8 + 4x = 0 → x = −2</td><td>D<sub>f</sub> = ⟨←, −2⟩ ∪ ⟨−2, →⟩</td></tr>
+      <tr><td>g(x) = <span class="fr"><span>10</span><span>x² − 16</span></span></td><td>x² = 16 → x = 4 ∨ x = −4</td><td>D<sub>g</sub> = ⟨←, −4⟩ ∪ ⟨−4, 4⟩ ∪ ⟨4, →⟩</td></tr>
+      <tr><td>h(x) = 18 − <span class="fr"><span>15</span><span>x² + 3</span></span></td><td>x² + 3 ≥ 3, nooit 0</td><td>D<sub>h</sub> = ℝ</td></tr>
+      <tr><td>k(x) = 3 + <span class="fr"><span>21</span><span>√(x − 4)</span></span></td><td>onder de wortel ≥ 0 én noemer ≠ 0 → x − 4 &gt; 0</td><td>D<sub>k</sub> = ⟨4, →⟩</td></tr>
+    </table>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Vergeet de <b>negatieve oplossing</b> niet: x² = 16 geeft x = 4 <b>én</b> x = −4. Dan bestaat het domein uit <b>drie</b> intervallen.</div>
+  <div class="trap"><b>⚠️ Valkuil</b>Staat de wortel in de noemer, dan moet wat onder de wortel staat <b>groter dan 0</b> zijn (niet ≥ 0): √0 = 0 en door 0 delen mag niet. Dus D<sub>k</sub> = ⟨4, →⟩ met een ronde haak bij 4.</div>
+  <div class="tip"><b>💡 Tip</b>Een kwadraat plus een positief getal (x² + 3, x² + 9, 5 + x²) is <b>nooit 0</b>. Zo'n noemer haalt niets uit het domein: D = ℝ.</div>
+  <div class="quiz" data-id="p32-q3" data-ans="3"><div class="q">Wat is het domein van f(x) = <span class="fr"><span>10</span><span>x² − 25</span></span>?</div>
+    <div class="opts"><button>⟨←, 25⟩ ∪ ⟨25, →⟩</button><button>⟨←, 5⟩ ∪ ⟨5, →⟩</button><button>ℝ</button><button>⟨←, −5⟩ ∪ ⟨−5, 5⟩ ∪ ⟨5, →⟩</button></div>
+    <div class="fb" data-ok="x² − 25 = 0 → x² = 25 → x = 5 ∨ x = −5. Beide vallen uit het domein." data-no="Los x² − 25 = 0 op. Hoeveel oplossingen heeft x² = 25?"></div></div>
+
+  <h2>Vergelijkingen van de asymptoten</h2>
+  <div class="two">
+    <div class="card">
+      <h3>↕️ Verticale asymptoot</h3>
+      <p>Voor het vinden van een verticale asymptoot van de grafiek van een gebroken functie kijk je waar de <b>noemer van de breuk gelijk is aan nul</b>.</p>
+      <div class="formula">noemer = 0 → x = … &nbsp;is de verticale asymptoot</div>
+    </div>
+    <div class="card">
+      <h3>↔️ Horizontale asymptoot</h3>
+      <p>Door waarden van x die <b>ver van 0</b> liggen in te vullen, kun je onderzoeken of er een horizontale asymptoot is. Neem bijvoorbeeld x = 1000 en x = −1000 (in de tabel van je GR).</p>
+      <div class="formula">x ver van 0 → f(x) nadert … → y = … &nbsp;is de horizontale asymptoot</div>
+    </div>
+  </div>
+  <div class="card">
+    <p><b>Voorbeeld uit het boek:</b> f(x) = 1 + <span class="fr"><span>8</span><span>x + 2</span></span>. x + 2 = 0 als x = −2, dus de verticale asymptoot is <b>x = −2</b>. Vul je waarden van x in die ver van 0 liggen, dan wordt de breuk heel klein, dus f(x) komt dicht bij 1. De horizontale asymptoot is <b>y = 1</b>.</p>
+    <div class="formula">f(x) = q + <span class="fr"><span>a</span><span>x − p</span></span> &nbsp;→&nbsp; verticale asymptoot x = p, horizontale asymptoot y = q</div>
+    <p class="small">Het "losse getal" q blijft over omdat de breuk naar 0 gaat. Let op: bij een noemer als 7x + 14 moet je eerst 7x + 14 = 0 oplossen (x = −2); je leest dan niet zomaar "14" af.</p>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p32-f4"><div class="flip-in"><div class="flip-f"><div class="big">📝</div><b>Hoe schrijf je een asymptoot op?</b></div><div class="flip-b">Als <b>vergelijking</b> van een lijn: "x = 2" of "y = 4". Niet alleen "2" of "4".</div></div></div>
+    <div class="flip" data-id="p32-f5"><div class="flip-in"><div class="flip-f"><div class="big">0️⃣</div><b>f(x) = <span class="fr"><span>12</span><span>x² + 9</span></span></b></div><div class="flip-b">Noemer nooit 0 → <b>geen</b> verticale asymptoot. Ver van 0 gaat de breuk naar 0 → horizontale asymptoot <b>y = 0</b> (de x-as).</div></div></div>
+    <div class="flip" data-id="p32-f6"><div class="flip-in"><div class="flip-f"><div class="big">🧮</div><b>g(x) = <span class="fr"><span>1 − x</span><span>2x − 7</span></span></b></div><div class="flip-b">Verticaal: 2x − 7 = 0 → <b>x = 3,5</b>. Ver van 0 tellen −7 en 1 bijna niet mee: g(x) ≈ −x / 2x = −½ → <b>y = −0,5</b>. Controle: g(1000) = −999/1993 ≈ −0,501.</div></div></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Bij f(x) = 4 + <span class="fr"><span>5</span><span>x − 2</span></span> is de verticale asymptoot x = <b>2</b>, niet x = −2. Los de vergelijking x − 2 = 0 echt op in plaats van het getal over te nemen.</div>
+  <div class="quiz" data-id="p32-q4" data-ans="0"><div class="q">Welke asymptoten heeft de grafiek van g(x) = 18 − <span class="fr"><span>6</span><span>7x + 14</span></span>?</div>
+    <div class="opts"><button>x = −2 en y = 18</button><button>x = 14 en y = 18</button><button>x = 2 en y = −6</button><button>x = −14 en y = 6</button></div>
+    <div class="fb" data-ok="7x + 14 = 0 → x = −2. Ver van 0 gaat de breuk naar 0, dus g(x) → 18." data-no="Los 7x + 14 = 0 op voor de verticale asymptoot. Wat blijft er over als de breuk naar 0 gaat?"></div></div>
+
+  <div class="lab"><h4>🔬 Asymptoot-lab: f(x) = a/(x − p) + q</h4>
+    <svg id="p32hypSvg" viewBox="0 0 420 300"></svg>
+    <label>a = <b id="p32ao"></b> <input type="range" id="p32a" min="-8" max="8" step="1" value="6"></label>
+    <label>p = <b id="p32po"></b> <input type="range" id="p32p" min="-5" max="5" step="0.5" value="3"></label>
+    <label>q = <b id="p32qo"></b> <input type="range" id="p32q" min="-4" max="4" step="0.5" value="2"></label>
+    <div class="readout" id="p32hypOut"></div>
+    <p class="small">Opdracht: welke schuif verplaatst de verticale asymptoot? Welke de horizontale? Wat doet het teken van a met de takken? En wat gebeurt er bij a = 0?</p>
+  </div>
+
+  <h2>Het bereik van een gebroken functie</h2>
+  <div class="card">
+    <h3>🅰️ Type q + a/(x − p)</h3>
+    <p>Neem g(x) = 1 + <span class="fr"><span>1</span><span>7 − 2x</span></span> (opgave 12). De breuk kan elk getal worden <b>behalve 0</b>, dus g(x) kan alles worden behalve 1:</p>
+    <div class="formula">D<sub>g</sub> = ⟨←, 3½⟩ ∪ ⟨3½, →⟩ &nbsp;&nbsp; B<sub>g</sub> = ⟨←, 1⟩ ∪ ⟨1, →⟩</div>
+    <p class="small">De waarde van de horizontale asymptoot wordt nooit bereikt, dus die valt uit het bereik.</p>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>🅱️ x² in de noemer: let op de top!</h3>
+      <p>g(x) = 4 + <span class="fr"><span>18</span><span>x² − 9</span></span> (opgave O13) heeft verticale asymptoten x = −3 en x = 3 en horizontale asymptoot y = 4.</p>
+      <ul>
+        <li>De buitenste takken liggen <b>boven</b> y = 4.</li>
+        <li>Het middenstuk heeft een <b>top</b> bij x = 0: g(0) = 4 + 18/(−9) = 2, en loopt van daar eindeloos omlaag.</li>
+      </ul>
+      <div class="formula">B<sub>g</sub> = ⟨←, 2] ∪ ⟨4, →⟩</div>
+      <p class="small">Bij 2 een <b>vierkante</b> haak (de top wordt bereikt), bij 4 een <b>ronde</b> haak (asymptoot, nooit bereikt).</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p32-fig04-gr-o13.jpg" alt="Figuur 3 – Plot op de GR van g(x) = 4 + 18/(x² − 9): twee buitenste takken linksboven en rechtsboven, en in het midden tussen de stippellijnen een omgekeerde U onder de x-as met de top bij x = 0." loading="lazy"><figcaption>Figuur 3 – Plot op de GR van g(x) = 4 + 18/(x² − 9): twee buitenste takken linksboven en rechtsboven, en in het midden tussen x = −3 en x = 3 een omgekeerde U met de top bij x = 0.</figcaption></figure></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>🆎 x² + getal in de noemer</h3>
+      <p>Vergelijk f(x) = <span class="fr"><span>10</span><span>x² + 4</span></span> en g(x) = <span class="fr"><span>10</span><span>x² − 4</span></span> (opgave 16):</p>
+      <ul>
+        <li>x² + 4 ≥ 4 is nooit 0 → f heeft <b>geen</b> verticale asymptoot. De grafiek is een "heuvel" met top f(0) = 2,5.</li>
+        <li>x² − 4 = 0 bij x = ±2 → g heeft verticale asymptoten <b>x = −2</b> en <b>x = 2</b>.</li>
+        <li>Ver van 0 worden beide noemers heel groot: beide hebben horizontale asymptoot <b>y = 0</b>.</li>
+      </ul>
+      <div class="formula">B<sub>f</sub> = ⟨0, 2½] &nbsp;&nbsp; B<sub>g</sub> = ⟨←, −2½] ∪ ⟨0, →⟩</div>
+      <p class="small">Zo ook h(x) = 18 − 15/(x² + 3): de breuk is het grootst bij x = 0 (15/3 = 5), dus h(0) = 13 is de laagste waarde en h(x) → 18: B<sub>h</sub> = [13, 18⟩.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:320px"><img src="img/p32-fig03-opg16.jpg" alt="Figuur 4 – Grafiek f = 10/(x² + 4) (groen, een heuvel met top bij (0; 2,5)) en grafiek g = 10/(x² − 4) (rood): twee buitenste takken die langs de gestippelde lijnen x = −2 en x = 2 omhoog schieten, en een middenstuk onder de x-as met top bij (0; −2,5)." loading="lazy"><figcaption>Figuur 4 – f = 10/(x² + 4) (groen, een heuvel met top (0; 2,5)) en g = 10/(x² − 4) (rood): buitenste takken langs de gestippelde lijnen x = −2 en x = 2, en een middenstuk onder de x-as met top (0; −2,5).</figcaption></figure></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Een vierkante haak ] of [ bij de waarde van een <b>asymptoot</b> is fout: die waarde wordt nooit bereikt, dus daar hoort ⟨ of ⟩. En vergeet bij het bereik de <b>top</b> van het middenstuk niet.</div>
+  <div class="quiz" data-id="p32-q5" data-ans="2"><div class="q">Wat is het bereik van f(x) = <span class="fr"><span>24</span><span>x² + 6</span></span>?</div>
+    <div class="opts"><button>⟨0, →⟩</button><button>[0, 4]</button><button>⟨0, 4]</button><button>⟨←, 4]</button></div>
+    <div class="fb" data-ok="De noemer is het kleinst bij x = 0: f(0) = 24/6 = 4 (bereikt). Ver weg gaat f(x) naar 0 (nooit bereikt): ⟨0, 4]." data-no="Waar is de noemer het kleinst? Dan is de breuk het grootst. En bereikt de breuk ooit 0?"></div></div>
+
+  <div class="lab"><h4>🔬 Noemer-lab: f(x) = q + a/(x² + c)</h4>
+    <svg id="p32kwSvg" viewBox="0 0 420 300"></svg>
+    <label>a = <b id="p32bao"></b> <input type="range" id="p32ba" min="-24" max="24" step="2" value="18"></label>
+    <label>c = <b id="p32bco"></b> <input type="range" id="p32bc" min="-16" max="16" step="1" value="-9"></label>
+    <label>q = <b id="p32bqo"></b> <input type="range" id="p32bq" min="-4" max="4" step="0.5" value="4"></label>
+    <div class="readout" id="p32kwOut"></div>
+    <p class="small">Ontdek: bij welke c heeft de grafiek twee, één of geen verticale asymptoten? (Vergelijk opgave U4.) Zet q = 0 en a = 8: bij welke c is het bereik ⟨0, 4]?</p>
+  </div>
+
+  <h2>Asymptoten bij exponentiële functies</h2>
+  <div class="card">
+    <p>Ook grafieken van andere functies kunnen een asymptoot hebben. Neem p(x) = −1 + 4 · (½)<sup>x</sup> (opgave 14):</p>
+    <table class="vals">
+      <tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>10</td><td>100</td></tr>
+      <tr><th>p(x)</th><td>3</td><td>1</td><td>0</td><td>−0,5</td><td>−0,75</td><td>≈ −0,996</td><td>≈ −1,000</td></tr>
+    </table>
+    <p>(½)<sup>x</sup> komt steeds dichter bij 0 maar blijft positief, dus p(x) nadert −1 zonder het te bereiken: <b>y = −1</b> is een horizontale asymptoot. Er is geen noemer die 0 kan worden, dus er is <b>geen verticale asymptoot</b>.</p>
+    <div class="formula">D<sub>p</sub> = ℝ &nbsp;&nbsp; B<sub>p</sub> = ⟨−1, →⟩</div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p32-f7"><div class="flip-in"><div class="flip-f"><div class="big">📉</div><b>k(x) = 200 − 8 · 0,7<sup>x</sup></b></div><div class="flip-b">Voor grote x gaat 0,7<sup>x</sup> → 0, dus k(x) → 200: <b>y = 200</b>. Links wordt 0,7<sup>x</sup> juist heel groot: daar is geen asymptoot.</div></div></div>
+    <div class="flip" data-id="p32-f8"><div class="flip-in"><div class="flip-f"><div class="big">⬅️➡️</div><b>f(x) = <span class="fr"><span>10</span><span>5 + 2<sup>x</sup></span></span></b></div><div class="flip-b">2<sup>x</sup> &gt; 0, dus de noemer is nooit 0: geen verticale asymptoot. Links: 2<sup>x</sup> → 0, f(x) → 10/5 = 2: <b>y = 2</b>. Rechts: noemer heel groot, f(x) → 0: <b>y = 0</b>.</div></div></div>
+    <div class="flip" data-id="p32-f9"><div class="flip-in"><div class="flip-f"><div class="big">💡</div><b>b · g<sup>x</sup> + getal</b></div><div class="flip-b">De horizontale asymptoot is meestal het <b>losse getal</b>, want het exponentiële deel krimpt naar 0 (aan één kant).</div></div></div>
+  </div>
+  <div class="quiz" data-id="p32-q6" data-ans="1"><div class="q">Welke asymptoot heeft de grafiek van g(x) = 40 − 15 · 0,8<sup>x</sup>?</div>
+    <div class="opts"><button>x = 0,8 en y = 40</button><button>alleen y = 40</button><button>alleen y = −15</button><button>alleen y = 25</button></div>
+    <div class="fb" data-ok="Het domein is ℝ, dus geen verticale asymptoot. Voor grote x gaat 15 · 0,8^x → 0, dus g(x) → 40." data-no="Wat gebeurt er met 0,8^x als x heel groot wordt? Kan er een verticale asymptoot zijn zonder noemer?"></div></div>
+
+  <h2>🚀 Uitdagend: families en hellingen</h2>
+  <div class="two">
+    <div class="card">
+      <h3>U3 – Richtingscoëfficiënt van OA</h3>
+      <p>Punt A ligt op de lijn y = x + 2 en B recht eronder op de x-as. De richtingscoëfficiënt van lijn OA is</p>
+      <div class="formula">r(x) = <span class="fr"><span>x + 2</span><span>x</span></span> = 1 + <span class="fr"><span>2</span><span>x</span></span></div>
+      <p>Voor steeds grotere x gaat 2/x → 0, dus r(x) → 1. Omdat tan ∠AOB = r(x) → 1 = tan 45°, nadert ∠AOB tot <b>45°</b>.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p32-fig05-u3.jpg" alt="Figuur 5 – De lijn y = x + 2 door (−2, 0) en (0, 2). Punt A(x, y) op deze lijn, punt B(x, 0) recht eronder op de x-as, en een lijn vanuit de oorsprong O door A." loading="lazy"><figcaption>Figuur 5 – De lijn y = x + 2. Punt A(x, y) ligt op deze lijn, B(x, 0) recht eronder op de x-as; lijn OA gaat door de oorsprong.</figcaption></figure></div>
+  </div>
+  <div class="card">
+    <h3>U4 – De familie h(x) = <span class="fr"><span>2</span><span>x² + c</span></span></h3>
+    <table>
+      <tr><th>c</th><th>x² + c = 0</th><th>Verticale asymptoten</th></tr>
+      <tr><td>c &lt; 0</td><td>x = √(−c) ∨ x = −√(−c)</td><td>twee</td></tr>
+      <tr><td>c = 0</td><td>x = 0</td><td>één (x = 0)</td></tr>
+      <tr><td>c &gt; 0</td><td>geen oplossing</td><td>geen</td></tr>
+    </table>
+    <p>Bereik ⟨0, 4]? Dan alleen positieve waarden met maximum 4, dus c &gt; 0 en h(0) = 2/c = 4 → <b>c = ½</b>.</p>
+  </div>
+  <div class="quiz" data-id="p32-q7" data-ans="3"><div class="q">Voor welke c heeft de grafiek van h(x) = <span class="fr"><span>2</span><span>x² + c</span></span> precies twee verticale asymptoten?</div>
+    <div class="opts"><button>c &gt; 0</button><button>c = 0</button><button>alle c</button><button>c &lt; 0</button></div>
+    <div class="fb" data-ok="x² = −c heeft twee oplossingen als −c > 0, dus als c < 0." data-no="Los x² + c = 0 op: x² = −c. Wanneer heeft dat twee oplossingen?"></div></div>
+
+  <h2>✅ Checklist begrippen en leerdoelen</h2>
+  <div class="grid">
+    <div class="flip" data-id="p32-f10"><div class="flip-in"><div class="flip-f"><div class="big">〰️</div><b>Gebroken functie</b></div><div class="flip-b">Een functie waarbij de variabele in de <b>noemer</b> voorkomt, bijvoorbeeld f(x) = a/(bx + c).</div></div></div>
+    <div class="flip" data-id="p32-f11"><div class="flip-in"><div class="flip-f"><div class="big">🧭</div><b>Stappenplan asymptoten</b></div><div class="flip-b">1. Noemer = 0 → <b>x = …</b> (verticaal). 2. Vul x = 1000 en x = −1000 in → <b>y = …</b> (horizontaal). Schrijf ze als vergelijking.</div></div></div>
+    <div class="flip" data-id="p32-f12"><div class="flip-in"><div class="flip-f"><div class="big">∪</div><b>Vereniging</b></div><div class="flip-b">Het symbool ∪ plakt intervallen aan elkaar, bijvoorbeeld D = ⟨←, 9⟩ ∪ ⟨9, →⟩: alle getallen behalve 9.</div></div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Leerdoel</th><th>Opgaven uit het boek</th></tr>
+    <tr><td>Je weet wat een gebroken functie is.</td><td>10, 11, L3, E5</td></tr>
+    <tr><td>Je kunt vergelijkingen van de asymptoten van een grafiek vinden.</td><td>12, 13, O13, 14, 15, O15, 16, 17, U3, U4, L4, E6</td></tr>
+  </table><p class="small">Lukt een leerdoel nog niet? Maak die opgaven opnieuw.</p></div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>〰️ 3.2 Gebroken functies – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+<div class="card example" data-id="p32-ex1">
+    <h3>Voorbeeld 1 – Het domein van een gebroken functie <span class="small">(3.2, voorbeeld 1)</span></h3>
+    <p>Geef het domein van f(x) = 3 − <span class="fr"><span>1</span><span>8 + 4x</span></span>.</p>
+    <div class="step"><span class="lbl">Gegeven</span>f(x) = 3 − 1/(8 + 4x); de x staat in de noemer.</div>
+    <div class="step"><span class="lbl">Gevraagd</span>D<sub>f</sub></div>
+    <div class="step"><span class="lbl">Redenering</span>f(x) heeft uitkomsten als de noemer niet 0 is: 8 + 4x ≠ 0.</div>
+    <div class="step"><span class="lbl">Invullen</span>8 + 4x = 0 → 4x = −8 → x = −2. Dus x ≠ −2.</div>
+    <div class="step"><span class="lbl">Antwoord</span>Het domein is <b>⟨←, −2⟩ ∪ ⟨−2, →⟩</b>.</div>
+    <div class="step"><span class="lbl">Controle</span>f(−2) invullen op de GR geeft een foutmelding (ERROR: DIVIDE BY 0). f(0) = 3 − 1/8 bestaat wel.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p32-ex2">
+    <h3>Voorbeeld 2 – Vergelijkingen van de asymptoten <span class="small">(3.2, voorbeeld 2)</span></h3>
+    <p>Bepaal vergelijkingen van de asymptoten van de grafiek van f(x) = 1 + <span class="fr"><span>8</span><span>x + 2</span></span>.</p>
+    <div class="step"><span class="lbl">Gevraagd</span>de verticale en de horizontale asymptoot</div>
+    <div class="step"><span class="lbl">Redenering</span>Verticaal: waar is de noemer 0? Horizontaal: vul x-waarden in die ver van 0 liggen.</div>
+    <div class="step"><span class="lbl">Invullen</span>x + 2 = 0 als x = −2, dus de verticale asymptoot is x = −2.<br>f(1000) = 1 + 8/1002 ≈ 1,008 en f(−1000) = 1 + 8/(−998) ≈ 0,992: de breuk wordt heel klein, dus f(x) komt dicht bij 1.</div>
+    <div class="step"><span class="lbl">Antwoord</span>Verticale asymptoot <b>x = −2</b>, horizontale asymptoot <b>y = 1</b>.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p32-ex3">
+    <h3>Voorbeeld 3 – Domein, asymptoten en bereik <span class="small">(3.2, opgave 12)</span></h3>
+    <p>Gegeven is de functie g(x) = 1 + <span class="fr"><span>1</span><span>7 − 2x</span></span>. Geef (b) het domein van g, (d) een vergelijking van elke asymptoot en (e) het bereik van g.</p>
+    <div class="step"><span class="lbl">b Redenering</span>Noemer ≠ 0: 7 − 2x = 0 → 2x = 7 → x = 3½.</div>
+    <div class="step"><span class="lbl">b Antwoord</span>D<sub>g</sub> = <b>⟨←, 3½⟩ ∪ ⟨3½, →⟩</b></div>
+    <div class="step"><span class="lbl">d Redenering</span>Verticaal waar de noemer 0 is: x = 3½. Voor x ver van 0 gaat 1/(7 − 2x) naar 0, dus g(x) → 1.<br>Tabel ter controle: g(3) = 1 + 1/1 = 2, g(4) = 1 + 1/(−1) = 0, g(100) = 1 + 1/(−193) ≈ 0,995.</div>
+    <div class="step"><span class="lbl">d Antwoord</span>Verticale asymptoot <b>x = 3,5</b>; horizontale asymptoot <b>y = 1</b>.</div>
+    <div class="step"><span class="lbl">e Redenering</span>De breuk kan elk getal worden behalve 0, dus g(x) kan alles worden behalve 1.</div>
+    <div class="step"><span class="lbl">e Antwoord</span>B<sub>g</sub> = <b>⟨←, 1⟩ ∪ ⟨1, →⟩</b></div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p32-ex4">
+    <h3>Voorbeeld 4 – x² in de noemer: domein, top en bereik <span class="small">(3.2, opgave O13)</span></h3>
+    <p>Gegeven is de functie g(x) = 4 + <span class="fr"><span>18</span><span>x² − 9</span></span>. In de plot zie je dat de grafiek een top heeft bij x = 0. Geef het domein, de asymptoten en het bereik van g.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:260px"><img src="img/p32-fig04-gr-o13.jpg" alt="GR-plot van g: twee buitenste takken boven en een omgekeerde U in het midden met de top bij x = 0." loading="lazy"><figcaption>GR-plot van g: twee buitenste takken en een omgekeerde U in het midden met de top bij x = 0.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Redenering</span>Noemer = 0: x² − 9 = 0 → x² = 9 → x = 3 ∨ x = −3 (vergeet −3 niet!).</div>
+    <div class="step"><span class="lbl">Antwoord</span>D<sub>g</sub> = <b>⟨←, −3⟩ ∪ ⟨−3, 3⟩ ∪ ⟨3, →⟩</b>; verticale asymptoten <b>x = −3</b> en <b>x = 3</b>.</div>
+    <div class="step"><span class="lbl">Invullen</span>g(10) = 4 + 18/91 ≈ 4,198 · g(100) = 4 + 18/9991 ≈ 4,0018 · g(1000) ≈ 4,000018. Door het kwadraat geldt g(−a) = g(a). Dus g(x) → 4: horizontale asymptoot <b>y = 4</b>.</div>
+    <div class="step"><span class="lbl">Invullen</span>Top: g(0) = 4 + 18/(0 − 9) = 4 − 2 = 2 → top (0, 2).</div>
+    <div class="step"><span class="lbl">Redenering</span>Het middenstuk loopt vanaf de top 2 eindeloos omlaag; de buitenste takken liggen boven 4 (en komen tot willekeurig dicht bij 4).</div>
+    <div class="step"><span class="lbl">Antwoord</span>B<sub>g</sub> = <b>⟨←, 2] ∪ ⟨4, →⟩</b></div>
+    <div class="step"><span class="lbl">Controle</span>Haakjes: bij 2 een vierkante haak (de top wordt bereikt), bij 4 een ronde haak (asymptoot).</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p32-ex5">
+    <h3>Voorbeeld 5 – Wortel in de noemer <span class="small">(3.2, opgave 13d)</span></h3>
+    <p>Geef het domein en het bereik van k(x) = 3 + <span class="fr"><span>21</span><span>√(x − 4)</span></span>.</p>
+    <div class="step"><span class="lbl">Redenering</span>Twee eisen: onder de wortel x − 4 ≥ 0, én de wortel staat in de noemer dus mag niet 0 zijn. Samen: x − 4 &gt; 0 → x &gt; 4.</div>
+    <div class="step"><span class="lbl">Antwoord</span>D<sub>k</sub> = <b>⟨4, →⟩</b></div>
+    <div class="step"><span class="lbl">Redenering</span>√(x − 4) is dan positief en kan elk positief getal zijn. De breuk 21/√(x − 4) is dus altijd positief: heel groot vlak bij x = 4, dicht bij 0 voor grote x.</div>
+    <div class="step"><span class="lbl">Antwoord</span>B<sub>k</sub> = <b>⟨3, →⟩</b></div>
+    <div class="step"><span class="lbl">Controle</span>k(5) = 3 + 21/1 = 24 en k(445) = 3 + 21/21 = 4: steeds dichter bij 3, nooit eronder.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p32-ex6">
+    <h3>Voorbeeld 6 – Links en rechts een andere asymptoot <span class="small">(3.2, opgave 17)</span></h3>
+    <p>Gegeven is de functie f(x) = <span class="fr"><span>10</span><span>5 + 2<sup>x</sup></span></span>. (a) Leg uit waarom de grafiek geen verticale asymptoot heeft. (b) De grafiek heeft links en rechts verschillende horizontale asymptoten. Geef van elke asymptoot een vergelijking.</p>
+    <div class="step"><span class="lbl">a Redenering</span>2<sup>x</sup> is altijd positief, dus 5 + 2<sup>x</sup> &gt; 5. De noemer is nooit 0, dus er is <b>geen verticale asymptoot</b>.</div>
+    <div class="step"><span class="lbl">b Links</span>x heel negatief: 2<sup>x</sup> → 0, dus f(x) → 10/5 = 2. Bijvoorbeeld f(−20) = 10/(5 + 0,00000095) ≈ 2,000.</div>
+    <div class="step"><span class="lbl">b Rechts</span>x heel groot: 2<sup>x</sup> wordt heel groot, dus de noemer ook en f(x) → 0. Bijvoorbeeld f(20) = 10/1048581 ≈ 0,00001.</div>
+    <div class="step"><span class="lbl">Antwoord</span>Links <b>y = 2</b>, rechts <b>y = 0</b>.</div>
+    <div class="step"><span class="lbl">Controle</span>Dan ligt de grafiek steeds tussen 0 en 2: f(0) = 10/6 ≈ 1,67. Klopt.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p32-ex7">
+    <h3>Voorbeeld 7 – Asymptoten uit het overzicht <span class="small">(Samenvatting leerdoelen, voorbeeld 1)</span></h3>
+    <p>Welke asymptoten heeft de grafiek van de functie f(x) = −7 + <span class="fr"><span>28</span><span>3x − 15</span></span>? Geef ook het domein en het bereik.</p>
+    <div class="step"><span class="lbl">Redenering</span>De noemer van de breuk is 0 als 3x − 15 = 0, dus als x = 5.</div>
+    <div class="step"><span class="lbl">Antwoord</span>Verticale asymptoot <b>x = 5</b>.</div>
+    <div class="step"><span class="lbl">Redenering</span>Voor waarden van x ver van 0 gaat de breuk naar 0 en komt de functiewaarde steeds dichter bij −7: f(1000) = −7 + 28/2985 ≈ −6,991.</div>
+    <div class="step"><span class="lbl">Antwoord</span>Horizontale asymptoot <b>y = −7</b>; D<sub>f</sub> = ⟨←, 5⟩ ∪ ⟨5, →⟩ en B<sub>f</sub> = ⟨←, −7⟩ ∪ ⟨−7, →⟩.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=32a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Gebroken functies. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="32a"></div></a>
+  <a class="testcard B" href="toets.html?t=32b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="32b"></div></a></div>
+  <div class="nextbar"><a href="p31.html">◀ 3.1 Domein en bereik</a> <a href="p33.html">3.3 Soorten functies ▶</a></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p32.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.1 Domein en bereik – H3 Functies en grafieken</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="31">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H3 <span>Functies en grafieken</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H3</a> › 3.1 Domein en bereik</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H3</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=31a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=31b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto;display:block}.lab select{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:4px 8px;font-size:.9rem}.iv{font-family:"Cambria Math",Georgia,serif;white-space:nowrap}</style>
+  <h1>📏 3.1 Domein en bereik</h1>
+  <p class="small">Leerdoelen: je weet wat het <b>domein</b> en het <b>bereik</b> van een functie is · je kunt het domein en het bereik van een functie <b>vaststellen</b> en noteren in <b>intervalnotatie</b>.</p>
+
+  <h2>Opwarmer: welke getallen staan op de puntjes?</h2>
+  <div class="two">
+    <div class="card">
+      <p>De grafiek hiernaast hoort bij een functie met het functievoorschrift <b>f(x) = … + √(x − …)</b>. Kijk goed waar de grafiek <b>begint</b>.</p>
+      <p>De grafiek begint bij x = 3. Daar is het stuk onder de wortel 0, dus onder de wortel staat <b>x − 3</b>. In dat beginpunt is y = 1, dus vooraan staat <b>1</b>.</p>
+      <div class="formula">f(x) = 1 + √(x − 3)</div>
+      <p class="small">Controle: f(4) = 1 + √1 = 2 en f(7) = 1 + √4 = 3. Dat klopt met de grafiek.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:420px"><img src="img/p31-fig01-opwarmer.jpg" alt="Opwarmer – de grafiek begint in het punt (3, 1) en stijgt daarna steeds langzamer naar rechts, tot ongeveer y = 3 bij x = 7." loading="lazy"><figcaption>Opwarmer – de grafiek begint in het punt (3, 1) en stijgt daarna steeds langzamer naar rechts, tot ongeveer y = 3 bij x = 7.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p31-q1" data-ans="2"><div class="q">Een grafiek hoort bij f(x) = … + √(x − …) en begint in het punt (−2, 5). Welk functievoorschrift is het?</div>
+    <div class="opts"><button>f(x) = −2 + √(x − 5)</button><button>f(x) = 5 + √(x − 2)</button><button>f(x) = 5 + √(x + 2)</button><button>f(x) = −2 + √(x + 5)</button></div>
+    <div class="fb" data-ok="Bij x = −2 moet het stuk onder de wortel 0 zijn: x + 2. En f(−2) = 5 + 0 = 5." data-no="Bij het beginpunt is het stuk onder de wortel 0. Welke uitdrukking is 0 als x = −2?"></div></div>
+
+  <h2>Wanneer bestaat f(x) niet?</h2>
+  <div class="two">
+    <div class="card">
+      <h3>🌱 Een wortel</h3>
+      <p>Neem f(x) = 2 + √(x − 4). Dan is f(1) = 2 + √(−3). Uit een <b>negatief getal</b> kun je geen wortel trekken, dus <b>f(1) bestaat niet</b>.</p>
+      <p>Er moet gelden: x − 4 ≥ 0, dus <b>x ≥ 4</b>. De wortel is nooit negatief (hij is minstens 0), dus <b>f(x) ≥ 2</b>.</p>
+      <p>Het punt waar de grafiek begint heet het <b>randpunt</b>: f(4) = 2 + 0 = 2, dus het randpunt is <b>(4, 2)</b>.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:320px"><img src="img/p31-fig02-randpunt.jpg" alt="Opgave 1 – schets van de grafiek van f(x) = 2 + √(x − 4). Links begint de grafiek in het randpunt; daarna stijgt hij steeds langzamer." loading="lazy"><figcaption>Opgave 1 – schets van de grafiek van f(x) = 2 + √(x − 4). Links begint de grafiek in het <b>randpunt</b>; daarna stijgt hij steeds langzamer.</figcaption></figure></div>
+  </div>
+  <div class="card">
+    <h3>➗ Een breuk</h3>
+    <p>Neem g(x) = 5 + <sup>4</sup>⁄<sub>x</sub>. Voor x = 0 moet je 4 door 0 delen, en <b>delen door 0 kan niet</b>. Dus x = 0 mag je niet invullen.</p>
+    <p>Kan g(x) = 5 zijn? Dan moet <sup>4</sup>⁄<sub>x</sub> = 0. Een breuk met 4 in de teller is <b>nooit 0</b>. Dus de functiewaarde 5 komt <b>niet</b> voor.</p>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p31-f1"><div class="flip-in"><div class="flip-f"><div class="big">√</div><b>Blokkade 1: de wortel</b></div><div class="flip-b">Het stuk <b>onder de wortel</b> mag niet negatief zijn: los op <b>… ≥ 0</b>.</div></div></div>
+    <div class="flip" data-id="p31-f2"><div class="flip-in"><div class="flip-f"><div class="big">➗0</div><b>Blokkade 2: de breuk</b></div><div class="flip-b">De <b>noemer</b> mag niet 0 zijn: zoek welke x de noemer 0 maakt en haal die eruit.</div></div></div>
+    <div class="flip" data-id="p31-f3"><div class="flip-in"><div class="flip-f"><div class="big">📍</div><b>Randpunt</b></div><div class="flip-b">Het punt waar de grafiek begint of ophoudt. Bij een wortelfunctie: het punt waar het stuk onder de wortel <b>0</b> is.</div></div></div>
+  </div>
+  <div class="quiz" data-id="p31-q2" data-ans="1"><div class="q">Welke waarde van x mag je <b>niet</b> invullen in f(x) = 7 + √(x − 2)?</div>
+    <div class="opts"><button>x = 2</button><button>x = 1</button><button>x = 11</button><button>x = 3</button></div>
+    <div class="fb" data-ok="f(1) = 7 + √(−1): een wortel uit een negatief getal bestaat niet." data-no="Vul de waarden in: bij welke x komt er een negatief getal onder de wortel? (√0 = 0 mag wél.)"></div></div>
+
+  <h2>Theorie: domein en bereik</h2>
+  <div class="two">
+    <div class="card">
+      <p>Alle waarden van x waarvoor een functiewaarde f(x) bestaat, vormen samen het <b>domein</b> van f. Notatie: <b>D<sub>f</sub></b>.</p>
+      <p>Alle functiewaarden die kunnen voorkomen, vormen het <b>bereik</b> van de functie. Notatie: <b>B<sub>f</sub></b>.</p>
+      <p>Soms zijn er voor het domein of het bereik geen beperkingen: alle getallen kunnen worden ingevuld, of alle getallen zijn mogelijk als uitkomst. Je noteert het domein of bereik dan als <b>ℝ</b>, het symbool voor de <b>reële getallen</b>. ℝ bevat alle getallen op de getallenlijn.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p31-fig06-domein-bereik.jpg" alt="Grafiek van f(x) = 2 − √(5 − x). De grafiek komt van linksonder en eindigt in het randpunt (5, 2). Op de x-as is het domein aangegeven, op de y-as het bereik." loading="lazy"><figcaption>Grafiek van f(x) = 2 − √(5 − x). De grafiek komt van linksonder en eindigt in het randpunt (5, 2). Op de x-as is het <b>domein</b> aangegeven: ⟨←, 5]. Op de y-as het <b>bereik</b>: ⟨←, 2].</figcaption></figure></div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p31-f4"><div class="flip-in"><div class="flip-f"><div class="big">➡️x</div><b>Domein D<sub>f</sub></b></div><div class="flip-b">Welke <b>x-waarden</b> mag je invullen? Je kijkt langs de <b>x-as</b>.</div></div></div>
+    <div class="flip" data-id="p31-f5"><div class="flip-in"><div class="flip-f"><div class="big">⬆️y</div><b>Bereik B<sub>f</sub></b></div><div class="flip-b">Welke <b>functiewaarden (y)</b> komen eruit? Je kijkt langs de <b>y-as</b>.</div></div></div>
+    <div class="flip" data-id="p31-f6"><div class="flip-in"><div class="flip-f"><div class="big">ℝ</div><b>Wat betekent ℝ?</b></div><div class="flip-b">De <b>reële getallen</b>: alle getallen op de getallenlijn. D<sub>f</sub> = ℝ betekent: je mag elk getal invullen.</div></div></div>
+  </div>
+
+  <h2>Intervalnotatie</h2>
+  <div class="card">
+    <p>Een domein of bereik schrijf je in <b>intervalnotatie</b>. Een <b>vierkante haak</b> [ ] betekent: het getal hoort erbij. Een <b>punthaak</b> ⟨ ⟩ betekent: het getal hoort er niet bij.</p>
+    <table>
+      <tr><th>Notatie</th><th>Betekenis</th><th>Voorbeeld</th></tr>
+      <tr><td class="iv">[2, →⟩</td><td>x ≥ 2 (2 en alles wat groter is)</td><td>D van √(x − 2)</td></tr>
+      <tr><td class="iv">⟨2, →⟩</td><td>x &gt; 2 (2 zelf niet)</td><td>B van 2 + 3 · 1,5<sup>x</sup></td></tr>
+      <tr><td class="iv">⟨←, 5]</td><td>x ≤ 5</td><td>B van 5 − x²</td></tr>
+      <tr><td class="iv">[−4, 4]</td><td>−4 ≤ x ≤ 4</td><td>D van √(16 − x²)</td></tr>
+      <tr><td class="iv">⟨0, 6]</td><td>0 &lt; y ≤ 6</td><td>B van <sup>6</sup>⁄<sub>x² + 1</sub></td></tr>
+      <tr><td class="iv">⟨←, 0⟩ ∪ ⟨0, →⟩</td><td>alle getallen behalve 0 (ook: ℝ zonder 0)</td><td>D van <sup>1</sup>⁄<sub>x</sub></td></tr>
+      <tr><td class="iv">ℝ</td><td>alle getallen</td><td>D van x² − 2x − 8</td></tr>
+    </table>
+    <div class="trap"><b>⚠️ Valkuil</b>Bij een pijl (← of →) staat <b>altijd een punthaak</b>: ⟨← en →⟩. Oneindig is geen getal, dus het "hoort er nooit bij". Schrijf dus nooit [2, →].</div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>📈 Opgave 3: h(x) = 3 − √(2x + 3)</h3>
+      <p>Randpunt: 2x + 3 = 0 → x = −1½ en h(−1½) = 3 − √0 = 3. Randpunt <b>(−1½, 3)</b>.</p>
+      <p>Domein (blauwe pijl op de x-as): 2x + 3 ≥ 0 → x ≥ −1½, dus <b class="iv">D<sub>h</sub> = [−1½, →⟩</b>.</p>
+      <p>Bereik (rode pijl op de y-as): de wortel is ≥ 0 en staat er met een <b>min</b> voor, dus h(x) ≤ 3: <b class="iv">B<sub>h</sub> = ⟨←, 3]</b>.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:380px"><img src="img/p31-fig03-h-wortel.jpg" alt="Opgave 3 – grafiek van h(x) = 3 − √(2x + 3). Hij begint in het randpunt (−1½, 3) en daalt langzaam naar rechts. De blauwe pijl op de x-as start bij −1½ en wijst naar rechts; de rode pijl op de y-as start bij 3 en wijst omlaag." loading="lazy"><figcaption>Opgave 3 – grafiek van h(x) = 3 − √(2x + 3). Hij begint in het randpunt (−1½, 3) en daalt langzaam naar rechts. De blauwe pijl op de x-as start bij −1½ en wijst naar rechts (domein); de rode pijl op de y-as start bij 3 en wijst omlaag (bereik).</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p31-q3" data-ans="3"><div class="q">Hoe schrijf je "alle getallen kleiner dan of gelijk aan −1" in intervalnotatie?</div>
+    <div class="opts"><button>[←, −1]</button><button>⟨−1, →⟩</button><button>⟨←, −1⟩</button><button>⟨←, −1]</button></div>
+    <div class="fb" data-ok="Bij de pijl een punthaak; −1 hoort erbij, dus een vierkante haak." data-no="Hoort −1 erbij? Dan [ of ]. En welke haak staat er altijd bij een pijl?"></div></div>
+
+  <h2>Domein en bereik vaststellen</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Voorbeeld 1 uit het boek</h3>
+      <p>Geef het domein en het bereik van f(x) = 2 + √(3 − x).</p>
+      <p><b>Oplossing</b><br>Voor het domein moet gelden: 3 − x ≥ 0, dus x ≤ 3. Het domein is <span class="iv">⟨←, 3]</span>.<br>√(3 − x) kan geen negatieve uitkomst hebben, dus f(x) ≥ 2. Het bereik is <span class="iv">[2, →⟩</span>.</p>
+    </div>
+    <div class="card">
+      <h3>Voorbeeld 2 uit het boek</h3>
+      <p>Geef het domein en het bereik van f(x) = −0,4x² + 4x − 1.</p>
+      <p><b>Oplossing</b><br>Je kunt voor x elk getal invullen, dus het domein is ℝ. De grafiek is een <b>bergparabool</b>. Met de rekenmachine vind je de top (5, 9). Het bereik is <span class="iv">⟨←, 9]</span>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🧭 Stappenplan</h3>
+    <ol class="plan">
+      <li><b>Domein:</b> staat er een <b>wortel</b>? Los op: stuk onder de wortel ≥ 0. Staat er een <b>breuk</b> met x in de noemer? Haal de x-waarden eruit waarvoor de noemer 0 is. Geen van beide? Dan is D = ℝ.</li>
+      <li><b>Bereik:</b> zoek het <b>laagste of hoogste punt</b> (randpunt of top). Gebruik dat een wortel, een kwadraat en x⁴ <b>nooit negatief</b> zijn.</li>
+      <li>Twijfel je? <b>Plot de grafiek</b> op de GR en zoek de top met <b>CALC → minimum/maximum</b>. Kijk ook wat er gebeurt als x heel groot of heel negatief wordt.</li>
+    </ol>
+    <table>
+      <tr><th>Soort functie</th><th>Voorbeeld</th><th>Domein</th><th>Bereik</th></tr>
+      <tr><td>lineair (niet horizontaal)</td><td>f(x) = ½x + 3</td><td>ℝ</td><td>ℝ</td></tr>
+      <tr><td>dalparabool</td><td>g(x) = x² − 2x − 8, top (1, −9)</td><td>ℝ</td><td class="iv">[−9, →⟩</td></tr>
+      <tr><td>vierde macht met min</td><td>h(x) = 10 − 3x⁴</td><td>ℝ</td><td class="iv">⟨←, 10]</td></tr>
+      <tr><td>derde macht</td><td>f(x) = x³ + 2</td><td>ℝ</td><td>ℝ</td></tr>
+      <tr><td>wortel</td><td>i(x) = 2√(x − 7) + 10</td><td class="iv">[7, →⟩</td><td class="iv">[10, →⟩</td></tr>
+      <tr><td>wortel met min ervoor</td><td>h(x) = 16 − √x</td><td class="iv">[0, →⟩</td><td class="iv">⟨←, 16]</td></tr>
+    </table>
+    <div class="trap"><b>⚠️ Valkuil: ongelijkheid omklappen</b>Bij l(x) = 21 − √(6 − 2x) moet 6 − 2x ≥ 0, dus −2x ≥ −6. Deel je door een <b>negatief</b> getal, dan klapt het teken om: <b>x ≤ 3</b> (niet x ≥ 3). Dus D<sub>l</sub> = <span class="iv">⟨←, 3]</span>.</div>
+    <div class="trap"><b>⚠️ Valkuil: min vóór de wortel</b>16 − √x: de wortel is ≥ 0 en gaat er <b>af</b>, dus de uitkomst is hoogstens 16: B = <span class="iv">⟨←, 16]</span>, niet [16, →⟩.</div>
+    <div class="tip"><b>💡 Tip: top van een parabool zonder GR</b>De top ligt midden tussen de nulpunten. Bij x² − 2x − 8 = (x − 4)(x + 2) liggen de nulpunten bij −2 en 4, dus x<sub>top</sub> = 1 en g(1) = −9. Of gebruik x<sub>top</sub> = <sup>−b</sup>⁄<sub>2a</sub>.</div>
+  </div>
+  <div class="quiz" data-id="p31-q4" data-ans="0"><div class="q">Wat is het bereik van f(x) = 5 − 2x²?</div>
+    <div class="opts"><button>⟨←, 5]</button><button>[5, →⟩</button><button>ℝ</button><button>⟨←, 5⟩</button></div>
+    <div class="fb" data-ok="2x² ≥ 0 en dat gaat ervan af: f(x) ≤ 5. De waarde 5 wordt bereikt bij x = 0, dus een vierkante haak." data-no="2x² is nooit negatief. Gaat het ervan af of erbij op? En wordt 5 bereikt?"></div></div>
+
+  <div class="lab"><h4>🔬 Domein-en-bereik-lab</h4>
+    <label>Soort functie <select id="p31t">
+      <option value="w">wortel: a·√(x − p) + q</option>
+      <option value="k">kwadraat: a·(x − p)² + q</option>
+      <option value="v">vierde macht: a·(x − p)⁴ + q</option>
+      <option value="d">derde macht: a·(x − p)³ + q</option>
+      <option value="b">breuk: a/(x − p) + q</option>
+      <option value="b2">breuk: a/(x − p)² + q</option>
+      <option value="e">exponentieel: a·2^(x − p) + q</option>
+    </select></label>
+    <svg id="p31Svg" viewBox="0 0 420 300"></svg>
+    <label>a = <b id="p31ao"></b> <input type="range" id="p31a" min="-3" max="3" step="0.5" value="1"></label>
+    <label>p = <b id="p31po"></b> <input type="range" id="p31p" min="-5" max="5" step="0.5" value="2"></label>
+    <label>q = <b id="p31qo"></b> <input type="range" id="p31q" min="-5" max="5" step="0.5" value="1"></label>
+    <div class="readout" id="p31Out"></div>
+    <p class="small">Blauw op de x-as = <b>domein</b>, roze op de y-as = <b>bereik</b>. Een dicht bolletje hoort erbij ([ ]), een open bolletje niet (⟨ ⟩). Opdracht: maak a negatief. Wat verandert er aan het bereik, en wat aan het domein?</p>
+  </div>
+
+  <h2>Exponentiële functies</h2>
+  <div class="two">
+    <div class="card">
+      <p>Neem f(x) = 3 · 1,1<sup>x</sup> (opgave 7). Elk getal mag een exponent zijn, dus <b>D<sub>f</sub> = ℝ</b>.</p>
+      <p>f(3) = 3 · 1,1³ = 3,993 en f(−3) = 3 · 1,1<sup>−3</sup> ≈ 2,25. Vul je negatieve x in die steeds verder van 0 liggen, dan komen de functiewaarden <b>steeds dichter bij 0</b>, maar ze worden nooit 0 of negatief. De grafiek nadert de x-as.</p>
+      <div class="formula">B<sub>f</sub> = ⟨0, →⟩</div>
+      <p class="small">Dit blijft zo bij een andere positieve beginwaarde en een andere positieve groeifactor (niet 1).</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p31-fig04-exponentieel.jpg" alt="Opgave 7 – grafiek van f(x) = 3 · 1,1 tot de macht x. Hij snijdt de y-as in 3, stijgt naar rechts en ligt links net boven de x-as." loading="lazy"><figcaption>Opgave 7 – grafiek van f(x) = 3 · 1,1<sup>x</sup>. Hij snijdt de y-as in 3, stijgt naar rechts en ligt links net boven de x-as, zonder die te raken.</figcaption></figure></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Het bereik van 15 · 0,9<sup>x</sup> is <span class="iv">⟨0, →⟩</span> en niet [0, →⟩: de waarde 0 wordt nooit bereikt. En bij 200 − 50 · 0,8<sup>x</sup> is het bereik <span class="iv">⟨←, 200⟩</span>: er gaat altijd iets positiefs van 200 af.</div>
+  <div class="quiz" data-id="p31-q5" data-ans="2"><div class="q">Wat is het bereik van f(x) = 4 + 2 · 3<sup>x</sup>?</div>
+    <div class="opts"><button>ℝ</button><button>[4, →⟩</button><button>⟨4, →⟩</button><button>⟨0, →⟩</button></div>
+    <div class="fb" data-ok="2 · 3^x is altijd positief maar komt willekeurig dicht bij 0. Dus f(x) > 4, en 4 zelf wordt nooit bereikt." data-no="Kan 2 · 3^x precies 0 worden? Wat betekent dat voor de waarde 4?"></div></div>
+
+  <h2>Breuken: welke uitkomst komt nooit voor?</h2>
+  <div class="two">
+    <div class="card">
+      <p>g(x) = 3 + <sup>12</sup>⁄<sub>x</sub> (opgave O2). Je kunt x = 0 niet invullen. Kijk naar grote x:</p>
+      <table>
+        <tr><th>x</th><td>10</td><td>100</td><td>1000</td><td>−10</td><td>−100</td><td>−1000</td></tr>
+        <tr><th>g(x)</th><td>4,2</td><td>3,12</td><td>3,012</td><td>1,8</td><td>2,88</td><td>2,988</td></tr>
+      </table>
+      <p>De uitkomsten komen steeds dichter bij <b>3</b>, maar <sup>12</sup>⁄<sub>x</sub> is nooit 0, dus <b>3 komt niet voor</b>.</p>
+      <p class="iv">D<sub>g</sub> = ⟨←, 0⟩ ∪ ⟨0, →⟩ &nbsp; B<sub>g</sub> = ⟨←, 3⟩ ∪ ⟨3, →⟩</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:320px"><img src="img/p31-fig05-hyperbool.jpg" alt="Opgave O2 – de twee takken van de grafiek van g(x) = 3 + 12/x, rechtsboven en linksonder, met een horizontale lijn y = 3 die de grafiek nooit raakt." loading="lazy"><figcaption>Opgave O2 – de twee takken van de grafiek van g(x) = 3 + <sup>12</sup>⁄<sub>x</sub>: rechtsboven en linksonder. De horizontale lijn y = 3 raakt de grafiek nooit.</figcaption></figure></div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p31-f7"><div class="flip-in"><div class="flip-f"><div class="big">1/x²</div><b>Bereik van <sup>1</sup>⁄<sub>x²</sub>?</b></div><div class="flip-b">x ≠ 0 en x² &gt; 0, dus de breuk is altijd positief: <b>⟨0, →⟩</b>. Niet [0, →⟩, want 0 wordt nooit bereikt.</div></div></div>
+    <div class="flip" data-id="p31-f8"><div class="flip-in"><div class="flip-f"><div class="big">6/(x²+1)</div><b>Bereik van <sup>6</sup>⁄<sub>x² + 1</sub>?</b></div><div class="flip-b">x² + 1 is nooit 0 → D = ℝ. De noemer is minstens 1 (bij x = 0), dus de breuk is hoogstens 6. Voor grote x komt hij dicht bij 0: <b>⟨0, 6]</b>.</div></div></div>
+  </div>
+  <div class="quiz" data-id="p31-q6" data-ans="1"><div class="q">Welk getal is <b>geen</b> functiewaarde van f(x) = <sup>8</sup>⁄<sub>x</sub> − 2?</div>
+    <div class="opts"><button>0</button><button>−2</button><button>8</button><button>2</button></div>
+    <div class="fb" data-ok="8/x is nooit 0, dus f(x) is nooit −2. (f(x) = 0 kan wél: bij x = 4.)" data-no="Welke waarde kan de breuk 8/x nooit aannemen? Wat geeft dat voor f(x)?"></div></div>
+
+  <h2>Uitdagend: wortels met een parabool eronder</h2>
+  <div class="card">
+    <p>f(x) = √(16 − x²) (opgave U1): 16 − x² ≥ 0 → x² ≤ 16 → −4 ≤ x ≤ 4, dus <b class="iv">D<sub>f</sub> = [−4, 4]</b>. Het grootste getal onder de wortel is 16 (bij x = 0), dus f(0) = 4; bij x = ±4 is f = 0: <b class="iv">B<sub>f</sub> = [0, 4]</b>. De grafiek is de bovenste helft van een cirkel met straal 4.</p>
+    <p>g(x) = √((2 − x)(x − 10)): het stuk onder de wortel is een bergparabool met nulpunten 2 en 10. Die is ≥ 0 tussen de nulpunten: <b class="iv">D<sub>g</sub> = [2, 10]</b>. De top ligt bij x = 6: (−4)(−4) = 16, g(6) = 4, dus <b class="iv">B<sub>g</sub> = [0, 4]</b>.</p>
+    <p><b>Familie van functies</b> f(x) = 2b − 3 + √(ax + 4) (opgave U2): domein ⟨←, 12] betekent dat ax + 4 = 0 bij x = 12, dus 12a + 4 = 0 → <b>a = −⅓</b>. Bereik [−7, →⟩ betekent 2b − 3 = −7 → <b>b = −2</b>.</p>
+    <div class="tip"><b>💡 Tip</b>Bij een vraag "voor welke a is het domein …" zoek je het <b>randpunt</b>: daar is het stuk onder de wortel 0. Controleer daarna of het teken van a de goede kant op wijst (a negatief → x ≤ …).</div>
+  </div>
+
+  <h2>Domein en bereik aflezen uit een grafiek</h2>
+  <div class="two">
+    <div class="figrow"><figure class="bookfig" style="max-width:380px"><img src="img/p31-fig07-L1-grafieken.jpg" alt="Opgave L1 – f (rood) begint in het randpunt (−1, −2), gaat door de oorsprong en blijft langzaam stijgen. g (blauw) is een bergparabool met de top ongeveer bij x = 4." loading="lazy"><figcaption>Opgave L1 – f (rood) begint in het randpunt (−1, −2), gaat door de oorsprong en blijft langzaam stijgen. g (blauw) is een bergparabool met de top ongeveer bij x = 4.</figcaption></figure></div>
+    <div class="card">
+      <p>Bij f kijk je waar de grafiek begint: x = −1 en y = −2. Hij loopt door naar rechts en blijft stijgen: <span class="iv">D<sub>f</sub> = [−1, →⟩</span> en <span class="iv">B<sub>f</sub> = [−2, →⟩</span>.</p>
+      <p>Bij de bergparabool g kun je elke x invullen: <span class="iv">D<sub>g</sub> = ℝ</span>. Het bereik loopt van ← tot de y-waarde van de top: <span class="iv">B<sub>g</sub> = ⟨←, y<sub>top</sub>]</span>.</p>
+    </div>
+  </div>
+
+  <h2>✅ Checklist begrippen en leerdoelen</h2>
+  <div class="grid">
+    <div class="flip" data-id="p31-f9"><div class="flip-in"><div class="flip-f"><div class="big">📏</div><b>Domein en bereik</b></div><div class="flip-b">Domein = alle x waarvoor f(x) bestaat. Bereik = alle functiewaarden die voorkomen. Geen beperking → ℝ.</div></div></div>
+    <div class="flip" data-id="p31-f10"><div class="flip-in"><div class="flip-f"><div class="big">[ ⟨</div><b>Haken</b></div><div class="flip-b">[ ] = getal hoort erbij, ⟨ ⟩ = hoort er niet bij. Bij een pijl altijd ⟨← of →⟩.</div></div></div>
+    <div class="flip" data-id="p31-f11"><div class="flip-in"><div class="flip-f"><div class="big">🔎</div><b>Recept</b></div><div class="flip-b">Wortel: onder de wortel ≥ 0. Breuk: noemer ≠ 0. Bereik: zoek laagste/hoogste punt; wortel, kwadraat en x⁴ zijn nooit negatief; g<sup>x</sup> is altijd positief.</div></div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Leerdoel</th><th>Opgaven 3.1</th><th>Leerdoelen bereikt?</th><th>Extra oefening</th></tr>
+    <tr><td>Je weet wat bedoeld wordt met domein en bereik van een functie</td><td>1, 2, 3, O2</td><td>L1</td><td>E1, E2</td></tr>
+    <tr><td>Je kunt het domein en bereik van een functie vaststellen</td><td>4 t/m 9, O6, U1, U2</td><td>L2</td><td>E3, E4</td></tr>
+  </table><p class="small">Opgavenummers uit het boek. Lukt een leerdoel nog niet? Maak die opgaven opnieuw.</p></div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>📏 3.1 Domein en bereik – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+<div class="card example" data-id="p31-ex1">
+    <h3>Voorbeeld 1 – Domein en bereik van een wortelfunctie <span class="small">(3.1, voorbeeld 1)</span></h3>
+    <p>Geef het domein en het bereik van de functie f(x) = 2 + √(3 − x).</p>
+    <div class="step"><span class="lbl">Gegeven</span>f(x) = 2 + √(3 − x)</div>
+    <div class="step"><span class="lbl">Gevraagd</span>D<sub>f</sub> en B<sub>f</sub> in intervalnotatie</div>
+    <div class="step"><span class="lbl">Redenering</span>Er staat een wortel: het stuk onder de wortel mag niet negatief zijn.</div>
+    <div class="step"><span class="lbl">Invullen</span>3 − x ≥ 0 → −x ≥ −3 → x ≤ 3 (teken omklappen!). Randpunt: f(3) = 2 + √0 = 2, dus (3, 2).</div>
+    <div class="step"><span class="lbl">Redenering</span>√(3 − x) kan geen negatieve uitkomst hebben, dus f(x) ≥ 2.</div>
+    <div class="step"><span class="lbl">Antwoord</span>D<sub>f</sub> = <b>⟨←, 3]</b> en B<sub>f</sub> = <b>[2, →⟩</b></div>
+    <div class="step"><span class="lbl">Controle</span>f(−6) = 2 + √9 = 5 ≥ 2 ✔ en f(4) = 2 + √(−1) bestaat niet ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p31-ex2">
+    <h3>Voorbeeld 2 – Bereik van een bergparabool <span class="small">(3.1, voorbeeld 2)</span></h3>
+    <p>Geef het domein en het bereik van de functie f(x) = −0,4x² + 4x − 1.</p>
+    <div class="step"><span class="lbl">Gegeven</span>f(x) = −0,4x² + 4x − 1: geen wortel, geen breuk</div>
+    <div class="step"><span class="lbl">Redenering</span>Je kunt voor x elk getal invullen, dus D<sub>f</sub> = ℝ. Het getal voor x² is negatief → <b>bergparabool</b>: het bereik loopt tot de top.</div>
+    <div class="step"><span class="lbl">Formule</span>GR: Y1 = −0.4X² + 4X − 1, CALC → maximum. Of zonder GR: x<sub>top</sub> = <sup>−b</sup>⁄<sub>2a</sub></div>
+    <div class="step"><span class="lbl">Invullen</span>x<sub>top</sub> = <sup>−4</sup>⁄<sub>2 · −0,4</sub> = <sup>−4</sup>⁄<sub>−0,8</sub> = 5; f(5) = −0,4 · 25 + 20 − 1 = −10 + 20 − 1 = 9. Top (5, 9).</div>
+    <div class="step"><span class="lbl">Antwoord</span>D<sub>f</sub> = <b>ℝ</b> en B<sub>f</sub> = <b>⟨←, 9]</b></div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p31-ex3">
+    <h3>Voorbeeld 3 – Min vóór de wortel <span class="small">(3.1, opgave 6d)</span></h3>
+    <p>Geef het domein en het bereik van l(x) = 21 − √(6 − 2x) in intervalnotatie.</p>
+    <div class="step"><span class="lbl">Gegeven</span>l(x) = 21 − √(6 − 2x)</div>
+    <div class="step"><span class="lbl">Invullen</span>Domein: 6 − 2x ≥ 0 → −2x ≥ −6 → x ≤ 3 (gedeeld door −2: teken klapt om)</div>
+    <div class="step"><span class="lbl">Redenering</span>√(6 − 2x) ≥ 0 en die wortel gaat van 21 <b>af</b>. Dus l(x) ≤ 21. Bij x = 3 is l(3) = 21 − 0 = 21; voor zeer negatieve x wordt de wortel heel groot, dus l(x) wordt zo klein als je wilt.</div>
+    <div class="step"><span class="lbl">Antwoord</span>D<sub>l</sub> = <b>⟨←, 3]</b> en B<sub>l</sub> = <b>⟨←, 21]</b></div>
+    <div class="step"><span class="lbl">Controle</span>l(1) = 21 − √4 = 19 ≤ 21 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p31-ex4">
+    <h3>Voorbeeld 4 – Breuken <span class="small">(3.1, opgave 6b en 6e)</span></h3>
+    <p>Geef het domein en het bereik van (a) g(x) = <sup>1</sup>⁄<sub>x²</sub> en (b) m(x) = <sup>6</sup>⁄<sub>x² + 1</sub>.</p>
+    <div class="step"><span class="lbl">a Redenering</span>x = 0 maakt de noemer 0, dus x = 0 mag niet. Voor x ≠ 0 is x² &gt; 0, dus <sup>1</sup>⁄<sub>x²</sub> &gt; 0. Dicht bij 0 wordt de breuk heel groot, ver weg komt hij dicht bij 0.</div>
+    <div class="step"><span class="lbl">a Antwoord</span>D<sub>g</sub> = <b>⟨←, 0⟩ ∪ ⟨0, →⟩</b> en B<sub>g</sub> = <b>⟨0, →⟩</b></div>
+    <div class="step"><span class="lbl">b Redenering</span>x² + 1 ≥ 1, dus de noemer is nooit 0: D<sub>m</sub> = ℝ. De noemer is het kleinst (1) bij x = 0, dan is de breuk het grootst: m(0) = <sup>6</sup>⁄<sub>1</sub> = 6.</div>
+    <div class="step"><span class="lbl">b Redenering</span>Voor grote x wordt de noemer groot en komt m(x) dicht bij 0, maar blijft positief.</div>
+    <div class="step"><span class="lbl">b Antwoord</span>D<sub>m</sub> = <b>ℝ</b> en B<sub>m</sub> = <b>⟨0, 6]</b></div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p31-ex5">
+    <h3>Voorbeeld 5 – Exponentiële functie <span class="small">(Extra oefening E3)</span></h3>
+    <p>Gegeven is f(x) = 200 − 50 · 0,8<sup>x</sup>. (a) Wat is het domein? (b) Leg uit waarom er geen functiewaarden groter dan of gelijk aan 200 zijn, en geef het bereik.</p>
+    <div class="step"><span class="lbl">a Redenering</span>0,8<sup>x</sup> bestaat voor elke x: D<sub>f</sub> = <b>ℝ</b>.</div>
+    <div class="step"><span class="lbl">b Redenering</span>0,8<sup>x</sup> &gt; 0 voor elke x, dus 50 · 0,8<sup>x</sup> &gt; 0. Je haalt van 200 altijd iets positiefs af: f(x) &lt; 200.</div>
+    <div class="step"><span class="lbl">b Redenering</span>Grote positieve x: 0,8<sup>x</sup> → 0, dus f(x) nadert 200 (zonder het te halen). Grote negatieve x: 0,8<sup>x</sup> wordt heel groot, dus f(x) gaat naar ←.</div>
+    <div class="step"><span class="lbl">Antwoord</span>B<sub>f</sub> = <b>⟨←, 200⟩</b></div>
+    <div class="step"><span class="lbl">Controle</span>f(10) = 200 − 50 · 0,107 ≈ 194,6 en f(−5) = 200 − 50 · 3,05 ≈ 47,4: allebei kleiner dan 200 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p31-ex6">
+    <h3>Voorbeeld 6 – Familie van functies <span class="small">(3.1, opgave U2)</span></h3>
+    <p>Gegeven is de familie van functies f(x) = 2b − 3 + √(ax + 4). (a) Voor welke waarde van a is het domein van f gelijk aan ⟨←, 12]? (b) Voor welke waarde van b is het bereik van f gelijk aan [−7, →⟩?</p>
+    <div class="step"><span class="lbl">a Redenering</span>Domein ⟨←, 12] betekent x ≤ 12. Het randpunt ligt bij x = 12, dus daar is ax + 4 = 0. Links daarvan moet ax + 4 positief zijn, dus a is negatief.</div>
+    <div class="step"><span class="lbl">a Invullen</span>12a + 4 = 0 → 12a = −4 → a = −⅓</div>
+    <div class="step"><span class="lbl">a Controle</span>−⅓x + 4 ≥ 0 → −⅓x ≥ −4 → x ≤ 12 ✔</div>
+    <div class="step"><span class="lbl">b Redenering</span>De wortel is ≥ 0, dus het bereik is [2b − 3, →⟩.</div>
+    <div class="step"><span class="lbl">b Invullen</span>2b − 3 = −7 → 2b = −4 → b = −2</div>
+    <div class="step"><span class="lbl">Antwoord</span><b>a = −⅓</b> en <b>b = −2</b></div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=31a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Domein en bereik. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="31a"></div></a>
+  <a class="testcard B" href="toets.html?t=31b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="31b"></div></a></div>
+  <div class="nextbar"> <a href="p32.html">3.2 Gebroken functies ▶</a></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p31.js"></script>
+</body>
+</html>

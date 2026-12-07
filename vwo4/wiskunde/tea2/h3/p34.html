@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.4 Grafieken verschuiven en vermenigvuldigen – H3 Functies en grafieken</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="34">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H3 <span>Functies en grafieken</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H3</a> › 3.4 Grafieken verschuiven en vermenigvuldigen</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H3</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=34a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=34b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto;display:block}.lab select{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:4px 8px;font-size:.9rem}</style>
+  <h1>↔️ 3.4 Grafieken verschuiven en vermenigvuldigen</h1>
+  <p class="small">Leerdoelen: het functievoorschrift van de <b>beeldgrafiek</b> opstellen als je een grafiek <b>verschuift</b> (omhoog, omlaag, naar links, naar rechts) of <b>vermenigvuldigt ten opzichte van de x-as</b> · letten op de <b>volgorde van transformaties</b> · randpunten, toppen en asymptoten volgen.</p>
+
+  <h2>Opwarmer: twee loonsverhogingen</h2>
+  <div class="two">
+    <div class="card">
+      <p>De grafiek toont het gemiddelde salaris <i>s</i> in euro per maand na <i>t</i> jaar van de werknemers van een bedrijf. De werknemers willen loonsverhoging en bespreken twee voorstellen:</p>
+      <p><b>A:</b> iedereen krijgt € 50 meer per maand.<br><b>B:</b> iedereen krijgt 2% loonsverhoging.</p>
+      <div class="grid">
+        <div class="flip" data-id="p34-f1"><div class="flip-in"><div class="flip-f"><div class="big">➕50</div><b>Wat doet voorstel A met de grafiek?</b></div><div class="flip-b">Elke waarde van <i>s</i> wordt 50 groter: de hele grafiek wordt <b>50 omhoog verschoven</b>. Formule: <i>s</i> + 50.</div></div></div>
+        <div class="flip" data-id="p34-f2"><div class="flip-in"><div class="flip-f"><div class="big">✖️1,02</div><b>Wat doet voorstel B met de grafiek?</b></div><div class="flip-b">Elke waarde van <i>s</i> wordt met 1,02 vermenigvuldigd: de grafiek wordt <b>met 1,02 vermenigvuldigd ten opzichte van de t-as</b>. Bij € 2000 is de verhoging € 40, bij € 2500 € 50: hoge punten stijgen meer.</div></div></div>
+      </div>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:380px"><img src="img/p34-fig01-salaris.jpg" alt="Figuur 1 – Het gemiddelde salaris s in euro per maand na t jaar: twee bijna horizontale lijnen, rond 2000 en rond 2500 euro." loading="lazy"><figcaption>Figuur 1 – Het gemiddelde salaris <i>s</i> (euro per maand) na <i>t</i> jaar. Bij voorstel A schuift de grafiek omhoog, bij voorstel B wordt hij ten opzichte van de t-as vermenigvuldigd.</figcaption></figure></div>
+  </div>
+
+  <h2>Verschuiven: omhoog, omlaag, links en rechts</h2>
+  <div class="card">
+    <p>Vergelijk <i>f</i>(<i>x</i>) = √<i>x</i>, <i>g</i>(<i>x</i>) = √(<i>x</i> + 5) en <i>h</i>(<i>x</i>) = 3 + √<i>x</i> (opdracht 24). Het <b>randpunt</b> ligt waar de uitdrukking onder de wortel 0 is:</p>
+    <table>
+      <tr><th>Functie</th><th>Randpunt</th><th>Hoe ontstaat de grafiek uit die van <i>f</i>?</th></tr>
+      <tr><td><i>f</i>(<i>x</i>) = √<i>x</i></td><td>(0, 0)</td><td>–</td></tr>
+      <tr><td><i>g</i>(<i>x</i>) = √(<i>x</i> + 5)</td><td>(−5, 0)</td><td><b>5 naar links</b> verschuiven</td></tr>
+      <tr><td><i>h</i>(<i>x</i>) = 3 + √<i>x</i></td><td>(0, 3)</td><td><b>3 omhoog</b> verschuiven</td></tr>
+    </table>
+    <p class="small">Zo ook bij <i>f</i>(<i>x</i>) = 1/<i>x</i> en <i>g</i>(<i>x</i>) = 1/(<i>x</i> + 5) (opdracht 25): de verticale asymptoot schuift van <i>x</i> = 0 naar <i>x</i> = −5; de grafiek van <i>g</i> is die van <i>f</i>, maar 5 verder naar links.</p>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>📐 Theorie</h3>
+      <p>Wordt de grafiek van een functie <i>f</i> de afstand <i>d</i> <b>omhoog</b> verschoven, dan worden alle functiewaarden <i>d</i> groter. Het functievoorschrift van de <b>beeldgrafiek</b> is</p>
+      <div class="formula"><i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i>) + <i>d</i></div>
+      <p>Wordt de grafiek van <i>f</i> de afstand <i>c</i> <b>naar rechts</b> verschoven, dan is</p>
+      <div class="formula"><i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i> − <i>c</i>)</div>
+      <p>het functievoorschrift van de beeldgrafiek. Een verschuiving heet ook wel een <b>translatie</b>.</p>
+    </div>
+    <div class="card">
+      <h3>📝 Voorbeeld uit het boek</h3>
+      <p>De grafiek van <i>f</i>(<i>x</i>) = <i>x</i>² wordt 4 eenheden <b>omlaag</b> verschoven. Het functievoorschrift van de beeldgrafiek is <i>g</i>(<i>x</i>) = <i>x</i>² − 4.</p>
+      <p>De grafiek van <i>f</i>(<i>x</i>) = <i>x</i>² wordt 4 eenheden <b>naar links</b> verschoven. Het functievoorschrift van de beeldgrafiek is <i>h</i>(<i>x</i>) = (<i>x</i> + 4)².</p>
+      <div class="trap"><b>⚠️ Valkuil</b>"4 naar <b>links</b>" betekent: vervang <i>x</i> door (<i>x</i> <b>+</b> 4), niet door (<i>x</i> − 4). Het teken voelt omgekeerd. Controle: (<i>x</i> + 4)² is 0 bij <i>x</i> = −4, dus de top ligt nu 4 naar links.</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p34-f3"><div class="flip-in"><div class="flip-f"><div class="big">⬆️ d</div><b><i>d</i> omhoog</b></div><div class="flip-b"><i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i>) + <i>d</i>. Omlaag: <i>f</i>(<i>x</i>) − <i>d</i>. Je telt op <b>achter</b> de hele formule.</div></div></div>
+    <div class="flip" data-id="p34-f4"><div class="flip-in"><div class="flip-f"><div class="big">➡️ c</div><b><i>c</i> naar rechts</b></div><div class="flip-b"><i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i> − <i>c</i>): vervang <b>elke</b> <i>x</i> door (<i>x</i> − <i>c</i>).</div></div></div>
+    <div class="flip" data-id="p34-f5"><div class="flip-in"><div class="flip-f"><div class="big">⬅️ c</div><b><i>c</i> naar links</b></div><div class="flip-b"><i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i> + <i>c</i>): vervang <b>elke</b> <i>x</i> door (<i>x</i> + <i>c</i>).</div></div></div>
+  </div>
+  <div class="tip"><b>💡 Tip</b>Staat er meer dan één <i>x</i> in de formule, vervang ze dan <b>allemaal</b>. Opdracht 26: <i>f</i>(<i>x</i>) = 3<i>x</i>² − 2<i>x</i> 1 naar links geeft <i>y</i> = 3(<i>x</i> + 1)² − 2(<i>x</i> + 1) = 3<i>x</i>² + 4<i>x</i> + 1. En <i>g</i>(<i>x</i>) = −2<i>x</i> + √(<i>x</i> + 1) wordt <i>y</i> = −2(<i>x</i> + 1) + √(<i>x</i> + 2).</div>
+  <div class="quiz" data-id="p34-q1" data-ans="2"><div class="q">De grafiek van <i>f</i>(<i>x</i>) = √<i>x</i> wordt 2 naar <b>rechts</b> verschoven. Welk functievoorschrift hoort bij de beeldgrafiek?</div>
+    <div class="opts"><button><i>y</i> = √<i>x</i> + 2</button><button><i>y</i> = √(<i>x</i> + 2)</button><button><i>y</i> = √(<i>x</i> − 2)</button><button><i>y</i> = √<i>x</i> − 2</button></div>
+    <div class="fb" data-ok="Naar rechts: vervang x door (x − 2). Het randpunt schuift van (0, 0) naar (2, 0)." data-no="Links/rechts verandert iets ÍN de formule (bij de x), omhoog/omlaag iets erachter. En rechts hoort bij een min."></div></div>
+  <div class="quiz" data-id="p34-q2" data-ans="0"><div class="q">Wat is het randpunt van de grafiek van <i>y</i> = √(<i>x</i> + 6) − 1?</div>
+    <div class="opts"><button>(−6, −1)</button><button>(6, −1)</button><button>(−6, 1)</button><button>(−1, −6)</button></div>
+    <div class="fb" data-ok="x + 6 = 0 → x = −6, y = 0 − 1 = −1. Dat is √x verschoven 6 naar links en 1 omlaag." data-no="Het randpunt ligt waar de uitdrukking onder de wortel 0 is. Welke x hoort daarbij, en wat is dan y?"></div></div>
+
+  <h2>Vermenigvuldigen ten opzichte van de x-as</h2>
+  <div class="card">
+    <p>Opdracht 27: de grafiek van <i>f</i>(<i>x</i>) = ⅓<i>x</i>² ontstaat uit die van <i>h</i>(<i>x</i>) = <i>x</i>² doordat <b>elke functiewaarde</b> met ⅓ wordt vermenigvuldigd: de grafiek wordt platter. Bij <i>g</i>(<i>x</i>) = 2√<i>x</i> worden alle functiewaarden van √<i>x</i> twee keer zo groot.</p>
+    <h3>📐 Theorie</h3>
+    <p>Bij een <b>vermenigvuldiging</b> van de grafiek van een functie <i>f</i> <b>ten opzichte van de x-as</b> met de factor <i>a</i> worden alle functiewaarden met de factor <i>a</i> vermenigvuldigd. Het functievoorschrift van de beeldgrafiek is</p>
+    <div class="formula"><i>g</i>(<i>x</i>) = <i>a</i> · <i>f</i>(<i>x</i>)</div>
+    <p>Verschuivingen en vermenigvuldigingen zijn voorbeelden van <b>transformaties</b>.</p>
+    <p class="small">📝 Voorbeeld uit het boek: de grafiek van <i>g</i> ontstaat door de grafiek van <i>f</i>(<i>x</i>) = <i>x</i>² − 3<i>x</i> te vermenigvuldigen met 1½ ten opzichte van de x-as. Het functievoorschrift van de beeldgrafiek is <i>g</i>(<i>x</i>) = 1½(<i>x</i>² − 3<i>x</i>) of <i>g</i>(<i>x</i>) = 1½<i>x</i>² − 4½<i>x</i>.</p>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p34-f6"><div class="flip-in"><div class="flip-f"><div class="big">↕️ a &gt; 1</div><b>Factor groter dan 1</b></div><div class="flip-b">De grafiek wordt <b>uitgerekt</b> in verticale richting: alle punten komen verder van de x-as te liggen.</div></div></div>
+    <div class="flip" data-id="p34-f7"><div class="flip-in"><div class="flip-f"><div class="big">🫓 0 &lt; a &lt; 1</div><b>Factor tussen 0 en 1</b></div><div class="flip-b">De grafiek wordt <b>platter</b>: alle punten komen dichter bij de x-as te liggen.</div></div></div>
+    <div class="flip" data-id="p34-f8"><div class="flip-in"><div class="flip-f"><div class="big">🪞 a &lt; 0</div><b>Negatieve factor</b></div><div class="flip-b">De grafiek wordt ook <b>gespiegeld in de x-as</b>: een dalparabool wordt een bergparabool.</div></div></div>
+    <div class="flip" data-id="p34-f9"><div class="flip-in"><div class="flip-f"><div class="big">📌</div><b>Welke punten blijven liggen?</b></div><div class="flip-b">De punten <b>op de x-as</b> (de nulpunten): 0 · <i>a</i> = 0. Ook een verticale asymptoot blijft op zijn plaats.</div></div></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Vermenigvuldig de <b>hele</b> formule, dus ook de constante term. Zet er haakjes omheen: 3 · (2<i>x</i>² − 5<i>x</i> + 1) = 6<i>x</i>² − 15<i>x</i> + 3, niet 6<i>x</i>² − 5<i>x</i> + 1.</div>
+  <div class="quiz" data-id="p34-q3" data-ans="3"><div class="q">De grafiek van <i>f</i>(<i>x</i>) = ⅓<i>x</i> − 7 wordt met 6 vermenigvuldigd ten opzichte van de x-as (opdracht O28). Welke formule krijg je?</div>
+    <div class="opts"><button><i>g</i>(<i>x</i>) = 2<i>x</i> − 7</button><button><i>g</i>(<i>x</i>) = ⅓<i>x</i> − 42</button><button><i>g</i>(<i>x</i>) = 6⅓<i>x</i> − 7</button><button><i>g</i>(<i>x</i>) = 2<i>x</i> − 42</button></div>
+    <div class="fb" data-ok="g(x) = 6 · (⅓x − 7) = 2x − 42. Beide termen keer 6." data-no="Zet haakjes: 6 · (⅓x − 7). Vermenigvuldig dan elke term met 6."></div></div>
+
+  <h2>De volgorde van transformaties</h2>
+  <div class="two">
+    <div class="card">
+      <h3>📐 Theorie</h3>
+      <p>Bij transformaties is de <b>volgorde van transformaties</b> van belang. Als je de volgorde verandert, krijg je vaak een ander resultaat.</p>
+      <p><b>Randpunten</b>, <b>toppen</b> en <b>asymptoten</b> zijn geschikte punten om op te letten bij het onderzoek naar transformaties. Punten op de x-as blijven bij vermenigvuldigen ten opzichte van de x-as op hun plaats.</p>
+      <p>📝 Voorbeeld uit het boek: de grafiek van <i>f</i>(<i>x</i>) = <i>x</i>² − 4<i>x</i> wordt eerst ten opzichte van de x-as vermenigvuldigd met −½. Het resultaat is de groene grafiek. Deze grafiek wordt vervolgens 2 omhoog verschoven. Het functievoorschrift van de beeldgrafiek is</p>
+      <div class="formula"><i>g</i>(<i>x</i>) = −½(<i>x</i>² − 4<i>x</i>) + 2 = −½<i>x</i>² + 2<i>x</i> + 2</div>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p34-fig07-grafiek-volgorde.jpg" alt="Figuur 2 – Blauw: f(x) = x² − 4x met top (2, −4). Groen: eerst keer −½, top (2, 2). Rood: g, dan 2 omhoog, top (2, 4). De nulpunten 0 en 4 blijven bij de vermenigvuldiging liggen." loading="lazy"><figcaption>Figuur 2 – Blauw: <i>f</i>(<i>x</i>) = <i>x</i>² − 4<i>x</i>, top (2, −4). Groen: <b>eerst keer −½</b>, top (2, 2); de nulpunten 0 en 4 blijven liggen. Rood: <i>g</i>, <b>dan 2 omhoog</b>, top (2, 4).</figcaption></figure></div>
+  </div>
+  <div class="card">
+    <h3>🔁 Omgekeerde volgorde (opdracht 30)</h3>
+    <p>Eerst 2 omhoog, dan × −½: <i>h</i>(<i>x</i>) = −½(<i>x</i>² − 4<i>x</i> + 2) = −½<i>x</i>² + 2<i>x</i> − 1. Dat is <b>niet</b> hetzelfde als <i>g</i>: de verschuiving van 2 is nu óók met −½ vermenigvuldigd.</p>
+    <table>
+      <tr><th>Volgorde</th><th>Formule</th><th>Wat gebeurt er met de "+d"?</th></tr>
+      <tr><td>eerst × <i>a</i>, dan <i>d</i> omhoog</td><td><i>a</i> · <i>f</i>(<i>x</i>) + <i>d</i></td><td>blijft <i>d</i></td></tr>
+      <tr><td>eerst <i>d</i> omhoog, dan × <i>a</i></td><td><i>a</i> · (<i>f</i>(<i>x</i>) + <i>d</i>)</td><td>wordt <i>a</i> · <i>d</i></td></tr>
+    </table>
+    <p class="small">Een verschuiving naar links of rechts mag je wél op elk moment doen: die verandert niets aan de functiewaarden zelf, alleen aan de plek.</p>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil – Janet (opdracht 29)</b>Janet wil <i>g</i>(<i>x</i>) = 1 − 3 · 2<sup><i>x</i></sup> maken uit <i>f</i>(<i>x</i>) = 2<sup><i>x</i></sup> door <b>eerst 1 omhoog</b> en <b>dan × −3</b>. Zij krijgt −3(2<sup><i>x</i></sup> + 1) = −3 · 2<sup><i>x</i></sup> − 3, met asymptoot <i>y</i> = −3 in plaats van <i>y</i> = 1. Goed is: <b>eerst × −3, dan 1 omhoog</b>.</div>
+  <div class="grid">
+    <div class="flip" data-id="p34-f10"><div class="flip-in"><div class="flip-f"><div class="big">⛰️</div><b>Top (<i>p</i>, <i>q</i>) volgen</b></div><div class="flip-b"><i>c</i> naar rechts: (<i>p</i> + <i>c</i>, <i>q</i>). <i>d</i> omhoog: (<i>p</i>, <i>q</i> + <i>d</i>). × <i>a</i>: (<i>p</i>, <i>a</i> · <i>q</i>).</div></div></div>
+    <div class="flip" data-id="p34-f11"><div class="flip-in"><div class="flip-f"><div class="big">〰️</div><b>Horizontale asymptoot <i>y</i> = <i>k</i></b></div><div class="flip-b"><i>d</i> omhoog: <i>y</i> = <i>k</i> + <i>d</i>. × <i>a</i>: <i>y</i> = <i>a</i> · <i>k</i>. Links/rechts: verandert niet.</div></div></div>
+    <div class="flip" data-id="p34-f12"><div class="flip-in"><div class="flip-f"><div class="big">🧱</div><b>Verticale asymptoot <i>x</i> = <i>p</i></b></div><div class="flip-b"><i>c</i> naar rechts: <i>x</i> = <i>p</i> + <i>c</i>. Omhoog/omlaag en × <i>a</i>: verandert niet.</div></div></div>
+  </div>
+  <div class="quiz" data-id="p34-q4" data-ans="1"><div class="q">De grafiek van <i>f</i>(<i>x</i>) = <i>x</i> + 1 wordt <b>eerst 2 omhoog</b> verschoven en <b>daarna met 3 vermenigvuldigd</b> ten opzichte van de x-as. Welke formule krijg je?</div>
+    <div class="opts"><button><i>y</i> = 3<i>x</i> + 5</button><button><i>y</i> = 3<i>x</i> + 9</button><button><i>y</i> = 3<i>x</i> + 3</button><button><i>y</i> = 3<i>x</i> + 6</button></div>
+    <div class="fb" data-ok="3 · (x + 1 + 2) = 3(x + 3) = 3x + 9. Andersom (eerst ×3, dan 2 omhoog) krijg je 3x + 5." data-no="Eerst omhoog: x + 3. Daarna gaat de HELE formule keer 3."></div></div>
+
+  <h2>Terugzoeken: welke transformaties?</h2>
+  <div class="card">
+    <p>Soms is de beeldgrafiek gegeven en zoek jij de transformaties. Schrijf de formule dan eerst in een handige vorm.</p>
+    <ul>
+      <li><b>Opdracht 31:</b> van <i>f</i>(<i>x</i>) = 2<i>x</i> − 1 naar <i>h</i>(<i>x</i>) = 4<i>x</i> − 6. Eerst × 2 (geeft 4<i>x</i> − 2), dan 4 omlaag. <b>Of:</b> eerst 2 omlaag (geeft 2<i>x</i> − 3), dan × 2. Er zijn vaak meerdere goede antwoorden!</li>
+      <li><b>Opdracht 32:</b> <i>f</i>(<i>x</i>) = 2<i>x</i>² − 16<i>x</i> + 23 = 2(<i>x</i> − 4)² − 9. Uit <i>g</i>(<i>x</i>) = <i>x</i>²: 4 naar rechts, × 2 ten opzichte van de x-as, dan 9 omlaag. (De × 2 moet vóór de 9 omlaag.)</li>
+      <li><b>Opdracht 32c:</b> <i>h</i>(<i>x</i>) = ½ + √(¼<i>x</i>) = ½ + ½√<i>x</i>, want √(¼<i>x</i>) = √¼ · √<i>x</i>. Uit √<i>x</i>: × ½, dan ½ omhoog.</li>
+    </ul>
+    <div class="tip"><b>💡 Tip</b>Het getal vóór <i>x</i> verraadt de factor (opdracht O31): van ½<i>x</i> + 3 naar −<i>x</i> − 9 kan alleen met factor −2, want ½ · −2 = −1. Daarna: −2(½<i>x</i> + 3) = −<i>x</i> − 6, dus nog 3 omlaag.</div>
+  </div>
+  <div class="quiz" data-id="p34-q5" data-ans="2"><div class="q">Hoe ontstaat de grafiek van <i>f</i>(<i>x</i>) = 3(<i>x</i> + 2)² − 5 uit die van <i>y</i> = <i>x</i>²?</div>
+    <div class="opts"><button>2 naar rechts, × 3, dan 5 omlaag</button><button>2 naar links, 5 omlaag, dan × 3</button><button>2 naar links, × 3, dan 5 omlaag</button><button>× 3, 2 omhoog, dan 5 omlaag</button></div>
+    <div class="fb" data-ok="(x + 2)² is 2 naar links; daarna × 3 en pas dan 5 omlaag (anders wordt de −5 ook keer 3)." data-no="(x + 2) hoort bij links. En let op: de −5 staat buiten de haakjes, dus die komt ná de vermenigvuldiging."></div></div>
+
+  <div class="lab"><h4>🔬 Transformatie-lab: verschuif en vermenigvuldig</h4>
+    <label>Startfunctie <select id="p34tf"><option value="0">f(x) = x²</option><option value="1">f(x) = √x</option><option value="2">f(x) = 1/x</option><option value="3">f(x) = 2^x</option></select></label>
+    <label>Volgorde <select id="p34to"><option value="0">eerst vermenigvuldigen, dan omhoog/omlaag</option><option value="1">eerst omhoog/omlaag, dan vermenigvuldigen</option></select></label>
+    <svg id="p34tSvg" viewBox="0 0 420 320"></svg>
+    <label>Naar rechts <i>c</i> = <b id="p34tco"></b> (negatief = naar links) <input type="range" id="p34tc" min="-5" max="5" step="0.5" value="2"></label>
+    <label>Omhoog <i>d</i> = <b id="p34tdo"></b> (negatief = omlaag) <input type="range" id="p34td" min="-5" max="5" step="0.5" value="1"></label>
+    <label>Factor <i>a</i> t.o.v. de x-as = <b id="p34tao"></b> <input type="range" id="p34ta" min="-3" max="3" step="0.25" value="-0.5"></label>
+    <div class="readout" id="p34tOut"></div>
+    <p class="small">Blauw = grafiek van <i>f</i>, roze = beeldgrafiek <i>g</i>. Opdracht 1: kies <i>x</i>², <i>c</i> = 2, <i>a</i> = −0,5, <i>d</i> = 4 en wissel de volgorde. Waar ligt de top in beide gevallen? Opdracht 2: kies 2^x, <i>a</i> = −3, <i>d</i> = 1 en wissel de volgorde: dit is Janets fout. Opdracht 3: welke punten blijven liggen als je alleen <i>a</i> verandert?</p>
+  </div>
+
+  <h2>Samenvatting</h2>
+  <div class="card">
+    <table>
+      <tr><th>Transformatie</th><th>Functievoorschrift beeldgrafiek</th><th>Top / randpunt (<i>p</i>, <i>q</i>) wordt</th></tr>
+      <tr><td><i>d</i> omhoog (omlaag: −<i>d</i>)</td><td><i>f</i>(<i>x</i>) + <i>d</i></td><td>(<i>p</i>, <i>q</i> + <i>d</i>)</td></tr>
+      <tr><td><i>c</i> naar rechts (links: −<i>c</i>)</td><td><i>f</i>(<i>x</i> − <i>c</i>)</td><td>(<i>p</i> + <i>c</i>, <i>q</i>)</td></tr>
+      <tr><td>× <i>a</i> t.o.v. de x-as</td><td><i>a</i> · <i>f</i>(<i>x</i>)</td><td>(<i>p</i>, <i>a</i> · <i>q</i>)</td></tr>
+    </table>
+    <p>Bij twee of meer transformaties: werk ze <b>één voor één</b> af in de gegeven volgorde, en zet haakjes zodra je vermenigvuldigt.</p>
+  </div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>↔️ 3.4 Grafieken verschuiven en vermenigvuldigen – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+  <div class="tip"><b>💡 Stappenplan</b>Schrijf de startformule op → voer de transformaties <b>één voor één</b> uit in de gegeven volgorde (links/rechts: vervang <i>x</i>; vermenigvuldigen: haakjes om de hele formule; omhoog/omlaag: achter de formule) → werk de haakjes uit → controleer met een top, randpunt of asymptoot.</div>
+<div class="card example" data-id="p34-ex1">
+    <h3>Voorbeeld 1 – Verschuiven: omlaag en naar links <span class="small">(3.4, voorbeeld bij de theorie)</span></h3>
+    <p>De grafiek van <i>f</i>(<i>x</i>) = <i>x</i>² wordt (a) 4 eenheden omlaag verschoven en (b) 4 eenheden naar links verschoven. Geef in beide gevallen het functievoorschrift van de beeldgrafiek.</p>
+    <div class="step"><span class="lbl">Gegeven</span><i>f</i>(<i>x</i>) = <i>x</i>²; top (0, 0)</div>
+    <div class="step"><span class="lbl">Formule</span><i>d</i> omhoog: <i>f</i>(<i>x</i>) + <i>d</i>; <i>c</i> naar rechts: <i>f</i>(<i>x</i> − <i>c</i>)</div>
+    <div class="step"><span class="lbl">a Invullen</span>4 omlaag betekent <i>d</i> = −4: <i>g</i>(<i>x</i>) = <i>x</i>² − 4</div>
+    <div class="step"><span class="lbl">b Invullen</span>4 naar links betekent <i>c</i> = −4: <i>h</i>(<i>x</i>) = <i>f</i>(<i>x</i> − −4) = <i>f</i>(<i>x</i> + 4) = (<i>x</i> + 4)²</div>
+    <div class="step"><span class="lbl">Antwoord</span><b><i>g</i>(<i>x</i>) = <i>x</i>² − 4</b> en <b><i>h</i>(<i>x</i>) = (<i>x</i> + 4)²</b></div>
+    <div class="step"><span class="lbl">Controle</span>Top van <i>g</i>: (0, −4), 4 lager ✓. Top van <i>h</i>: (<i>x</i> + 4)² = 0 bij <i>x</i> = −4, dus (−4, 0), 4 naar links ✓.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p34-ex2">
+    <h3>Voorbeeld 2 – Verschuiven bij een formule met meer x'en <span class="small">(3.4, in de stijl van opdracht 26)</span></h3>
+    <p>Gegeven is <i>f</i>(<i>x</i>) = 2<i>x</i>² + 3<i>x</i>. De grafiek van <i>f</i> wordt 2 naar rechts verschoven. Geef het functievoorschrift van de beeldgrafiek in de vorm <i>ax</i>² + <i>bx</i> + <i>c</i>.</p>
+    <div class="step"><span class="lbl">Gegeven</span><i>f</i>(<i>x</i>) = 2<i>x</i>² + 3<i>x</i>; 2 naar rechts</div>
+    <div class="step"><span class="lbl">Redenering</span>2 naar rechts: vervang <b>elke</b> <i>x</i> door (<i>x</i> − 2).</div>
+    <div class="step"><span class="lbl">Invullen</span><i>g</i>(<i>x</i>) = 2(<i>x</i> − 2)² + 3(<i>x</i> − 2)</div>
+    <div class="step"><span class="lbl">Uitwerken</span>= 2(<i>x</i>² − 4<i>x</i> + 4) + 3<i>x</i> − 6 = 2<i>x</i>² − 8<i>x</i> + 8 + 3<i>x</i> − 6</div>
+    <div class="step"><span class="lbl">Antwoord</span><b><i>g</i>(<i>x</i>) = 2<i>x</i>² − 5<i>x</i> + 2</b></div>
+    <div class="step"><span class="lbl">Controle</span><i>f</i>(0) = 0, dus <i>g</i> moet bij <i>x</i> = 2 de waarde 0 hebben: 2 · 4 − 10 + 2 = 0 ✓</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p34-ex3">
+    <h3>Voorbeeld 3 – Vermenigvuldigen ten opzichte van de x-as <span class="small">(3.4, voorbeeld bij de theorie)</span></h3>
+    <p>De grafiek van <i>g</i> ontstaat door de grafiek van <i>f</i>(<i>x</i>) = <i>x</i>² − 3<i>x</i> te vermenigvuldigen met 1½ ten opzichte van de x-as. Geef het functievoorschrift van de beeldgrafiek.</p>
+    <div class="step"><span class="lbl">Gegeven</span><i>f</i>(<i>x</i>) = <i>x</i>² − 3<i>x</i>; factor <i>a</i> = 1½</div>
+    <div class="step"><span class="lbl">Formule</span><i>g</i>(<i>x</i>) = <i>a</i> · <i>f</i>(<i>x</i>)</div>
+    <div class="step"><span class="lbl">Invullen</span><i>g</i>(<i>x</i>) = 1½(<i>x</i>² − 3<i>x</i>)</div>
+    <div class="step"><span class="lbl">Antwoord</span><b><i>g</i>(<i>x</i>) = 1½(<i>x</i>² − 3<i>x</i>)</b> of <b><i>g</i>(<i>x</i>) = 1½<i>x</i>² − 4½<i>x</i></b></div>
+    <div class="step"><span class="lbl">Controle</span>De nulpunten van <i>f</i> zijn 0 en 3; die van <i>g</i> ook: 1½<i>x</i>(<i>x</i> − 3) = 0. Punten op de x-as blijven liggen ✓</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p34-ex4">
+    <h3>Voorbeeld 4 – Volgorde: eerst × −½, dan 2 omhoog (en andersom) <span class="small">(3.4, voorbeeld + opdracht 30)</span></h3>
+    <p>De grafiek van <i>f</i>(<i>x</i>) = <i>x</i>² − 4<i>x</i> wordt eerst ten opzichte van de x-as vermenigvuldigd met −½ en daarna 2 omhoog verschoven. (a) Geef het functievoorschrift <i>g</i>(<i>x</i>). (b) Geef het functievoorschrift <i>h</i>(<i>x</i>) als de transformaties in omgekeerde volgorde worden toegepast.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:260px"><img src="img/p34-fig07-grafiek-volgorde.jpg" alt="Blauw f met top (2, −4), groen na keer −½ met top (2, 2), rood g na 2 omhoog met top (2, 4)." loading="lazy"><figcaption>Blauw <i>f</i>, groen: eerst keer −½, rood <i>g</i>: dan 2 omhoog.</figcaption></figure></div>
+    <div class="step"><span class="lbl">Gegeven</span><i>f</i>(<i>x</i>) = <i>x</i>² − 4<i>x</i>; top (2, −4)</div>
+    <div class="step"><span class="lbl">a Invullen</span>× −½: −½(<i>x</i>² − 4<i>x</i>) = −½<i>x</i>² + 2<i>x</i>. Dan 2 omhoog: <i>g</i>(<i>x</i>) = −½<i>x</i>² + 2<i>x</i> + 2</div>
+    <div class="step"><span class="lbl">b Invullen</span>2 omhoog: <i>x</i>² − 4<i>x</i> + 2. Dan × −½: <i>h</i>(<i>x</i>) = −½(<i>x</i>² − 4<i>x</i> + 2) = −½<i>x</i>² + 2<i>x</i> − 1</div>
+    <div class="step"><span class="lbl">Antwoord</span><b><i>g</i>(<i>x</i>) = −½<i>x</i>² + 2<i>x</i> + 2</b> en <b><i>h</i>(<i>x</i>) = −½<i>x</i>² + 2<i>x</i> − 1</b>: de volgorde maakt uit!</div>
+    <div class="step"><span class="lbl">Controle</span>Volg de top (2, −4). Bij <i>g</i>: −½ · −4 = 2, + 2 → (2, 4) ✓ (rode grafiek). Bij <i>h</i>: −4 + 2 = −2, · −½ → (2, 1); en <i>h</i>(2) = −2 + 4 − 1 = 1 ✓</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p34-ex5">
+    <h3>Voorbeeld 5 – Twee transformaties op 2 + 3x⁴ <span class="small">(Samenvatting leerdoelen, voorbeeld + E11)</span></h3>
+    <p>De grafiek van de functie <i>f</i>(<i>x</i>) = 2 + 3<i>x</i><sup>4</sup> wordt met 2 vermenigvuldigd ten opzichte van de x-as en daarna 5 omhoog verschoven. Stel het functievoorschrift van de beeldgrafiek op. Doe daarna hetzelfde in omgekeerde volgorde.</p>
+    <div class="step"><span class="lbl">Gegeven</span><i>f</i>(<i>x</i>) = 2 + 3<i>x</i><sup>4</sup>; × 2, dan 5 omhoog</div>
+    <div class="step"><span class="lbl">Invullen</span>× 2: <i>g</i>(<i>x</i>) = 2 · <i>f</i>(<i>x</i>) = 2(2 + 3<i>x</i><sup>4</sup>) = 4 + 6<i>x</i><sup>4</sup><br>5 omhoog: <i>h</i>(<i>x</i>) = <i>g</i>(<i>x</i>) + 5 = 9 + 6<i>x</i><sup>4</sup></div>
+    <div class="step"><span class="lbl">Omgekeerd</span>5 omhoog: 2 + 3<i>x</i><sup>4</sup> + 5 = 7 + 3<i>x</i><sup>4</sup><br>× 2: 2(7 + 3<i>x</i><sup>4</sup>) = 14 + 6<i>x</i><sup>4</sup></div>
+    <div class="step"><span class="lbl">Antwoord</span><b><i>h</i>(<i>x</i>) = 9 + 6<i>x</i><sup>4</sup></b>; in omgekeerde volgorde <b>14 + 6<i>x</i><sup>4</sup></b></div>
+    <div class="step"><span class="lbl">Controle</span>Laagste punt van <i>f</i>: (0, 2). Eerst ×2 dan +5: 2 · 2 + 5 = 9 ✓. Eerst +5 dan ×2: (2 + 5) · 2 = 14 ✓</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p34-ex6">
+    <h3>Voorbeeld 6 – Transformaties terugzoeken <span class="small">(3.4, in de stijl van opdracht 29 en 32)</span></h3>
+    <p>(a) Hoe ontstaat de grafiek van <i>g</i>(<i>x</i>) = 4 − 2 · 3<sup><i>x</i></sup> uit die van <i>f</i>(<i>x</i>) = 3<sup><i>x</i></sup>? (b) Toon aan dat <i>k</i>(<i>x</i>) = 3<i>x</i>² − 12<i>x</i> + 7 te schrijven is als 3(<i>x</i> − 2)² − 5 en geef de transformaties die de grafiek van <i>y</i> = <i>x</i>² overvoeren in die van <i>k</i>.</p>
+    <div class="step"><span class="lbl">a Redenering</span><i>g</i>(<i>x</i>) = −2 · 3<sup><i>x</i></sup> + 4. De factor −2 staat alleen voor 3<sup><i>x</i></sup>, de 4 niet: dus eerst vermenigvuldigen, dan verschuiven.</div>
+    <div class="step"><span class="lbl">a Antwoord</span>Eerst <b>× −2 ten opzichte van de x-as</b> (geeft −2 · 3<sup><i>x</i></sup>), dan <b>4 omhoog</b>.</div>
+    <div class="step"><span class="lbl">a Controle</span>Asymptoot van <i>f</i>: <i>y</i> = 0 → × −2: <i>y</i> = 0 → 4 omhoog: <i>y</i> = 4. En <i>g</i>(<i>x</i>) nadert 4 voor <i>x</i> → −∞ ✓. (Omgekeerde volgorde geeft −2(3<sup><i>x</i></sup> + 4) met asymptoot <i>y</i> = −8: fout.)</div>
+    <div class="step"><span class="lbl">b Invullen</span>3(<i>x</i> − 2)² − 5 = 3(<i>x</i>² − 4<i>x</i> + 4) − 5 = 3<i>x</i>² − 12<i>x</i> + 12 − 5 = 3<i>x</i>² − 12<i>x</i> + 7 ✓</div>
+    <div class="step"><span class="lbl">b Antwoord</span><b>2 naar rechts</b> (geeft (<i>x</i> − 2)²), <b>× 3 ten opzichte van de x-as</b>, dan <b>5 omlaag</b>. De verschuiving naar rechts mag op elk moment; de × 3 moet vóór de 5 omlaag.</div>
+    <div class="step"><span class="lbl">Controle</span>Top van <i>x</i>²: (0, 0) → (2, 0) → (2, 0) → (2, −5). En <i>k</i>(2) = 12 − 24 + 7 = −5 ✓</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=34a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Grafieken verschuiven en vermenigvuldigen. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="34a"></div></a>
+  <a class="testcard B" href="toets.html?t=34b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="34b"></div></a></div>
+  <div class="nextbar"><a href="p33.html">◀ 3.3 Soorten functies</a> <a href="p35.html">3.5 Vergelijkingen oplossen ▶</a></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p34.js"></script>
+</body>
+</html>

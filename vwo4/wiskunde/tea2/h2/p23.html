@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.3 Machtsfuncties – H2 Machtsfuncties</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="23">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H2 <span>Machtsfuncties</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H2</a> › 2.3 Machtsfuncties</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H2</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=23a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=23b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto;display:block}.lab input[type=checkbox]{width:auto;margin-right:6px}</style>
+  <h1>📈 2.3 Machtsfuncties</h1>
+  <p class="small">Leerdoel: je weet wat een <b>machtsfunctie</b> is en hoe de <b>grafiek</b> van een machtsfunctie eruitziet: positieve, negatieve en gebroken exponenten, symmetrie, asymptoten en wortelfuncties.</p>
+
+  <h2>Opwarmer: welke grafiek hoort bij welke functie?</h2>
+  <div class="two">
+    <div class="card">
+      <p>Gegeven zijn de grafieken van de functies <b>f(x) = x<sup>−1</sup></b> en <b>g(x) = x<sup>½</sup></b>. Onderzoek welke grafiek bij welke functie hoort.</p>
+      <p>Handige truc: <b>vul een paar makkelijke getallen in</b>. g(4) = 4<sup>½</sup> = √4 = 2 en g(9) = 3: die grafiek stijgt langzaam. f(1) = 1, f(10) = 1/10 = 0,1: die grafiek daalt naar de x-as.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:420px"><img src="img/p23-fig01-intro-x-1-x-half.jpg" alt="Opwarmer – Twee grafieken voor x van 0 tot 13. Grafiek A stijgt langzaam tot ongeveer 3,6. Grafiek B begint hoog bij de y-as, daalt snel en blijft daarna net boven de x-as." loading="lazy"><figcaption>Opwarmer – Twee grafieken voor x van 0 tot 13. Grafiek A stijgt langzaam tot ongeveer 3,6. Grafiek B begint hoog bij de y-as, daalt snel en blijft daarna net boven de x-as.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p23-q1" data-ans="2"><div class="q">Welke grafiek hoort bij g(x) = x<sup>½</sup>?</div>
+    <div class="opts"><button>Grafiek B</button><button>Geen van beide</button><button>Grafiek A</button></div>
+    <div class="fb" data-ok="Klopt: x^½ = √x, dus g(4) = 2 en g(9) = 3. Dat is de langzaam stijgende grafiek A. f(x) = x^−1 = 1/x is grafiek B." data-no="Schrijf x^½ als wortel en bereken g(4) en g(9). Stijgt of daalt de grafiek?"></div></div>
+
+  <h2>Machtsfuncties met een positieve gehele exponent</h2>
+  <div class="card">
+    <div class="formula">Functies van de vorm f(x) = x<sup>a</sup> heten <b>machtsfuncties</b>.</div>
+    <p>Vaak staat er nog een getal voor: f(x) = c · x<sup>a</sup>. In opgave 21 zie je de grafieken van f(x) = 2x<sup>3</sup>, g(x) = 0,1x<sup>4</sup>, h(x) = −x<sup>5</sup> en i(x) = x<sup>6</sup>.</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:640px"><img src="img/p23-fig02-vier-machten.jpg" alt="Opgave 21 – Vier grafieken: 1 een brede U-vorm die rond O heel vlak is; 2 een kromme die van linksboven naar rechtsonder door O daalt; 3 een kromme die van linksonder naar rechtsboven door O stijgt; 4 een smalle U-vorm met een vlakke bodem rond O." loading="lazy"><figcaption>Opgave 21 – ❶ brede U-vorm, rond O heel vlak · ❷ daalt van linksboven naar rechtsonder door O · ❸ stijgt van linksonder naar rechtsboven door O · ❹ smalle U-vorm met een vlakke bodem. Welke formule hoort bij welke grafiek?</figcaption></figure></div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p23-f1"><div class="flip-in"><div class="flip-f"><div class="big">∪</div><b>Even exponent (2, 4, 6, …)</b></div><div class="flip-b">U-vorm (zoals een dalparabool). (−x)<sup>4</sup> = x<sup>4</sup>, dus f(−x) = f(x): de grafiek is <b>lijnsymmetrisch</b> in de y-as.</div></div></div>
+    <div class="flip" data-id="p23-f2"><div class="flip-in"><div class="flip-f"><div class="big">∫</div><b>Oneven exponent (1, 3, 5, …)</b></div><div class="flip-b">S-vorm door O. (−x)<sup>3</sup> = −x<sup>3</sup>, dus f(−x) = −f(x): de grafiek is <b>puntsymmetrisch</b> in de oorsprong O.</div></div></div>
+    <div class="flip" data-id="p23-f3"><div class="flip-in"><div class="flip-f"><div class="big">➖</div><b>Een minteken ervoor: −x<sup>5</sup></b></div><div class="flip-b">Alle y-waarden wisselen van teken: de grafiek wordt <b>gespiegeld in de x-as</b>. −x<sup>5</sup> daalt dus in plaats van te stijgen (grafiek ❷).</div></div></div>
+    <div class="flip" data-id="p23-f4"><div class="flip-in"><div class="flip-f"><div class="big">↔️</div><b>0,1x<sup>4</sup> of x<sup>6</sup>: breed of smal?</b></div><div class="flip-b">Reken één punt uit: g(2) = 0,1 · 16 = 1,6 (nog laag → <b>brede</b> U ❶) en i(2) = 64 (schiet omhoog → <b>smalle</b> U ❹).</div></div></div>
+  </div>
+  <div class="tip"><b>💡 Tip</b>Bij twijfel: bereken <b>f(1)</b>, <b>f(2)</b> en <b>f(−1)</b>. Met een paar punten weet je meestal meteen welke grafiek het is.</div>
+  <div class="quiz" data-id="p23-q2" data-ans="1"><div class="q">Welke grafiek is <b>puntsymmetrisch</b> in de oorsprong?</div>
+    <div class="opts"><button>y = 0,1x<sup>4</sup></button><button>y = −x<sup>5</sup></button><button>y = x<sup>6</sup></button><button>y = −2x<sup>2</sup></button></div>
+    <div class="fb" data-ok="Goed: exponent 5 is oneven, dus puntsymmetrisch in O. Het minteken verandert daar niets aan." data-no="Kijk alleen naar de exponent: even → lijnsymmetrisch in de y-as, oneven → puntsymmetrisch in O."></div></div>
+
+  <h2>Negatieve exponenten: gebroken functies</h2>
+  <div class="two">
+    <div class="card">
+      <div class="formula">f(x) = x<sup>−n</sup> = 1/x<sup>n</sup> &nbsp; (n positief geheel)</div>
+      <p>Deze machtsfuncties zijn voorbeelden van <b>gebroken functies</b>: functies met een breuk.</p>
+      <p>De grafiek van f(x) = x<sup>−n</sup> heeft de <b>x-as als horizontale asymptoot</b> en de <b>y-as als verticale asymptoot</b>.</p>
+      <table>
+        <tr><th>Voorbeeld</th><th>zonder negatieve exponent</th></tr>
+        <tr><td>f(x) = x<sup>−3</sup></td><td>f(x) = 1/x<sup>3</sup></td></tr>
+        <tr><td>g(x) = x<sup>−4</sup></td><td>g(x) = 1/x<sup>4</sup></td></tr>
+      </table>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:320px"><img src="img/p23-fig03-x-1-x-2.jpg" alt="Opgave 22 – Grafiek A (blauw) ligt aan beide kanten van de y-as boven de x-as. Grafiek B (rood) ligt rechts boven en links onder de x-as. Beide komen steeds dichter bij de assen." loading="lazy"><figcaption>Opgave 22 – f(x) = x<sup>−1</sup> en g(x) = x<sup>−2</sup>. Grafiek A (blauw) ligt aan beide kanten van de y-as boven de x-as; grafiek B (rood) ligt rechts boven en links onder de x-as. Beide komen steeds dichter bij de assen.</figcaption></figure></div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p23-f5"><div class="flip-in"><div class="flip-f"><div class="big">| ―</div><b>Waarom is de y-as een asymptoot?</b></div><div class="flip-b">x = 0 mag je niet invullen: <b>delen door 0 kan niet</b>. Vlak bij x = 0 wordt 1/x<sup>n</sup> heel groot (of heel negatief). Verticale asymptoot: <b>x = 0</b>.</div></div></div>
+    <div class="flip" data-id="p23-f6"><div class="flip-in"><div class="flip-f"><div class="big">― 0</div><b>Waarom is de x-as een asymptoot?</b></div><div class="flip-b">Voor grote x wordt 1/x<sup>n</sup> bijna 0, maar nooit precies 0. Horizontale asymptoot: <b>y = 0</b>.</div></div></div>
+    <div class="flip" data-id="p23-f7"><div class="flip-in"><div class="flip-f"><div class="big">⬆️⬆️</div><b>x<sup>−4</sup>: even negatieve exponent</b></div><div class="flip-b">x<sup>4</sup> is altijd positief, dus 1/x<sup>4</sup> ook: <b>beide takken boven de x-as</b>, lijnsymmetrisch in de y-as.</div></div></div>
+    <div class="flip" data-id="p23-f8"><div class="flip-in"><div class="flip-f"><div class="big">↗️↙️</div><b>x<sup>−3</sup>: oneven negatieve exponent</b></div><div class="flip-b">f(−1) = 1/(−1)<sup>3</sup> = −1: de linkertak ligt <b>onder de x-as</b>. Puntsymmetrisch in O.</div></div></div>
+  </div>
+  <div class="figrow"><figure class="bookfig" style="max-width:560px"><img src="img/p23-fig04-x-3-x-4.jpg" alt="Opgave 23 – Grafiek A: twee takken boven de x-as die naast de y-as omhoog schieten. Grafiek B: een tak boven de x-as voor x groter dan 0 en een tak onder de x-as voor x kleiner dan 0." loading="lazy"><figcaption>Opgave 23 – f(x) = x<sup>−3</sup> en g(x) = x<sup>−4</sup>. Grafiek A: twee takken boven de x-as, naast de y-as omhoog. Grafiek B: rechts boven en links onder de x-as. A hoort bij g, B bij f.</figcaption></figure></div>
+  <div class="trap"><b>⚠️ Valkuil</b>x<sup>−2</sup> is <b>niet negatief</b>! Het minteken in de exponent betekent "1 gedeeld door": x<sup>−2</sup> = 1/x<sup>2</sup> &gt; 0. En let op: 7x<sup>−3</sup> = 7/x<sup>3</sup>, <b>niet</b> 1/(7x<sup>3</sup>). Het minteken hoort alleen bij de x.</div>
+  <div class="quiz" data-id="p23-q3" data-ans="0"><div class="q">Is de grafiek van h(x) = x<sup>−12</sup> lijnsymmetrisch of puntsymmetrisch?</div>
+    <div class="opts"><button>Lijnsymmetrisch in de y-as</button><button>Puntsymmetrisch in O</button><button>Geen van beide, want de exponent is negatief</button></div>
+    <div class="fb" data-ok="Goed: 12 is even, dus x^12 > 0 en h(−x) = h(x). De grafiek lijkt op grafiek A van opgave 23." data-no="Het minteken maakt voor de symmetrie niet uit. Is 12 even of oneven?"></div></div>
+  <h2>Gebroken exponenten: wortelfuncties</h2>
+  <div class="two">
+    <div class="card">
+      <div class="formula">f(x) = x<sup>1/n</sup> = <sup>n</sup>√x &nbsp; (x ≥ 0, n positief geheel)</div>
+      <p>Machtsfuncties van deze vorm heten daarom ook <b>wortelfuncties</b>. Meer algemeen geldt (zie 2.2):</p>
+      <div class="formula">x<sup>m/n</sup> = <sup>n</sup>√(x<sup>m</sup>)</div>
+      <table>
+        <tr><th>Voorbeeld (x ≥ 0)</th><th>als wortel</th></tr>
+        <tr><td>f(x) = x<sup>¼</sup></td><td>f(x) = <sup>4</sup>√x</td></tr>
+        <tr><td>g(x) = x<sup>⅔</sup></td><td>g(x) = <sup>3</sup>√(x<sup>2</sup>)</td></tr>
+        <tr><td>x<sup>½</sup> en x<sup>⅓</sup></td><td>√x en ∛x</td></tr>
+      </table>
+      <p class="small">Afspraak in het boek: een macht met een <b>gebroken exponent</b> bestaat alleen voor <b>x ≥ 0</b>. De grafiek begint dus in O en heeft geen symmetrie.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:360px"><img src="img/p23-fig05-wortel-2-3.jpg" alt="Opgave 24 – Grafieken A (blauw) en B (rood) voor x van 0 tot 5. Ze snijden elkaar in (1, 1); rechts daarvan ligt B boven A." loading="lazy"><figcaption>Opgave 24 – f(x) = x<sup>½</sup> en g(x) = x<sup>⅓</sup>. Ze snijden elkaar in (1, 1). Rechts daarvan ligt B boven A: f(4) = 2 en g(4) ≈ 1,59, dus B hoort bij f.</figcaption></figure></div>
+  </div>
+  <div class="trap"><b>⚠️ Valkuil</b>Boven en onder niet omdraaien: in x<sup>m/n</sup> is de <b>noemer n de wortel</b> en de <b>teller m de macht</b>. x<sup>2/3</sup> = ∛(x²), niet √(x³).</div>
+  <div class="grid">
+    <div class="flip" data-id="p23-f9"><div class="flip-in"><div class="flip-f"><div class="big">📍📍</div><b>Welke twee punten liggen op elke grafiek y = x<sup>a</sup> met a &gt; 0?</b></div><div class="flip-b"><b>(0, 0)</b> en <b>(1, 1)</b>: 0 tot een positieve macht is 0 en 1 tot elke macht is 1.</div></div></div>
+    <div class="flip" data-id="p23-f10"><div class="flip-in"><div class="flip-f"><div class="big">🏁</div><b>Wie ligt het hoogst voor x &gt; 1?</b></div><div class="flip-b">Hoe <b>groter de exponent</b>, hoe <b>hoger</b> de grafiek. Tussen 0 en 1 is het <b>andersom</b>: daar ligt x<sup>⅓</sup> boven x<sup>½</sup>.</div></div></div>
+    <div class="flip" data-id="p23-f11"><div class="flip-in"><div class="flip-f"><div class="big">0,57</div><b>Kan de exponent een decimaal getal zijn?</b></div><div class="flip-b">Ja: 3<sup>0,57</sup> = 3<sup>57/100</sup> = <sup>100</sup>√(3<sup>57</sup>). Met de GR: 3^0.57 ≈ 1,87.</div></div></div>
+  </div>
+  <div class="two">
+    <div class="figrow"><figure class="bookfig" style="max-width:320px"><img src="img/p23-fig06-vier-wortels.jpg" alt="Opgave 25 – Vier krommen A, B, C en D voor x van 0 tot 8, allemaal door O en door een gemeenschappelijk punt bij (1, 1). D stijgt het steilst, dan C, dan B; A blijft het laagst." loading="lazy"><figcaption>Opgave 25 – f(x) = x<sup>3/2</sup>, g(x) = x<sup>2/3</sup>, h(x) = x<sup>1/4</sup> en k(x) = x<sup>1/3</sup>. Allemaal door O en (1, 1). Voor x &gt; 1: grootste exponent het hoogst, dus D = f, C = g, B = k, A = h.</figcaption></figure></div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p23-fig07-x057-x168.jpg" alt="Opgave 27 – Grafiek A stijgt steil tot ongeveer 6 bij x = 3; grafiek B stijgt langzaam. Ze snijden elkaar in (1, 1)." loading="lazy"><figcaption>Opgave 27 – f(x) = x<sup>0,57</sup> en g(x) = x<sup>1,68</sup>. g(3) ≈ 6,33 past bij de steile grafiek A; f(3) ≈ 1,87 bij B.</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p23-q4" data-ans="3"><div class="q">Welke grafiek ligt voor <b>0 &lt; x &lt; 1</b> het hoogst?</div>
+    <div class="opts"><button>y = x<sup>3/2</sup></button><button>y = x<sup>2/3</sup></button><button>y = x<sup>1/3</sup></button><button>y = x<sup>1/4</sup></button></div>
+    <div class="fb" data-ok="Goed: tussen 0 en 1 is het andersom, de kleinste exponent ligt het hoogst. Check: 0,5^(1/4) ≈ 0,84 en 0,5^(3/2) ≈ 0,35." data-no="Vul x = 0,5 in bij elke functie. Voor x tussen 0 en 1 geldt de regel 'grotere exponent = hoger' juist niet."></div></div>
+
+  <div class="lab"><h4>🔬 Machtsfunctie-lab: y = a · x<sup>n</sup></h4>
+    <svg id="p23svg" viewBox="0 0 420 320"></svg>
+    <label>a = <b id="p23ao"></b> <input type="range" id="p23a" min="-30" max="30" step="1" value="10"></label>
+    <label>exponent n = <b id="p23no"></b> <input type="range" id="p23n" min="0" max="13" step="1" value="10"></label>
+    <label><input type="checkbox" id="p23cmp">vergelijk met y = x<sup>m</sup> (groen), m = <b id="p23mo"></b> <input type="range" id="p23m" min="0" max="13" step="1" value="6"></label>
+    <div class="readout" id="p23out"></div>
+    <p class="small">Opdrachten: ① Schuif n langs 2, 3, 4, 5. Wanneer is de grafiek lijnsymmetrisch, wanneer puntsymmetrisch? ② Kies n = −2 en n = −3: waar liggen de takken en waar zijn de asymptoten (roze)? ③ Maak a negatief: wat gebeurt er? ④ Vergelijk n = 1/2 met m = 1/3: waar snijden ze en wie ligt rechts van x = 1 hoger?</p>
+  </div>
+
+  <h2>Een exponent splitsen: x<sup>2½</sup> = x² · √x</h2>
+  <div class="card">
+    <p>De functie f(x) = x<sup>1½</sup> kun je schrijven als f(x) = x√x. Dat werkt met de rekenregel <b>g<sup>a+b</sup> = g<sup>a</sup> · g<sup>b</sup></b>: splits de exponent in een geheel deel en een breuk.</p>
+    <div class="formula">x<sup>4⅔</sup> = x<sup>4 + ⅔</sup> = x<sup>4</sup> · x<sup>⅔</sup> = x<sup>4</sup> · ∛(x<sup>2</sup>)</div>
+    <p>Andersom (opgave O26): f(x) = x<sup>2</sup> · <sup>5</sup>√(x<sup>3</sup>) = x<sup>2</sup> · x<sup>3/5</sup> = x<sup>2 3/5</sup>. Hier gebruik je g<sup>a</sup> · g<sup>b</sup> = g<sup>a+b</sup>.</p>
+    <div class="grid">
+      <div class="flip" data-id="p23-f12"><div class="flip-in"><div class="flip-f"><div class="big">x<sup>3⅕</sup></div><b>Schrijf als x<sup>a</sup> · <sup>n</sup>√(x<sup>m</sup>)</b></div><div class="flip-b">x<sup>3</sup> · <sup>5</sup>√x</div></div></div>
+      <div class="flip" data-id="p23-f13"><div class="flip-in"><div class="flip-f"><div class="big">x<sup>3⅖</sup></div><b>Schrijf als x<sup>a</sup> · <sup>n</sup>√(x<sup>m</sup>)</b></div><div class="flip-b">x<sup>3</sup> · <sup>5</sup>√(x<sup>2</sup>)</div></div></div>
+      <div class="flip" data-id="p23-f14"><div class="flip-in"><div class="flip-f"><div class="big">x<sup>2 4/7</sup></div><b>Schrijf als x<sup>a</sup> · <sup>n</sup>√(x<sup>m</sup>)</b></div><div class="flip-b">x<sup>2</sup> · <sup>7</sup>√(x<sup>4</sup>)</div></div></div>
+    </div>
+    <div class="quiz" data-id="p23-q5" data-ans="2"><div class="q">Schrijf g(x) = x<sup>1⅔</sup> in de vorm x<sup>a</sup> · <sup>n</sup>√(x<sup>m</sup>).</div>
+      <div class="opts"><button>x · √(x<sup>3</sup>)</button><button>x<sup>2</sup> · ∛x</button><button>x · ∛(x<sup>2</sup>)</button><button>∛(x<sup>5</sup>) · x</button></div>
+      <div class="fb" data-ok="Goed: x^(1⅔) = x^1 · x^(2/3) = x · ∛(x²)." data-no="Splits 1⅔ in 1 + ⅔. Bij x^(2/3) is 3 de wortel en 2 de macht."></div></div>
+  </div>
+
+  <h2>Machtsfuncties in de praktijk: y = c · x<sup>a</sup></h2>
+  <div class="two">
+    <div class="card">
+      <h3>🌲 Boomhoogte (opgave 28)</h3>
+      <p>Voor de diameter d van een boomstam en de hoogte h (beide in meters) geldt bij benadering <b>h = c · d<sup>0,65</sup></b>. De constante c hangt af van de boomsoort; voor een grove den is c = 44.</p>
+      <div class="trap"><b>⚠️ Valkuil</b>Lees de eenheden! d staat in <b>meters</b>, dus 36 cm vul je in als <b>0,36</b>.</div>
+      <h3>📍 Twee punten gegeven (U5)</h3>
+      <p>Gaat de grafiek van h(x) = c · x<sup>a</sup> door (1, 6), dan is c · 1<sup>a</sup> = c = 6. <b>Begin altijd met het punt met x = 1</b>: dat geeft c meteen. Met het tweede punt vind je daarna a.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p23-fig08-u6-snijpunt.jpg" alt="Opgave U6 – Grafiek g stijgt eerst snel en buigt dan af, met gemarkeerde punten (1, 20) en (4, 40). Grafiek f begint vlak en buigt omhoog, met een gemarkeerd punt (4, 16)." loading="lazy"><figcaption>Opgave U6 – f(x) = 0,5 · x<sup>a</sup> en g(x) = c · x<sup>b</sup>. Op g liggen (1, 20) en (4, 40), op f ligt (4, 16). Ze snijden elkaar rechts van x = 5. Ligt het snijpunt links of rechts van x = 8?</figcaption></figure></div>
+  </div>
+  <div class="quiz" data-id="p23-q6" data-ans="1"><div class="q">De grafiek van y = c · x<sup>a</sup> gaat door (1, 5). Wat weet je nu zeker?</div>
+    <div class="opts"><button>a = 5</button><button>c = 5</button><button>a = 1</button><button>c · a = 5</button></div>
+    <div class="fb" data-ok="Klopt: 1^a = 1 voor elke a, dus c · 1 = 5 en c = 5." data-no="Vul x = 1 in. Wat is 1 tot de macht a?"></div></div>
+
+  <h2>📋 Samenvatting</h2>
+  <div class="two">
+    <table>
+      <tr><th>f(x) = x<sup>a</sup> met…</th><th>grafiek</th><th>bestaat voor</th><th>asymptoten</th></tr>
+      <tr><td>a positief, even</td><td>U-vorm, lijnsymmetrisch in de y-as</td><td>alle x</td><td>geen</td></tr>
+      <tr><td>a positief, oneven</td><td>S-vorm, puntsymmetrisch in O</td><td>alle x</td><td>geen</td></tr>
+      <tr><td>a = −n (gebroken functie 1/x<sup>n</sup>)</td><td>twee takken; n even: lijn-, n oneven: puntsymmetrisch</td><td>x ≠ 0</td><td>x = 0 en y = 0</td></tr>
+      <tr><td>a = 1/n of m/n (wortelfunctie)</td><td>begint in O, door (1, 1)</td><td>x ≥ 0</td><td>geen</td></tr>
+    </table>
+    <div class="figrow"><figure class="bookfig" style="max-width:420px"><img src="img/p23-fig09-samenvatting.jpg" alt="Samenvatting – Links f(x) = x tot de macht −2 = 1/x²: twee takken boven de x-as, spiegelbeeld in de y-as. Rechts g(x) = derdemachtswortel van x voor x ≥ 0: begint in O en stijgt steeds langzamer; bij x = 8 is y = 2." loading="lazy"><figcaption>Samenvatting – Links f(x) = x<sup>−2</sup> = 1/x²: twee takken boven de x-as, spiegelbeeld in de y-as. Rechts g(x) = x<sup>⅓</sup> = ∛x (x ≥ 0): begint in O en stijgt steeds langzamer; g(8) = 2.</figcaption></figure></div>
+  </div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>📈 2.3 Machtsfuncties – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+<div class="card example" data-id="p23-ex1">
+    <h3>Voorbeeld 1 – Zonder negatieve of gebroken exponent <span class="small">(2.3, theorie + L5)</span></h3>
+    <p>Schrijf zonder negatieve of gebroken exponent: (a) f(x) = x<sup>−3</sup> (b) g(x) = x<sup>⅔</sup> (x ≥ 0) (c) h(x) = 5x<sup>−2</sup>. (d) Welke van de functies f(x) = 2x<sup>3</sup>, g(x) = 4x<sup>1/3</sup> en h(x) = 5x<sup>−2</sup> bestaat alleen voor x ≥ 0?</p>
+    <div class="step"><span class="lbl">Formule</span>x<sup>−n</sup> = 1/x<sup>n</sup> en x<sup>m/n</sup> = <sup>n</sup>√(x<sup>m</sup>)</div>
+    <div class="step"><span class="lbl">a</span>f(x) = x<sup>−3</sup> = <b>1/x<sup>3</sup></b></div>
+    <div class="step"><span class="lbl">b</span>g(x) = x<sup>2/3</sup>: noemer 3 is de wortel, teller 2 de macht → <b>∛(x<sup>2</sup>)</b></div>
+    <div class="step"><span class="lbl">c</span>Het minteken hoort alleen bij x: h(x) = 5 · x<sup>−2</sup> = 5 · 1/x<sup>2</sup> = <b>5/x<sup>2</sup></b> (dus niet 1/(5x<sup>2</sup>))</div>
+    <div class="step"><span class="lbl">d Redenering</span>Een macht met een gebroken exponent bestaat (volgens de afspraak) alleen voor x ≥ 0. Alleen g heeft een gebroken exponent.</div>
+    <div class="step"><span class="lbl">Antwoord</span>d: <b>g(x) = 4x<sup>1/3</sup> = 4∛x</b></div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p23-ex2">
+    <h3>Voorbeeld 2 – Grafieken van negatieve machten <span class="small">(2.3, opgave 23 en E9)</span></h3>
+    <p>Gegeven zijn de grafieken van f(x) = 6x<sup>−3</sup> en g(x) = 4x<sup>−2</sup>. (a) Bereken f(−1) en g(−1). (b) Welke lijnen zijn asymptoten van de grafiek van f? (c) Is de grafiek van f lijn- of puntsymmetrisch? En die van g?</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p23-fig10-e9.jpg" alt="E9 – Rechts van de y-as komen beide grafieken van hoog bij de y-as naar de x-as. Links ligt g (roze) boven de x-as en f (blauw) onder de x-as." loading="lazy"><figcaption>E9 – Rechts van de y-as dalen beide grafieken naar de x-as. Links ligt g (roze) boven en f (blauw) onder de x-as.</figcaption></figure></div>
+    <div class="step"><span class="lbl">a Invullen</span>f(−1) = 6 / (−1)<sup>3</sup> = 6 / −1 = <b>−6</b><br>g(−1) = 4 / (−1)<sup>2</sup> = 4 / 1 = <b>4</b></div>
+    <div class="step"><span class="lbl">Controle</span>In de figuur: bij x = −1 ligt de blauwe grafiek op y = −6 en de roze op y = 4. ✔</div>
+    <div class="step"><span class="lbl">b Redenering</span>x = 0 kun je niet invullen (delen door 0) → verticale asymptoot. Voor grote x wordt 6/x<sup>3</sup> bijna 0 → horizontale asymptoot.</div>
+    <div class="step"><span class="lbl">b Antwoord</span><b>x = 0</b> (de y-as) en <b>y = 0</b> (de x-as)</div>
+    <div class="step"><span class="lbl">c Antwoord</span>f: exponent −3 is oneven → <b>puntsymmetrisch in O</b> (f(−x) = −f(x)).<br>g: exponent −2 is even → <b>lijnsymmetrisch in de y-as</b> (g(−x) = g(x)).</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p23-ex3">
+    <h3>Voorbeeld 3 – Vier wortelfuncties ordenen <span class="small">(2.3, opgave 25)</span></h3>
+    <p>Gegeven zijn f(x) = x<sup>3/2</sup>, g(x) = x<sup>2/3</sup>, h(x) = x<sup>1/4</sup> en k(x) = x<sup>1/3</sup>. (a) Bereken f(4), g(4), h(4) en k(4) in twee decimalen. (b) Welke grafiek hoort bij welke functie? (c) Welke twee punten hebben de vier grafieken gemeenschappelijk?</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p23-fig06-vier-wortels.jpg" alt="Vier krommen A, B, C en D door O en (1, 1); D het steilst, A het laagst." loading="lazy"><figcaption>Vier krommen A, B, C en D door O en (1, 1); D het steilst, A het laagst.</figcaption></figure></div>
+    <div class="step"><span class="lbl">a Invullen</span>GR: f(4) = 4^(3/2) = <b>8,00</b>; g(4) = 4^(2/3) ≈ <b>2,52</b>; h(4) = 4^(1/4) ≈ <b>1,41</b>; k(4) = 4^(1/3) ≈ <b>1,59</b></div>
+    <div class="step"><span class="lbl">Tip</span>Haakjes om de breuk in de GR! 4^3/2 geeft 32, niet 8.</div>
+    <div class="step"><span class="lbl">b Redenering</span>Voor x &gt; 1: grotere exponent → hogere grafiek. 3/2 &gt; 2/3 &gt; 1/3 &gt; 1/4, en dat klopt met 8,00 &gt; 2,52 &gt; 1,59 &gt; 1,41.</div>
+    <div class="step"><span class="lbl">b Antwoord</span><b>D = f, C = g, B = k, A = h</b></div>
+    <div class="step"><span class="lbl">c Antwoord</span><b>(0, 0) en (1, 1)</b>: 0 tot een positieve macht is 0 en 1 tot elke macht is 1. Ook l(x) = x<sup>3/4</sup> gaat door deze punten.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p23-ex4">
+    <h3>Voorbeeld 4 – Exponent splitsen en samenvoegen <span class="small">(2.3, opgave 26 en O26)</span></h3>
+    <p>x ≥ 0. (a) Schrijf g(x) = x<sup>4⅔</sup> in de vorm x<sup>a</sup> · <sup>n</sup>√(x<sup>m</sup>). (b) Schrijf f(x) = x<sup>2</sup> · <sup>5</sup>√(x<sup>3</sup>) als één macht van x.</p>
+    <div class="step"><span class="lbl">Formule</span>g<sup>a+b</sup> = g<sup>a</sup> · g<sup>b</sup> en x<sup>m/n</sup> = <sup>n</sup>√(x<sup>m</sup>)</div>
+    <div class="step"><span class="lbl">a Stap 1</span>g(x) = x<sup>4 + ⅔</sup></div>
+    <div class="step"><span class="lbl">a Stap 2</span>g(x) = x<sup>4</sup> · x<sup>⅔</sup></div>
+    <div class="step"><span class="lbl">a Antwoord</span>g(x) = <b>x<sup>4</sup> · ∛(x<sup>2</sup>)</b></div>
+    <div class="step"><span class="lbl">b Invullen</span>f(x) = x<sup>2</sup> · x<sup>3/5</sup> = x<sup>2 + 3/5</sup></div>
+    <div class="step"><span class="lbl">b Antwoord</span>f(x) = <b>x<sup>2 3/5</sup></b> (= x<sup>2,6</sup>)</div>
+    <div class="step"><span class="lbl">Controle</span>GR met x = 2: 2² · <sup>5</sup>√(2³) ≈ 6,06 en 2^2.6 ≈ 6,06 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p23-ex5">
+    <h3>Voorbeeld 5 – Boomhoogte h = c · d<sup>0,65</sup> <span class="small">(2.3, opgave 28)</span></h3>
+    <p>Voor de diameter d en de hoogte h van een boom (beide in meters) geldt bij benadering h = c · d<sup>0,65</sup>. (a) Voor een grove den is c = 44. Bereken de hoogte van een grove den met een diameter van 36 cm. Rond af op één decimaal. (b) Bij een andere boomsoort hoort bij een hoogte van 18 m een diameter van 20 cm. Bereken c. Rond af op een geheel getal.</p>
+    <div class="step"><span class="lbl">Gegeven</span>a: c = 44, d = 36 cm = <b>0,36 m</b>; b: h = 18 m, d = 20 cm = <b>0,20 m</b></div>
+    <div class="step"><span class="lbl">a Invullen</span>h = 44 · 0,36<sup>0,65</sup> = 44 · 0,5148… ≈ 22,649</div>
+    <div class="step"><span class="lbl">a Antwoord</span>h ≈ <b>22,6 m</b></div>
+    <div class="step"><span class="lbl">b Invullen</span>18 = c · 0,20<sup>0,65</sup> → c = 18 / 0,20<sup>0,65</sup> = 18 / 0,3513… ≈ 51,2</div>
+    <div class="step"><span class="lbl">b Antwoord</span>c ≈ <b>51</b></div>
+    <div class="step"><span class="lbl">Controle</span>Vul je per ongeluk d = 36 in, dan krijg je h ≈ 452 m. Geen boom is zo hoog: eenheid vergeten!</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p23-ex6">
+    <h3>Voorbeeld 6 – Formules uit punten en een snijpunt <span class="small">(2.3, U5 en U6)</span></h3>
+    <p>(a) De grafiek van h(x) = c · x<sup>a</sup> gaat door (1, 6) en (4, 48). Bereken a en c. (b) Bij de grafieken in de figuur horen f(x) = 0,5 · x<sup>a</sup> door (4, 16) en g(x) = c · x<sup>b</sup> door (1, 20) en (4, 40). Ze snijden elkaar rechts van x = 5. Ligt het snijpunt links of rechts van de lijn x = 8?</p>
+    <div class="figrow"><figure class="bookfig" style="max-width:300px"><img src="img/p23-fig08-u6-snijpunt.jpg" alt="Grafiek g door (1, 20) en (4, 40); grafiek f door (4, 16)." loading="lazy"><figcaption>Grafiek g door (1, 20) en (4, 40); grafiek f door (4, 16).</figcaption></figure></div>
+    <div class="step"><span class="lbl">a Redenering</span>Eerst het punt met x = 1: c · 1<sup>a</sup> = 6 → <b>c = 6</b>.</div>
+    <div class="step"><span class="lbl">a Invullen</span>6 · 4<sup>a</sup> = 48 → 4<sup>a</sup> = 8 → (2<sup>2</sup>)<sup>a</sup> = 2<sup>3</sup> → 2a = 3 → <b>a = 1,5</b>. Dus h(x) = 6x<sup>1,5</sup>.</div>
+    <div class="step"><span class="lbl">b f</span>0,5 · 4<sup>a</sup> = 16 → 4<sup>a</sup> = 32 → 2<sup>2a</sup> = 2<sup>5</sup> → a = 2,5</div>
+    <div class="step"><span class="lbl">b g</span>(1, 20) → c = 20; 20 · 4<sup>b</sup> = 40 → 4<sup>b</sup> = 2 → b = 0,5</div>
+    <div class="step"><span class="lbl">b Invullen</span>0,5x<sup>2,5</sup> = 20x<sup>0,5</sup>; deel door 0,5x<sup>0,5</sup> (x &gt; 0): x<sup>2</sup> = 40 → x = √40 ≈ 6,32</div>
+    <div class="step"><span class="lbl">Antwoord</span>Het snijpunt ligt bij x ≈ 6,32: <b>links van de lijn x = 8</b>.</div>
+    <div class="step"><span class="lbl">Controle</span>Zonder oplossen: f(8) = 0,5 · 8<sup>2,5</sup> ≈ 90,5 en g(8) = 20√8 ≈ 56,6. Bij x = 8 ligt f al boven g, dus ze zijn daarvóór gesneden. ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=23a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Machtsfuncties. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="23a"></div></a>
+  <a class="testcard B" href="toets.html?t=23b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="23b"></div></a></div>
+  <div class="nextbar"><a href="p22.html">◀ 2.2 Gebroken exponenten</a> <a href="p24.html">2.4 Vergelijkingen oplossen ▶</a></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p23.js"></script>
+</body>
+</html>

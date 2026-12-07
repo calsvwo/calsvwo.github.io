@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.3 Soorten functies – H3 Functies en grafieken</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-par="33">
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html">📐 H3 <span>Functies en grafieken</span></a>
+    <span class="crumb"><a href="../../../../index.html">Home</a> › <a href="../../../index.html">VWO 4</a> › <a href="../../index.html">Wiskunde</a> › <a href="../index.html">TEA 2</a> › <a href="index.html">H3</a> › 3.3 Soorten functies</span>
+    <div class="xpbox"><span id="lvl"></span><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><b id="xpnum"></b><div class="badge-row" id="badges"></div><button class="btn" id="reset" title="Voortgang wissen">↺</button></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">🏠 H3</a>
+    <button data-go="uitleg">📖 Uitleg</button>
+    <button data-go="voorbeelden">🧮 Rekenvoorbeelden</button>
+    <a class="testA" href="toets.html?t=33a">🟢 Toets A</a>
+    <a class="testB" href="toets.html?t=33b">🔥 Toets B</a>
+  </nav>
+</header>
+<main>
+<section class="page" id="uitleg">
+<style>.lab svg{max-width:560px;margin:0 auto}.lab select{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:4px 8px;font-size:.9rem}</style>
+  <h1>🗂️ 3.3 Soorten functies</h1>
+  <p class="small">Leerdoelen: je kent de namen van een aantal soorten functies en herkent ze aan het functievoorschrift én aan de grafiek · je weet wat <b>veeltermfuncties</b> zijn en wat de <b>graad</b> van een veeltermfunctie is.</p>
+
+  <h2>Welke soort herken je aan de grafiek?</h2>
+  <div class="two">
+    <div class="figrow"><figure class="bookfig" style="max-width:380px"><img src="img/p33-fig01-welke-soort.jpg" alt="Figuur 1 – Zes grafieken in één assenstelsel: k een bergparabool, n een horizontale lijn, h een kromme die in een beginpunt start en steeds langzamer stijgt, g een kromme die steeds sneller stijgt en boven de x-as blijft, f een steile U-vorm met een platte bodem in O, m een stijgende rechte lijn." loading="lazy"><figcaption>Figuur 1 – Zes grafieken: k (bergparabool), n (horizontale lijn), h (start in een beginpunt en stijgt steeds langzamer), g (stijgt steeds sneller, blijft boven de x-as), f (steile U-vorm met platte bodem in O) en m (stijgende rechte lijn).</figcaption></figure></div>
+    <div class="card">
+      <p>Je kent al heel wat soorten functies. Vaak zie je de soort al aan de <b>vorm van de grafiek</b>:</p>
+      <table>
+        <tr><th>Grafiek</th><th>Vorm</th><th>Soort</th></tr>
+        <tr><td>n</td><td>horizontale lijn</td><td>constante functie</td></tr>
+        <tr><td>m</td><td>schuine rechte lijn</td><td>lineaire functie</td></tr>
+        <tr><td>k</td><td>parabool</td><td>kwadratische functie</td></tr>
+        <tr><td>f</td><td>steile U-vorm, plat bij O</td><td>machtsfunctie (zoals x<sup>4</sup>)</td></tr>
+        <tr><td>h</td><td>begint in een eindpunt, stijgt steeds langzamer</td><td>wortelfunctie</td></tr>
+        <tr><td>g</td><td>steeds sneller stijgend, nooit onder de x-as</td><td>exponentiële functie</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="quiz" data-id="p33-q1" data-ans="2"><div class="q">Een grafiek komt van links heel dicht bij de x-as, gaat door (0, 2) en schiet rechts steeds sneller omhoog. Welke soort functie is dit waarschijnlijk?</div>
+    <div class="opts"><button>wortelfunctie</button><button>kwadratische functie</button><button>exponentiële functie</button><button>lineaire functie</button></div>
+    <div class="fb" data-ok="Klopt: b · g^x met g &gt; 1 heeft de x-as als horizontale asymptoot en groeit steeds sneller." data-no="Een parabool komt links weer omhoog, een wortelgrafiek heeft een beginpunt. Welke grafiek nadert de x-as maar raakt hem nooit?"></div></div>
+
+  <h2>Overzicht: soorten functies</h2>
+  <div class="card">
+    <p>Tot nu toe heb je kennisgemaakt met deze soorten functies (theorie op blz. 110):</p>
+    <table>
+      <tr><th>Soort</th><th>Functievoorschrift</th><th>Grafiek</th><th>Waar staat de x?</th></tr>
+      <tr><td><b>constante functie</b></td><td>f(x) = a</td><td>horizontale lijn</td><td>nergens</td></tr>
+      <tr><td><b>lineaire functie</b></td><td>f(x) = ax + b (a ≠ 0); a = hellingsgetal of richtingscoëfficiënt, b = startgetal</td><td>rechte lijn</td><td>alleen x (macht 1)</td></tr>
+      <tr><td><b>kwadratische functie</b></td><td>f(x) = ax<sup>2</sup> + bx + c (a ≠ 0)</td><td>parabool</td><td>hoogste macht x<sup>2</sup></td></tr>
+      <tr><td><b>machtsfunctie</b></td><td>f(x) = x<sup>m</sup></td><td>hangt af van m</td><td>in het grondtal, met een vaste exponent</td></tr>
+      <tr><td><b>exponentiële functie</b></td><td>f(x) = b · g<sup>x</sup>; b = beginhoeveelheid, g = groeifactor</td><td>steeds sneller stijgend (g &gt; 1) of dalend (0 &lt; g &lt; 1)</td><td>in de <b>exponent</b></td></tr>
+      <tr><td><b>wortelfunctie</b></td><td>bijvoorbeeld f(x) = a + √(bx + c)</td><td>halve kromme met een beginpunt</td><td>onder het <b>wortelteken</b></td></tr>
+      <tr><td><b>gebroken functie</b></td><td>bijvoorbeeld f(x) = <sup>a</sup>⁄<sub>bx + c</sub></td><td>hyperbool</td><td>in de <b>noemer</b></td></tr>
+    </table>
+  </div>
+  <p>Klik op de kaarten en test jezelf: welke soort is het?</p>
+  <div class="grid">
+    <div class="flip" data-id="p33-f1"><div class="flip-in"><div class="flip-f"><div class="big">➖</div><b>q(x) = 12</b></div><div class="flip-b"><b>Constante functie</b>: er staat geen x in. De grafiek is een horizontale lijn. Let op: het boek noemt dit <b>geen</b> lineaire functie, want bij ax + b moet a ≠ 0.</div></div></div>
+    <div class="flip" data-id="p33-f2"><div class="flip-in"><div class="flip-f"><div class="big">📈</div><b>r(x) = 150 · 0,8<sup>x</sup></b></div><div class="flip-b"><b>Exponentiële functie</b>: de x staat in de exponent. Beginhoeveelheid 150, groeifactor 0,8 (dalend).</div></div></div>
+    <div class="flip" data-id="p33-f3"><div class="flip-in"><div class="flip-f"><div class="big">√</div><b>g(x) = 4 − √(12 − x)</b></div><div class="flip-b"><b>Wortelfunctie</b>: de x staat onder het wortelteken. Het domein is niet ℝ: 12 − x ≥ 0, dus x ≤ 12.</div></div></div>
+    <div class="flip" data-id="p33-f4"><div class="flip-in"><div class="flip-f"><div class="big">⛰️</div><b>s(x) = x(x − 2)</b></div><div class="flip-b"><b>Kwadratische functie</b>: haakjes wegwerken geeft s(x) = x<sup>2</sup> − 2x. De grafiek is een dalparabool.</div></div></div>
+    <div class="flip" data-id="p33-f5"><div class="flip-in"><div class="flip-f"><div class="big">〰️</div><b>h(x) = 18 − <sup>6</sup>⁄<sub>7x + 14</sub></b></div><div class="flip-b"><b>Gebroken functie</b>: de x staat in de noemer. Verticale asymptoot x = −2, horizontale asymptoot y = 18.</div></div></div>
+    <div class="flip" data-id="p33-f6"><div class="flip-in"><div class="flip-f"><div class="big">🎭</div><b>k(x) = 12<sup>2</sup></b></div><div class="flip-b">Lijkt kwadratisch, maar er staat <b>geen x</b>: k(x) = 144 is een <b>constante functie</b>.</div></div></div>
+  </div>
+  <div class="tip"><b>💡 Tip: zoek de x</b>x in de exponent (0,8<sup>x</sup>) → exponentieel · x onder een wortel → wortelfunctie · x in de noemer → gebroken · alleen gehele machten van x → lineair, kwadratisch, machts- of veeltermfunctie · geen x → constant. Werk eerst de haakjes weg als je twijfelt.</div>
+  <div class="trap"><b>⚠️ Valkuil</b><b>x<sup>3</sup></b> en <b>3<sup>x</sup></b> lijken op elkaar, maar zijn heel verschillend. Bij x<sup>3</sup> staat de x in het grondtal: <b>machtsfunctie</b>. Bij 3<sup>x</sup> staat de x in de exponent: <b>exponentiële functie</b>. En <sup>x</sup>⁄<sub>2</sub> + 1 is <b>geen</b> gebroken functie: de x staat in de teller, dus het is ½x + 1, een lineaire functie.</div>
+  <div class="quiz" data-id="p33-q2" data-ans="1"><div class="q">Wat voor soort functie is g(x) = <sup>45</sup>⁄<sub>1 − 5x</sub>?</div>
+    <div class="opts"><button>lineaire functie</button><button>gebroken functie</button><button>exponentiële functie</button><button>wortelfunctie</button></div>
+    <div class="fb" data-ok="Goed: de x staat in de noemer, dus het is een gebroken functie (de grafiek is een hyperbool)." data-no="Kijk waar de x staat: in de teller, de noemer, de exponent of onder een wortel?"></div></div>
+
+  <h2>Voorbeelden uit het boek</h2>
+  <div class="two">
+    <div class="figrow"><figure class="bookfig" style="max-width:400px"><img src="img/p33-fig02-voorbeeld1.jpg" alt="Voorbeeld 1 – Grafieken van f(x) = −2/3 x + 1 1/3 (lineaire functie, dalende lijn), g(x) = −0,5x² + 3x + 4 (kwadratische functie, bergparabool met top (3; 8,5)) en h(x) = x⁴ (machtsfunctie, steile U-vorm)." loading="lazy"><figcaption>Voorbeeld 1 – f(x) = −⅔x + 1⅓ is een lineaire functie (dalende lijn), g(x) = −0,5x<sup>2</sup> + 3x + 4 een kwadratische functie (bergparabool met top (3; 8,5)) en h(x) = x<sup>4</sup> een machtsfunctie.</figcaption></figure></div>
+    <div class="figrow"><figure class="bookfig" style="max-width:400px"><img src="img/p33-fig03-voorbeeld2.jpg" alt="Voorbeeld 2 – Grafieken van k(x) = 5 · 0,8^x (exponentiële functie, dalend en afvlakkend), m(x) = 4 + √(2x + 6) (wortelfunctie, beginpunt (−3, 4)) en n(x) = x³ − 5x + 2 (derdegraadsfunctie, golvend)." loading="lazy"><figcaption>Voorbeeld 2 – k(x) = 5 · 0,8<sup>x</sup> is een exponentiële functie (dalend, vlakt af), m(x) = 4 + √(2x + 6) een wortelfunctie (beginpunt (−3, 4)) en n(x) = x<sup>3</sup> − 5x + 2 een derdegraadsfunctie (op, neer, op).</figcaption></figure></div>
+  </div>
+  <div class="figrow"><figure class="bookfig" style="max-width:360px"><img src="img/p33-fig06-e8-grafieken.jpg" alt="Extra oefening E8 – Vijf grafieken: 1 een schuine rechte lijn, 2 een kromme die op de x-as begint en steeds langzamer stijgt, 3 een horizontale lijn, 4 een dalparabool door O, 5 een hyperbool met twee takken." loading="lazy"><figcaption>Oefen zelf (E8, blz. 128): 1 schuine lijn → lineair · 2 start in een eindpunt → wortelfunctie · 3 horizontale lijn → constant · 4 parabool → kwadratisch · 5 twee takken met asymptoten → gebroken functie.</figcaption></figure></div>
+
+  <div class="lab"><h4>🔬 Functiezoo-lab: van formule naar grafiek</h4>
+    <label>Soort functie: <select id="p33zt">
+      <option value="const">constante functie</option><option value="lin" selected>lineaire functie</option><option value="kwad">kwadratische functie</option>
+      <option value="macht">machtsfunctie</option><option value="exp">exponentiële functie</option><option value="wort">wortelfunctie</option><option value="gebr">gebroken functie</option></select></label>
+    <svg id="p33zooSvg" viewBox="0 0 420 260"></svg>
+    <label>a = <b id="p33zao"></b> <input type="range" id="p33za" min="-3" max="3" step="0.25" value="1"></label>
+    <label>b = <b id="p33zbo"></b> <input type="range" id="p33zb" min="-6" max="6" step="0.5" value="1"></label>
+    <label>c = <b id="p33zco"></b> <input type="range" id="p33zc" min="-5" max="5" step="0.5" value="1"></label>
+    <div class="readout" id="p33zooOut"></div>
+    <p class="small">Opdracht: zet bij de lineaire functie a op 0. Welke soort krijg je dan? Doe hetzelfde bij de kwadratische functie. Kijk bij de wortelfunctie en de gebroken functie hoe het <b>domein</b> verandert als je b schuift.</p>
+  </div>
+
+  <h2>Veeltermfuncties en hun graad</h2>
+  <div class="two">
+    <div class="card">
+      <p>Lineaire functies f(x) = ax + b met a ≠ 0 heten ook wel <b>eerstegraadsfuncties</b>. Een andere naam voor kwadratische functies is <b>tweedegraadsfuncties</b>. Is x<sup>3</sup> de hoogste macht, dan spreek je van een <b>derdegraadsfunctie</b>, enzovoort.</p>
+      <div class="formula">f(x) = a<sub>0</sub> + a<sub>1</sub>x + a<sub>2</sub>x<sup>2</sup> + a<sub>3</sub>x<sup>3</sup> + … + a<sub>n</sub>x<sup>n</sup></div>
+      <p><b>Veeltermfuncties</b> zijn functies van deze vorm. Hierbij zijn n en alle andere exponenten <b>positieve gehele getallen</b>. De <b>hoogste macht</b> in een veeltermfunctie is de <b>graad</b> van die functie. Een constante functie f(x) = k heeft <b>graad 0</b>.</p>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:460px"><img src="img/p33-fig04-theorie-veeltermen.jpg" alt="Theorie blz. 111 – eerstegraads-, tweedegraads- en derdegraadsfuncties, veeltermfuncties en graad, met voorbeelden: f(x) = 1½x − 12 (eerstegraads), g(x) = 3x² − 5x + 8 (tweedegraads), h(x) = −3x⁷ + 2x³ + 4x² (zevendegraads), k(x) = 13 (constant)." loading="lazy"><figcaption>Theorie (blz. 111) met voorbeelden: f(x) = 1½x − 12 is een eerstegraadsfunctie, g(x) = 3x<sup>2</sup> − 5x + 8 een tweedegraadsfunctie, h(x) = −3x<sup>7</sup> + 2x<sup>3</sup> + 4x<sup>2</sup> een zevendegraadsfunctie en k(x) = 13 een constante functie (graad 0).</figcaption></figure></div>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p33-f7"><div class="flip-in"><div class="flip-f"><div class="big">🧩</div><b>Wat is een veelterm?</b></div><div class="flip-b">Een som van termen "getal · x<sup>geheel positief</sup>" plus eventueel een los getal, bijvoorbeeld −3x<sup>7</sup> + 2x<sup>3</sup> + 4x<sup>2</sup>. De getallen ervoor (coëfficiënten) mogen alles zijn, ook 1½ of −0,2.</div></div></div>
+    <div class="flip" data-id="p33-f8"><div class="flip-in"><div class="flip-f"><div class="big">🔢</div><b>Graad van 6x<sup>2</sup> − 13x + 6?</b></div><div class="flip-b">De hoogste macht is x<sup>2</sup>, dus <b>graad 2</b>: een tweedegraadsfunctie (= kwadratische functie).</div></div></div>
+    <div class="flip" data-id="p33-f9"><div class="flip-in"><div class="flip-f"><div class="big">🚫</div><b>Is x + √x een veelterm?</b></div><div class="flip-b"><b>Nee.</b> √x = x<sup>½</sup> en ½ is geen geheel getal. Ook <sup>1</sup>⁄<sub>x</sub> = x<sup>−1</sup> (negatieve exponent) en 2<sup>x</sup> (x in de exponent) zijn geen veeltermen.</div></div></div>
+    <div class="flip" data-id="p33-f10"><div class="flip-in"><div class="flip-f"><div class="big">0️⃣</div><b>Graad van k(x) = 13?</b></div><div class="flip-b"><b>Graad 0</b>, want 13 = 13x<sup>0</sup>. Een constante functie is ook een veeltermfunctie.</div></div></div>
+  </div>
+  <div class="card">
+    <h3>✖️ Eerst de haakjes weg, dan de graad</h3>
+    <p>Staat het functievoorschrift met haakjes, dan werk je eerst de haakjes weg (opgave 20 en O20). Dan zie je dat het een veeltermfunctie is en lees je de graad af.</p>
+    <div class="formula">h(x) = (x<sup>3</sup> − 1)(x<sup>3</sup> − 8) = x<sup>6</sup> − 8x<sup>3</sup> − x<sup>3</sup> + 8 = x<sup>6</sup> − 9x<sup>3</sup> + 8 → graad 6</div>
+    <div class="formula">k(x) = 3x(x − 2)(2x + 7) = 3x(2x<sup>2</sup> + 3x − 14) = 6x<sup>3</sup> + 9x<sup>2</sup> − 42x → graad 3</div>
+    <div class="tip"><b>💡 Tip</b>Bij een product mag je de graden van de factoren <b>optellen</b>: x<sup>3</sup> · x<sup>3</sup> = x<sup>6</sup>. Bij een macht van een macht <b>vermenigvuldig</b> je: (2x<sup>4</sup>)<sup>3</sup> = 2<sup>3</sup> · x<sup>12</sup> = 8x<sup>12</sup>, graad 12.</div>
+    <div class="trap"><b>⚠️ Valkuil</b>Termen kunnen tegen elkaar wegvallen! In opgave 19 lijkt h(x) = 2x<sup>2</sup>(3 − x) + 6(⅓x<sup>3</sup> − x<sup>2</sup> + 1) een derdegraadsfunctie, maar uitwerken geeft 6x<sup>2</sup> − 2x<sup>3</sup> + 2x<sup>3</sup> − 6x<sup>2</sup> + 6 = <b>6</b>. Dat is een constante functie met graad 0. Dus: altijd eerst helemaal uitwerken.</div>
+  </div>
+  <div class="quiz" data-id="p33-q3" data-ans="3"><div class="q">Wat is de graad van f(x) = (x<sup>2</sup> + 1)(x<sup>3</sup> − x)?</div>
+    <div class="opts"><button>2</button><button>3</button><button>6</button><button>5</button></div>
+    <div class="fb" data-ok="Juist: de hoogste term is x² · x³ = x⁵, dus graad 5." data-no="Bij vermenigvuldigen tel je de exponenten op: x² · x³ = x^(2+3)."></div></div>
+  <div class="quiz" data-id="p33-q4" data-ans="0"><div class="q">Welke functie is <b>geen</b> veeltermfunctie?</div>
+    <div class="opts"><button>h(x) = 2x<sup>2</sup>(√x − 1)</button><button>f(x) = (2x − 3)(3x − 2)</button><button>g(x) = −7x<sup>3</sup> + 2x<sup>5</sup></button><button>k(x) = 1½x − x<sup>2</sup></button></div>
+    <div class="fb" data-ok="Klopt: h(x) = 2x²√x − 2x² bevat √x = x^½, en ½ is geen geheel getal." data-no="Een coëfficiënt als 1½ mag gewoon. Zoek een exponent die geen positief geheel getal is."></div></div>
+
+  <h2>Drie vormen van een tweedegraadsfunctie</h2>
+  <div class="card">
+    <p>Het functievoorschrift van een tweedegraadsfunctie kom je in verschillende vormen tegen (opgave 21). Elke vorm vertelt je iets anders:</p>
+    <table>
+      <tr><th>Vorm</th><th>Wat lees je direct af?</th></tr>
+      <tr><td>f(x) = ax<sup>2</sup> + bx + c</td><td>snijpunt met de y-as: (0, c); a &gt; 0 dalparabool, a &lt; 0 bergparabool</td></tr>
+      <tr><td>f(x) = a(x − m)(x − n)</td><td>de grafiek snijdt (of raakt, als m = n) de x-as zeker, in x = m en x = n</td></tr>
+      <tr><td>f(x) = a(x − p)<sup>2</sup> + q</td><td>de <b>top</b> is (p, q)</td></tr>
+    </table>
+  </div>
+  <div class="grid">
+    <div class="flip" data-id="p33-f11"><div class="flip-in"><div class="flip-f"><div class="big">🔝</div><b>Top van f(x) = 2(x − 3)<sup>2</sup> + 5?</b></div><div class="flip-b">De top is <b>(3, 5)</b>. Let op het teken: (x − 3) hoort bij p = 3.</div></div></div>
+    <div class="flip" data-id="p33-f12"><div class="flip-in"><div class="flip-f"><div class="big">🙅</div><b>a(x − p)<sup>2</sup> + q snijdt de x-as niet. Wat weet je?</b></div><div class="flip-b">Of a &gt; 0 en q &gt; 0 (dalparabool met top boven de x-as), of a &lt; 0 en q &lt; 0 (bergparabool met top onder de x-as). Dus a en q hebben <b>hetzelfde teken</b>; p mag alles zijn.</div></div></div>
+  </div>
+
+  <h2>Nulpunten uit factoren</h2>
+  <div class="two">
+    <div class="card">
+      <p>In opgave U5 zie je de grafieken van f(x) = x − 1, g(x) = (x − 1)(x − 2), h(x) = (x − 1)(x − 2)(x − 3) en k(x) = (x − 1)(x − 2)(x − 3)(x − 4).</p>
+      <p>Een product is 0 als <b>één van de factoren 0</b> is. Elke functie heeft de factor (x − 1), dus alle vier de grafieken gaan door <b>(1, 0)</b>. Het punt (2, 0) ligt op g, h en k; het punt (3, 0) op h en k.</p>
+      <p>Het aantal factoren (x − …) is hier de <b>graad</b>: f graad 1, g graad 2, h graad 3, k graad 4.</p>
+      <div class="tip"><b>💡 Tip (U6)</b>Een derdegraadsfunctie door (0, 0), (1, 0) en (2, 0)? Neem de factoren x, (x − 1) en (x − 2): f(x) = x(x − 1)(x − 2) = x<sup>3</sup> − 3x<sup>2</sup> + 2x. Ook a · x(x − 1)(x − 2) met a ≠ 0 is goed.</div>
+    </div>
+    <div class="figrow"><figure class="bookfig" style="max-width:340px"><img src="img/p33-fig05-u5-factoren.jpg" alt="Opgave U5 – De grafieken van f (rechte lijn), g (parabool), h (derdegraads, golvend) en k (vierdegraads, W-vorm) gaan allemaal door één punt op de x-as rechts van O: het punt (1, 0)." loading="lazy"><figcaption>Opgave U5 – f (lijn), g (parabool), h (golvend, graad 3) en k (W-vorm, graad 4) gaan allemaal door het punt (1, 0), want ze hebben allemaal de factor (x − 1).</figcaption></figure></div>
+  </div>
+
+  <div class="lab"><h4>🔬 Factoren-lab: f(x) = a(x − p)(x − q)(x − r)(x − s)</h4>
+    <svg id="p33facSvg" viewBox="0 0 420 260"></svg>
+    <label>Aantal factoren (= graad) n = <b id="p33fno"></b> <input type="range" id="p33fn" min="1" max="4" step="1" value="3"></label>
+    <label>a = <b id="p33fao"></b> <input type="range" id="p33fa" min="-2" max="2" step="0.25" value="0.5"></label>
+    <label>p = <b id="p33fpo"></b> <input type="range" id="p33fp" min="-4" max="4" step="0.5" value="-2"></label>
+    <label>q = <b id="p33fqo"></b> <input type="range" id="p33fq" min="-4" max="4" step="0.5" value="1"></label>
+    <label>r = <b id="p33fro"></b> <input type="range" id="p33fr" min="-4" max="4" step="0.5" value="3"></label>
+    <label>s = <b id="p33fso"></b> <input type="range" id="p33fs" min="-4" max="4" step="0.5" value="4"></label>
+    <div class="readout" id="p33facOut"></div>
+    <p class="small">Opdracht: maak de functie van U6 (n = 3, a = 1, nulpunten 0, 1 en 2). Wat zie je als twee nulpunten samenvallen? En wat doet een negatieve a?</p>
+  </div>
+
+  <h2>Machtsfunctie of exponentiële functie?</h2>
+  <div class="card">
+    <p>Vergelijk f(x) = x<sup>3</sup> en g(x) = 3<sup>x</sup> (opgave 22).</p>
+    <table>
+      <tr><th></th><th>f(x) = x<sup>3</sup></th><th>g(x) = 3<sup>x</sup></th></tr>
+      <tr><td>soort</td><td>machtsfunctie (ook een derdegraadsfunctie)</td><td>exponentiële functie</td></tr>
+      <tr><td>domein</td><td>D<sub>f</sub> = ℝ</td><td>D<sub>g</sub> = ℝ</td></tr>
+      <tr><td>bereik</td><td>B<sub>f</sub> = ℝ</td><td>B<sub>g</sub> = ⟨0, →⟩ (3<sup>x</sup> is altijd positief)</td></tr>
+    </table>
+    <p>Voor x &lt; 0 is x<sup>3</sup> negatief en 3<sup>x</sup> positief: daar snijden ze niet. Met de GR (intersect) vind je <b>twee</b> snijpunten die dicht bij elkaar liggen: (2,48; 15,22) en (3, 27). Daarna groeit 3<sup>x</sup> veel sneller dan x<sup>3</sup>.</p>
+    <div class="tip"><b>💡 GR</b>Y1 = X^3, Y2 = 3^X, venster bijvoorbeeld Xmin = −3, Xmax = 4, Ymin = −10, Ymax = 40. Zoom in rond x = 2,5 tot 3: anders zie je maar één snijpunt.</div>
+  </div>
+
+  <h2>Wanneer is het domein niet ℝ?</h2>
+  <div class="card">
+    <p>Bij lineaire, kwadratische en andere veeltermfuncties mag je <b>elke x</b> invullen: het domein is altijd ℝ. Bij deze soorten hoeft dat niet (opgave 23):</p>
+    <table>
+      <tr><th>Soort</th><th>Waarom?</th><th>Voorbeeld</th></tr>
+      <tr><td>wortelfunctie</td><td>onder het wortelteken mag niets negatiefs staan</td><td>f(x) = √(x − 2): D<sub>f</sub> = [2, →⟩</td></tr>
+      <tr><td>gebroken functie</td><td>je mag niet delen door 0</td><td>f(x) = <sup>1</sup>⁄<sub>x − 3</sub>: x ≠ 3</td></tr>
+      <tr><td>machtsfunctie met negatieve of gebroken exponent</td><td>x<sup>−2</sup> = <sup>1</sup>⁄<sub>x<sup>2</sup></sub>, x<sup>0,5</sup> = √x</td><td>x ≠ 0, resp. x ≥ 0</td></tr>
+    </table>
+  </div>
+  <div class="quiz" data-id="p33-q5" data-ans="2"><div class="q">Bij welke functie is het domein zeker ℝ?</div>
+    <div class="opts"><button>f(x) = 4 + √(3x − 5)</button><button>g(x) = <sup>6</sup>⁄<sub>7x + 14</sub></button><button>h(x) = −6x<sup>4</sup> + x<sup>2</sup> + 1</button><button>k(x) = x<sup>−1</sup></button></div>
+    <div class="fb" data-ok="Goed: h is een veeltermfunctie (graad 4); daar mag je elke x invullen." data-no="Een wortel, een x in de noemer en een negatieve exponent geven allemaal beperkingen. Welke functie heeft die niet?"></div></div>
+
+  <div class="nextbar"><button class="btn primary" data-go="voorbeelden">Verder: rekenvoorbeelden ▶</button></div>
+</section>
+<section class="page" id="voorbeelden">
+  <h1>🗂️ 3.3 Soorten functies – rekenvoorbeelden</h1>
+  <p>Probeer elke opgave eerst zelf op papier. Klik dan op <b>Volgende stap</b> om je werk te controleren. Elk voltooid voorbeeld = +20 XP. Schrijf het op de toets <b>precies zo op</b>: dan krijg je ook punten voor tussenstappen.</p>
+  <div class="tip"><b>💡 Stappenplan</b>Wat is gegeven en wat wordt gevraagd? → Kijk naar de opdracht: <b>exact / algebraïsch</b> (met de hand, antwoord met breuken en wortels) of mag de <b>GR</b>? → Schrijf elke stap op (rekenregel of GR-optie noemen) → Niet tussendoor afronden → Controleer je antwoord (invullen in de oorspronkelijke vergelijking).</div>
+<div class="card example" data-id="p33-ex1">
+    <h3>Voorbeeld 1 – Welke soort functie? <span class="small">(3.3, voorbeeld 1 en 2)</span></h3>
+    <p>Geef van elke functie aan wat voor soort functie het is:<br>f(x) = −⅔x + 1⅓ · g(x) = −0,5x<sup>2</sup> + 3x + 4 · h(x) = x<sup>4</sup> · k(x) = 5 · 0,8<sup>x</sup> · m(x) = 4 + √(2x + 6) · n(x) = x<sup>3</sup> − 5x + 2</p>
+    <div class="step"><span class="lbl">Methode</span>Kijk per functie waar de x staat en wat de hoogste macht is.</div>
+    <div class="step"><span class="lbl">Redenering</span>f: vorm ax + b met a = −⅔ ≠ 0 → <b>lineaire functie</b><br>g: hoogste macht x<sup>2</sup> → <b>kwadratische functie</b></div>
+    <div class="step"><span class="lbl">Redenering</span>h: alleen x<sup>4</sup> → <b>machtsfunctie</b><br>k: x staat in de exponent → <b>exponentiële functie</b> (beginhoeveelheid 5, groeifactor 0,8)</div>
+    <div class="step"><span class="lbl">Redenering</span>m: x staat onder het wortelteken → <b>wortelfunctie</b><br>n: hoogste macht x<sup>3</sup> → <b>derdegraadsfunctie</b></div>
+    <div class="step"><span class="lbl">Controle</span>Vergelijk met de grafieken: f een rechte lijn, g een bergparabool, k dalend en afvlakkend, m start in het beginpunt (−3, 4), n gaat op, neer en weer op.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p33-ex2">
+    <h3>Voorbeeld 2 – Is het een veeltermfunctie? <span class="small">(blz. 129, voorbeeld 1)</span></h3>
+    <p>Welke functies zijn veeltermfuncties? f(x) = x + √x, g(x) = x(x − 3) en h(x) = 3(5 − x).</p>
+    <div class="step"><span class="lbl">Methode</span>Werk de haakjes weg en schrijf wortels als macht. Een veelterm heeft alleen positieve gehele exponenten.</div>
+    <div class="step"><span class="lbl">Redenering</span>f(x) = x + x<sup>½</sup>: de exponent ½ is geen geheel getal → <b>geen</b> veeltermfunctie.</div>
+    <div class="step"><span class="lbl">Redenering</span>g(x) = x<sup>2</sup> − 3x → <b>wel</b> een veeltermfunctie (graad 2).</div>
+    <div class="step"><span class="lbl">Redenering</span>h(x) = 15 − 3x → <b>wel</b> een veeltermfunctie (graad 1).</div>
+    <div class="step"><span class="lbl">Antwoord</span>g en h zijn veeltermfuncties, f niet.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p33-ex3">
+    <h3>Voorbeeld 3 – Laat zien dat het een veeltermfunctie is <span class="small">(blz. 129, voorbeeld 2)</span></h3>
+    <p>Laat zien dat de functie h(x) = x<sup>2</sup>(2x − 1)(1 − x) een veeltermfunctie is en geef de graad van deze functie.</p>
+    <div class="step"><span class="lbl">Methode</span>Eerst de twee haakjes met elkaar vermenigvuldigen, dan met x<sup>2</sup>.</div>
+    <div class="step"><span class="lbl">Invullen</span>(2x − 1)(1 − x) = 2x − 2x<sup>2</sup> − 1 + x = −2x<sup>2</sup> + 3x − 1</div>
+    <div class="step"><span class="lbl">Invullen</span>h(x) = x<sup>2</sup>(−2x<sup>2</sup> + 3x − 1) = −2x<sup>4</sup> + 3x<sup>3</sup> − x<sup>2</sup></div>
+    <div class="step"><span class="lbl">Antwoord</span>h is een som van termen met positieve gehele exponenten, dus een veeltermfunctie. De graad is <b>4</b>.</div>
+    <div class="step"><span class="lbl">Controle</span>Snel: x<sup>2</sup> · 2x · (−x) = −2x<sup>4</sup>. De hoogste macht is x<sup>4</sup>. ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p33-ex4">
+    <h3>Voorbeeld 4 – Pas op: termen vallen weg <span class="small">(in de stijl van opgave 19)</span></h3>
+    <p>Gegeven is k(x) = (x<sup>3</sup> − 2)(x<sup>2</sup> + 4x) − x<sup>5</sup>. Schrijf k(x) zonder haakjes en zo kort mogelijk en geef de graad.</p>
+    <div class="step"><span class="lbl">Gevraagd</span>k(x) zonder haakjes; graad van k</div>
+    <div class="step"><span class="lbl">Invullen</span>(x<sup>3</sup> − 2)(x<sup>2</sup> + 4x) = x<sup>5</sup> + 4x<sup>4</sup> − 2x<sup>2</sup> − 8x</div>
+    <div class="step"><span class="lbl">Invullen</span>k(x) = x<sup>5</sup> + 4x<sup>4</sup> − 2x<sup>2</sup> − 8x − x<sup>5</sup> = 4x<sup>4</sup> − 2x<sup>2</sup> − 8x</div>
+    <div class="step"><span class="lbl">Antwoord</span>k(x) = 4x<sup>4</sup> − 2x<sup>2</sup> − 8x; de graad is <b>4</b> (niet 5: de x<sup>5</sup>-termen vallen tegen elkaar weg).</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p33-ex5">
+    <h3>Voorbeeld 5 – Formule opstellen uit nulpunten <span class="small">(in de stijl van U6)</span></h3>
+    <p>De grafiek van een derdegraadsfunctie f snijdt de x-as in (−1, 0), (2, 0) en (4, 0) en gaat door het punt (0, 16). Stel een functievoorschrift van f op en schrijf het zonder haakjes.</p>
+    <div class="step"><span class="lbl">Redenering</span>Nulpunten −1, 2 en 4 → factoren (x + 1), (x − 2) en (x − 4). Dus f(x) = a(x + 1)(x − 2)(x − 4).</div>
+    <div class="step"><span class="lbl">Invullen</span>f(0) = 16: a · 1 · (−2) · (−4) = 8a = 16 → a = 2</div>
+    <div class="step"><span class="lbl">Invullen</span>(x + 1)(x − 2) = x<sup>2</sup> − x − 2<br>(x<sup>2</sup> − x − 2)(x − 4) = x<sup>3</sup> − 4x<sup>2</sup> − x<sup>2</sup> + 4x − 2x + 8 = x<sup>3</sup> − 5x<sup>2</sup> + 2x + 8</div>
+    <div class="step"><span class="lbl">Antwoord</span>f(x) = 2(x + 1)(x − 2)(x − 4) = <b>2x<sup>3</sup> − 10x<sup>2</sup> + 4x + 16</b></div>
+    <div class="step"><span class="lbl">Controle</span>f(0) = 16 ✔ en f(2) = 16 − 40 + 8 + 16 = 0 ✔</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+<div class="card example" data-id="p33-ex6">
+    <h3>Voorbeeld 6 – Machtsfunctie tegen exponentiële functie <span class="small">(in de stijl van opgave 22)</span></h3>
+    <p>Gegeven zijn f(x) = x<sup>2</sup> en g(x) = 2<sup>x</sup>. a Wat voor soort functies zijn dit? b Geef domein en bereik. c Onderzoek hoeveel snijpunten de grafieken hebben en bereken de coördinaten.</p>
+    <div class="step"><span class="lbl">a Redenering</span>f: x in het grondtal → machtsfunctie (ook kwadratisch). g: x in de exponent → exponentiële functie.</div>
+    <div class="step"><span class="lbl">b Antwoord</span>D<sub>f</sub> = ℝ, B<sub>f</sub> = [0, →⟩ · D<sub>g</sub> = ℝ, B<sub>g</sub> = ⟨0, →⟩</div>
+    <div class="step"><span class="lbl">c Redenering</span>Proberen: x = 2 geeft 4 = 4 en x = 4 geeft 16 = 16: twee exacte snijpunten. Voor x &lt; 0: f(−1) = 1 &gt; g(−1) = ½, maar f(0) = 0 &lt; g(0) = 1. Daartussen ligt dus nog een snijpunt.</div>
+    <div class="step"><span class="lbl">c GR</span>Y1 = X^2, Y2 = 2^X, intersect bij x ≈ −0,8 → x ≈ −0,767, y ≈ 0,588</div>
+    <div class="step"><span class="lbl">Antwoord</span><b>Drie</b> snijpunten: (−0,77; 0,59), (2, 4) en (4, 16).</div>
+    <div class="step"><span class="lbl">Controle</span>Voor x &gt; 4 groeit 2<sup>x</sup> veel sneller (x = 5: 25 &lt; 32), dus er komen geen snijpunten meer bij.</div>
+    <button class="btn primary next"></button> <button class="btn allsteps">Toon alles</button>
+  </div>
+
+<h2>🏆 Test jezelf</h2><div class="testcards">
+  <a class="testcard A" href="toets.html?t=33a"><div class="big">🟢</div><b>Toets A · normaal</b><br><span class="small">Basisvragen over Soorten functies. Haal je een 5,5 → 🥈 badge.</span><div class="best" data-best="33a"></div></a>
+  <a class="testcard B" href="toets.html?t=33b"><div class="big">🔥</div><b>Toets B · moeilijk</b><br><span class="small">Lastigere en meerstaps-vragen. Haal je een 5,5 → 🥇 badge.</span><div class="best" data-best="33b"></div></a></div>
+  <div class="nextbar"><a href="p32.html">◀ 3.2 Gebroken functies</a> <a href="p34.html">3.4 Grafieken verschuiven en vermenigvuldigen ▶</a></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div id="lightbox"><img alt=""></div>
+<script src="../../../../track.js"></script>
+<script src="assets/chapter.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/labs.js"></script>
+<script src="assets/p33.js"></script>
+</body>
+</html>
