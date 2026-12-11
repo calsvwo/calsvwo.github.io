@@ -28,7 +28,7 @@
           { "id": "h3", "name": "Hoofdstuk 3 – Functies en grafieken", "emoji": "📈",
             "desc": "Domein en bereik, gebroken functies en asymptoten, soorten functies, grafieken verschuiven en vermenigvuldigen, vergelijkingen oplossen. Met rekenvoorbeelden en 10 oefentoetsen.", "added": "2026-12-07" },
           { "id": "oefentoets", "name": "Oefentoetsen", "emoji": "📝",
-            "desc": "Twee oefentoetsen als een echte toets op papier (PDF): H2 en H3 samen, elk 15 vragen, 70 minuten, met Engelse vertaling en volledige uitwerkingen.", "added": "2026-12-10" }
+            "desc": "Oefentoetsen als een echte toets op papier (PDF): een toets alleen over H3, en vier toetsen over H2 en H3 samen (toets 4 iets moeilijker). Elk 70 minuten, met Engelse vertaling en volledige uitwerkingen.", "added": "2026-12-10" }
         ] }
       ] },
       { "id": "scheikunde", "name": "Scheikunde", "emoji": "🧪", "desc": "Stoffen, bindingen, zouten en rekenen met mol", "teas": [
