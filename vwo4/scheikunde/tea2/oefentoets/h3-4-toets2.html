@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.4 Oplossen · Toets 2 (moeilijk) · Scheikunde</title>
+<style>
+:root{--bg:#0b1020;--p:#161d36;--p2:#1f2849;--t:#e8ecff;--m:#9aa5cf;--a:#5eead4;--g:#22c55e;--r:#ef4444;--y:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 20% 0,#24306b,#0b1020 60%);color:var(--t);min-height:100vh}
+.wrap{max-width:860px;margin:auto;padding:18px}
+.card{background:var(--p);border:1px solid #2c3766;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 10px 30px #0006}
+h1{margin:.2em 0;font-size:2rem}.m{color:var(--m)}
+.btn{background:var(--p2);color:var(--t);border:1px solid #3b4780;border-radius:12px;padding:10px 16px;font-size:1rem;cursor:pointer}
+.btn:hover{border-color:var(--a)}.btn.go{background:linear-gradient(90deg,#14b8a6,#6366f1);border:none;font-weight:800;font-size:1.1rem;padding:12px 24px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.rung{border-radius:14px;padding:12px;text-align:center;font-weight:700;border:2px solid #fff2}
+.rung small{display:block;font-weight:400;color:#fffc;margin-top:4px}
+.L1{background:linear-gradient(135deg,#7c4a1e,#b87333)}.L2{background:linear-gradient(135deg,#6b7280,#cbd5e1);color:#111}.L2 small{color:#222}
+.L3{background:linear-gradient(135deg,#a16207,#facc15);color:#111}.L3 small{color:#222}.L4{background:linear-gradient(135deg,#0e7490,#a5f3fc);color:#062}.L4 small{color:#033}
+.hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-weight:700}
+.hud .pill{background:var(--p2);border-radius:99px;padding:6px 12px}
+.prog{height:8px;background:#2c3766;border-radius:99px;overflow:hidden;margin-top:10px}.prog div{height:100%;background:var(--a);transition:width .4s}
+.qhead{display:flex;gap:16px;align-items:center}
+.timer{position:relative;width:74px;height:74px;flex:none}.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.timer b{font-size:1.15rem}
+.qtext{font-size:1.15rem;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--p2);border:2px solid #3b4780;border-radius:14px;padding:12px 14px;color:var(--t);font-size:1rem;cursor:pointer;transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--a)}
+.opt .k{background:#0b1020;border-radius:8px;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.ok{background:#14532d;border-color:var(--g)}.opt.bad{background:#5b1414;border-color:var(--r)}.opt.gone{visibility:hidden}
+.jokers{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;padding:14px;border-radius:12px;display:none;line-height:1.55}.fb.show{display:block}
+.fb.ok{background:#0f2e1c;border-left:5px solid var(--g)}.fb.bad{background:#2e0f0f;border-left:5px solid var(--r)}
+.splash{text-align:center;padding:40px 20px}.splash .big{font-size:4rem}
+.medals{font-size:2.4rem;letter-spacing:6px}.grade{font-size:4.5rem;font-weight:900;color:var(--y)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #2c3766;padding:6px;text-align:left}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.5);font-size:2.4rem;font-weight:900;opacity:0;pointer-events:none;transition:all .5s;z-index:9;text-shadow:0 4px 20px #000}
+.pop.show{opacity:1;transform:translate(-50%,-80%) scale(1)}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;animation:fall linear forwards;z-index:8;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.en{color:var(--m);font-size:.9rem;font-style:italic;margin-top:6px}
+.btn.sol{margin-top:12px;padding:6px 12px;font-size:.95rem}.solu{margin-top:10px;padding-top:10px;border-top:1px dashed #3b4780}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}.nav .btn{padding:6px 12px;font-size:.9rem}.nav .btn.on{border-color:var(--a);background:#134e4a}
+kbd{background:#2c3766;border-radius:4px;padding:0 6px}
+</style></head><body><div class="wrap">
+<a href="index.html" style="display:inline-block;margin:6px 0 0;color:#9aa5cf;text-decoration:none;font-weight:700">← Alle oefentoetsen</a>
+<div class="nav" id="nav"></div>
+<div id="screen"></div>
+</div><div class="pop" id="pop"></div>
+<script>
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const LEVELS=[
+ {n:'Brons',c:'L1',e:'🥉',t:0,pts:100,sub:'Microniveau: bindingen & oplosvergelijkingen'},
+ {n:'Zilver',c:'L2',e:'🥈',t:0,pts:200,sub:'Van structuurformule naar hydrofiel/hydrofoob'},
+ {n:'Goud',c:'L3',e:'🥇',t:0,pts:300,sub:'Mengen, lagen en Binas-tabel 11'},
+ {n:'Diamant',c:'L4',e:'💎',t:0,pts:400,sub:'C-opgaven: contexten & redeneren'}];
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const Q=[
+// ---------- LEVEL 1 BRONS ----------
+{l:0,p:'3.4 · vgl. opgave 43',q:'Jood (I<sub>2</sub>) lost op in tetrachloormethaan (CCl<sub>4</sub>). Welke bindingen <b>ontstaan</b> daarbij?',
+ en:'Iodine dissolves in tetrachloromethane. Which bonds are formed?',
+ opts:['Vanderwaalsbindingen tussen I<sub>2</sub>-moleculen en CCl<sub>4</sub>-moleculen','Waterstofbruggen tussen I<sub>2</sub>- en CCl<sub>4</sub>-moleculen','Atoombindingen tussen I-atomen en Cl-atomen','Er ontstaan geen bindingen, er worden alleen bindingen verbroken'],
+ h:'Heeft een van beide stoffen OH- of NH-groepen?',
+ u:'Geen van beide stoffen heeft OH/NH-groepen, dus waterstofbruggen zijn onmogelijk.<br>Vanderwaalsbindingen tussen I<sub>2</sub>-moleculen en tussen CCl<sub>4</sub>-moleculen worden verbroken, en er ontstaan <b>nieuwe vanderwaalsbindingen tussen I<sub>2</sub> en CCl<sub>4</sub></b>.<br>Er ontstaan geen atoombindingen: het is geen reactie.'},
+{l:0,p:'3.4 · oplosvergelijking',q:'Wat is de oplosvergelijking van vloeibaar ethaan-1,2-diol (HO–CH<sub>2</sub>–CH<sub>2</sub>–OH, antivries) in water?',
+ en:'What is the dissolving equation of liquid ethane-1,2-diol in water?',
+ opts:['C<sub>2</sub>H<sub>6</sub>O<sub>2</sub> (l) → C<sub>2</sub>H<sub>6</sub>O<sub>2</sub> (aq)','C<sub>2</sub>H<sub>4</sub>O<sub>2</sub> (l) → C<sub>2</sub>H<sub>4</sub>O<sub>2</sub> (aq)','C<sub>2</sub>H<sub>6</sub>O<sub>2</sub> (l) → C<sub>2</sub>H<sub>4</sub>O<sub>2</sub><sup>2−</sup> (aq) + 2 H<sup>+</sup> (aq)','C<sub>2</sub>H<sub>6</sub>O<sub>2</sub> (l) + H<sub>2</sub>O (l) → C<sub>2</sub>H<sub>6</sub>O<sub>2</sub> (aq)'],
+ h:'Tel de H-atomen goed: ook de H-atomen van de OH-groepen tellen mee.',
+ u:'Atomen: 2 C, 2 O, en H: 2 × 2 (aan C) + 2 (aan O) = 6 → C<sub>2</sub>H<sub>6</sub>O<sub>2</sub>.<br>Moleculaire stof: alleen (l) wordt (aq), geen ionen en geen water in de vergelijking.<br><b>C<sub>2</sub>H<sub>6</sub>O<sub>2</sub> (l) → C<sub>2</sub>H<sub>6</sub>O<sub>2</sub> (aq)</b>'},
+{l:0,p:'3.4 · oplossen + 3.3',q:'Ammoniakgas (NH<sub>3</sub>) lost heel goed op in water. Welke bindingen ontstaan er tussen de opgeloste moleculen en water?',
+ en:'Ammonia gas dissolves very well in water. Which bonds form between the dissolved molecules and water?',
+ opts:['Waterstofbruggen (en vanderwaalsbindingen) tussen NH<sub>3</sub>- en H<sub>2</sub>O-moleculen','Alleen vanderwaalsbindingen','Ion-dipoolbindingen tussen NH<sub>3</sub><sup>+</sup> en water','Atoombindingen tussen N en O'],
+ h:'NH<sub>3</sub> heeft NH-groepen.',
+ u:'NH<sub>3</sub> heeft H-atomen aan N, en water heeft H-atomen aan O. Daardoor ontstaan <b>waterstofbruggen</b> tussen NH<sub>3</sub>- en watermoleculen (naast vanderwaalsbindingen).<br>NH<sub>3</sub> is een moleculaire stof, geen ion: NH<sub>3</sub> (g) → NH<sub>3</sub> (aq).'},
+{l:0,p:'3.4 · oplosvergelijking',q:'Waarom staat water <b>niet</b> in de oplosvergelijking van glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (s) → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (aq)?',
+ en:'Why is water not in the dissolving equation of glucose?',
+ opts:['Water reageert niet; het is alleen het oplosmiddel, en dat zit al in (aq).','Water verdampt tijdens het oplossen.','Er is maar heel weinig water nodig.','Water staat er wel in, maar wordt weggestreept omdat het links en rechts staat.'],
+ h:'Wat betekent "aq"?',
+ u:'Bij oplossen ontstaat geen nieuwe stof: water verandert niet en reageert niet. De toestandsaanduiding <b>(aq)</b> (van aqua) zegt al dat de stof in water is opgelost. Dus water schrijf je niet op.'},
+{l:0,p:'3.4 · micro of macro',q:'Welke zin is een verklaring op <b>macroniveau</b> voor het feit dat zwavel oplost in benzeen?',
+ en:'Which sentence is a macro-level explanation for sulfur dissolving in benzene?',
+ opts:['Zwavel en benzeen zijn allebei hydrofoob, en hydrofobe stoffen lossen in elkaar op.','Er ontstaan vanderwaalsbindingen tussen S<sub>8</sub>-moleculen en C<sub>6</sub>H<sub>6</sub>-moleculen.','S<sub>8</sub>- en C<sub>6</sub>H<sub>6</sub>-moleculen hebben geen OH- of NH-groepen.','De vanderwaalsbindingen tussen de S<sub>8</sub>-moleculen worden verbroken.'],
+ h:'Macro = eigenschappen van stoffen. Micro = moleculen en bindingen.',
+ u:'Drie opties gaan over moleculen en bindingen: dat is <b>microniveau</b>.<br>"Hydrofoob" en "soort zoekt soort" zijn eigenschappen/regels op <b>macroniveau</b>. Lees in een toetsvraag dus goed welk niveau wordt gevraagd!'},
+{l:0,p:'3.4 · hydrofiel/hydrofoob',q:'Wat betekent het dat een stof hydrofoob is, en op welk niveau is dat begrip?',
+ en:'What does hydrophobic mean, and at which level is the term?',
+ opts:['De stof lost niet op in water; het is een begrip op macroniveau.','De moleculen vormen geen waterstofbruggen; het is een begrip op microniveau.','De stof is lichter dan water; macroniveau.','De stof lost niet op in hexaan; macroniveau.'],
+ h:'Hydro = water, foob = angst.',
+ u:'Hydrofoob = "waterangst": <b>lost niet op in water</b>. Dat is een waarneembare eigenschap, dus <b>macroniveau</b>. De verklaring (geen of weinig waterstofbruggen met water) is het microniveau.'},
+// ---------- LEVEL 2 ZILVER ----------
+{l:1,p:'3.4 · lengte van de staart',q:'Zet op volgorde van <b>best</b> naar <b>slechtst</b> oplosbaar in water: hexaan-1-ol, hexaan, ethaan-1,2-diol, propaan-1-ol.',
+ en:'Rank from best to worst soluble in water: hexan-1-ol, hexane, ethane-1,2-diol, propan-1-ol.',
+ opts:['ethaan-1,2-diol > propaan-1-ol > hexaan-1-ol > hexaan','hexaan > hexaan-1-ol > propaan-1-ol > ethaan-1,2-diol','propaan-1-ol > ethaan-1,2-diol > hexaan-1-ol > hexaan','ethaan-1,2-diol > hexaan-1-ol > propaan-1-ol > hexaan'],
+ h:'Kijk naar het aantal OH-groepen én de lengte van de C-keten.',
+ u:'Ethaan-1,2-diol: 2 OH op 2 C → zeer hydrofiel.<br>Propaan-1-ol: 1 OH, korte staart (3 C).<br>Hexaan-1-ol: 1 OH, langere staart (6 C) → slecht.<br>Hexaan: geen OH → hydrofoob.<br>Dus <b>ethaan-1,2-diol > propaan-1-ol > hexaan-1-ol > hexaan</b>.'},
+{l:1,p:'3.4 · structuur → hydrofoob',q:'Welke van deze stoffen is <b>hydrofoob</b>?',
+ en:'Which of these substances is hydrophobic?',
+ opts:['octaan-1-ol, C<sub>8</sub>H<sub>17</sub>OH','methylamine, CH<sub>3</sub>NH<sub>2</sub>','ethanol, C<sub>2</sub>H<sub>5</sub>OH','glycerol, C<sub>3</sub>H<sub>8</sub>O<sub>3</sub>'],
+ h:'Alle vier hebben een OH- of NH-groep. Let op de staart.',
+ u:'Methylamine (NH<sub>2</sub>, 1 C), ethanol (OH, 2 C) en glycerol (3 OH, 3 C) zijn hydrofiel.<br><b>Octaan-1-ol</b> heeft wel een OH-groep, maar een lange staart van 8 C-atomen → hydrofoob.'},
+{l:1,p:'3.4 · H-atomen tellen',q:'Het aminozuur glycine heeft de structuur H<sub>2</sub>N–CH<sub>2</sub>–COOH (de COOH-groep is –C(=O)–O–H). Hoeveel H-atomen van één glycinemolecuul kunnen een waterstofbrug vormen?',
+ en:'Glycine is H2N–CH2–COOH. How many H atoms of one glycine molecule can form a hydrogen bond?',
+ opts:['3','5','2','1'],
+ h:'Tel alleen de H-atomen die aan N of O vastzitten.',
+ u:'H aan N: 2 (NH<sub>2</sub>). H aan O: 1 (in COOH). De 2 H-atomen aan het C-atoom tellen niet.<br>Totaal <b>3</b> van de 5 H-atomen.'},
+{l:1,p:'3.4 · H-brugontvangende groep',q:'Welke stof vormt onderling <b>géén</b> waterstofbruggen, maar lost toch goed op in water?',
+ en:'Which substance forms no hydrogen bonds among its own molecules, but still dissolves well in water?',
+ opts:['aceton, CH<sub>3</sub>–CO–CH<sub>3</sub>','methanol, CH<sub>3</sub>OH','hexaan, C<sub>6</sub>H<sub>14</sub>','ammoniak, NH<sub>3</sub>'],
+ h:'Denk aan de waterstofbrugontvangende groepen.',
+ u:'Methanol en ammoniak hebben OH/NH en vormen onderling wél waterstofbruggen. Hexaan vormt geen waterstofbruggen en lost niet op.<br><b>Aceton</b> heeft geen OH/NH (onderling geen waterstofbruggen), maar de C=O-groep kan een waterstofbrug van water <i>ontvangen</i> → lost goed op.'},
+{l:1,p:'3.4 · waterstofbruggen',q:'Methylamine is CH<sub>3</sub>–NH<sub>2</sub>, trimethylamine is N(CH<sub>3</sub>)<sub>3</sub>. Welke stof kan onderling waterstofbruggen vormen?',
+ en:'Methylamine is CH3–NH2, trimethylamine is N(CH3)3. Which one can form hydrogen bonds among its own molecules?',
+ opts:['Alleen methylamine','Alleen trimethylamine','Allebei: ze bevatten allebei een N-atoom','Geen van beide'],
+ h:'Zit er een H-atoom direct aan het N-atoom?',
+ u:'Methylamine: twee H-atomen aan N → onderling waterstofbruggen mogelijk.<br>Trimethylamine: het N-atoom heeft drie CH<sub>3</sub>-groepen en <b>geen H</b>; alle H-atomen zitten aan C → onderling geen waterstofbruggen.<br>Een N-atoom alleen is niet genoeg: het moet een N–H-binding zijn.'},
+{l:1,p:'3.4 · waterstofbruggen',q:'Glycerol lost op in water. Hoe kan een waterstofbrug tussen een glycerolmolecuul en een watermolecuul lopen?',
+ en:'Glycerol dissolves in water. How can a hydrogen bond between glycerol and water run?',
+ opts:['Allebei kan: van H (OH van glycerol) naar O (water), én van H (water) naar O (OH van glycerol).','Alleen van een H-atoom aan C van glycerol naar O van water.','Alleen van H (water) naar O van glycerol.','Alleen van O van glycerol naar O van water.'],
+ h:'Beide moleculen hebben OH-groepen: wie kan "geven" en wie "ontvangen"?',
+ u:'Glycerol en water hebben allebei OH-groepen. Een OH-groep kan een H "geven" én met de O een waterstofbrug "ontvangen".<br>Dus <b>beide richtingen</b> zijn mogelijk. H-atomen aan C doen niet mee.'},
+// ---------- LEVEL 3 GOUD ----------
+{l:2,p:'3.4 · vgl. opgave 46 + Binas 11',q:'Je schudt water, heptaan (ρ = 0,68·10³ kg m⁻³) en een korreltje jood in een reageerbuis. Wat zie je na een paar minuten?',
+ en:'Water, heptane (density 0.68·10³) and a grain of iodine are shaken. What do you see after a few minutes?',
+ opts:['Twee lagen; de bovenste laag is paars, de onderste (water) is (bijna) kleurloos.','Twee lagen; de onderste laag is paars.','Eén paarse laag.','Twee lagen; beide paars.'],
+ h:'Welke laag is lichter? En waar lost jood in op?',
+ u:'Heptaan (alleen C, H) is hydrofoob → mengt niet met water → twee lagen.<br>ρ(heptaan) 0,68·10³ < ρ(water) 1,00·10³ → heptaan <b>boven</b>.<br>Jood is hydrofoob → lost op in heptaan → <b>bovenste laag paars</b>.'},
+{l:2,p:'3.4 · lagen + opgeloste stoffen',q:'In een buis met water en dichloormethaan (CH<sub>2</sub>Cl<sub>2</sub>, ρ = 1,33·10³ kg m⁻³) doe je wat zwavel en wat suiker. Je schudt goed. Waar komen de stoffen terecht?',
+ en:'Sulfur and sugar are shaken in a tube with water and dichloromethane (density 1.33·10³). Where do they end up?',
+ opts:['Zwavel in de onderste laag (dichloormethaan), suiker in de bovenste laag (water)','Zwavel in de bovenste laag, suiker in de onderste laag','Allebei in de bovenste laag','Allebei in de onderste laag'],
+ h:'Twee stappen: welke laag ligt onder? Welke stof is hydrofiel?',
+ u:'CH<sub>2</sub>Cl<sub>2</sub> heeft geen OH/NH → hydrofoob → aparte laag. ρ = 1,33·10³ > 1,00·10³ → dichloormethaan <b>onder</b>, water boven.<br>Zwavel (S<sub>8</sub>) is hydrofoob → onderste laag. Suiker (veel OH) is hydrofiel → bovenste laag (water).'},
+{l:2,p:'3.4 · drie vloeistoffen',q:'Je doet water, glycerol en hexaan in één buis en schudt goed. Hoeveel lagen zie je, en welke laag ligt boven?',
+ en:'Water, glycerol and hexane are shaken in one tube. How many layers, and which is on top?',
+ opts:['2 lagen; hexaan boven','3 lagen; hexaan boven','2 lagen; glycerol + water boven','1 laag'],
+ h:'Welke twee stoffen zijn allebei hydrofiel?',
+ u:'Glycerol en water zijn beide hydrofiel → mengen tot één laag.<br>Hexaan is hydrofoob → aparte laag.<br>Hexaan (0,66·10³) is lichter dan water → <b>2 lagen, hexaan boven</b>.'},
+{l:2,p:'3.4 · zonder water',q:'Je mengt heptaan en tetrachloormethaan en voegt een korreltje jood toe. Je schudt. Wat zie je?',
+ en:'Heptane and tetrachloromethane are mixed and a grain of iodine is added. What do you see?',
+ opts:['Eén paarse laag','Twee lagen; de onderste is paars','Twee lagen; de bovenste is paars','Eén kleurloze laag met jood op de bodem'],
+ h:'Mengen heptaan en CCl<sub>4</sub>? Dan doet het verschil in dichtheid er niet toe.',
+ u:'Heptaan en CCl<sub>4</sub> zijn allebei hydrofoob → ze <b>mengen</b> tot één laag (verschil in dichtheid maakt dan niet uit).<br>Jood is ook hydrofoob en lost op in het mengsel → <b>één paarse laag</b>.'},
+{l:2,p:'3.4 · vuistregels',q:'Welk paar mengt <b>wel</b> met elkaar?',
+ en:'Which pair DOES mix?',
+ opts:['ethaan-1,2-diol en water','hexaan en water','glycerol en octaan','zwavel en water'],
+ h:'Hydrofiel bij hydrofiel, hydrofoob bij hydrofoob.',
+ u:'Hexaan/water, glycerol/octaan en zwavel/water: steeds hydrofoob + hydrofiel → mengen niet.<br><b>Ethaan-1,2-diol en water</b>: allebei hydrofiel → mengen.'},
+{l:2,p:'3.4 · Pinguïns & Aardolie in zee',q:'De buitenste veren van een pinguïn zijn ingevet. Waarom is aardolie op zee zo gevaarlijk voor dit vetlaagje?',
+ en:'A penguin’s outer feathers are coated with fat. Why is crude oil at sea so dangerous for this fat layer?',
+ opts:['Olie en vet zijn allebei hydrofoob; de olie lost het vet op, waardoor water op de huid komt.','Olie reageert met vet tot water.','Olie is zwaarder dan water en trekt de vogel naar beneden.','Olie is hydrofiel en lost op in het vet.'],
+ h:'Soort zoekt soort.',
+ u:'Aardolie (alleen C en H) en vet zijn allebei hydrofoob → hydrofobe stoffen lossen in elkaar op → de olie <b>lost het vetlaagje op</b>.<br>Dan is de buitenlaag niet meer waterafstotend: water komt op de huid, de vogel kan niet goed zwemmen, verdrinkt of krijgt het te koud.'},
+// ---------- LEVEL 4 DIAMANT ----------
+{l:3,p:'3.4 · emulgator, omgekeerd',q:'Boter is een emulsie van waterdruppeltjes in vet. Hoe zitten de emulgatormoleculen (hydrofobe staart, hydrofiele kop) rond een waterdruppeltje?',
+ en:'Butter is an emulsion of water droplets in fat. How do the emulsifier molecules sit around a water droplet?',
+ opts:['De koppen steken in het waterdruppeltje, de staarten wijzen naar buiten in het vet.','De staarten steken in het waterdruppeltje, de koppen in het vet.','Kop en staart liggen allebei in het waterdruppeltje.','De emulgator lost helemaal op in het vet, niet bij het druppeltje.'],
+ h:'Nu is het omgekeerd van een oliedruppel in water!',
+ u:'Hydrofiele kop → bij het water: <b>in het druppeltje</b>.<br>Hydrofobe staart → bij het vet: <b>naar buiten</b>.<br>Bij een oliedruppel in water is het precies andersom (staarten in de olie).'},
+{l:3,p:'3.4 · aceton',q:'Nagellakremover (aceton) mengt zowel met water als met hexaan. Wat is daarvoor de verklaring op microniveau?',
+ en:'Nail polish remover (acetone) mixes with water and with hexane. What is the micro-level explanation?',
+ opts:['De C=O-groep kan waterstofbruggen van water ontvangen; de CH<sub>3</sub>-groepen vormen vanderwaalsbindingen met hexaan.','Aceton heeft een OH-groep en een lange staart.','Aceton vormt waterstofbruggen met hexaan.','Aceton is een emulgator.'],
+ h:'Aceton = CH<sub>3</sub>–CO–CH<sub>3</sub>. Twee soorten groepen.',
+ u:'Aceton heeft geen OH-groep. De <b>C=O-groep</b> ontvangt waterstofbruggen van watermoleculen → mengt met water.<br>De twee <b>CH<sub>3</sub>-groepen</b> zijn hydrofoob en vormen vanderwaalsbindingen met hexaan → mengt ook met hexaan.<br>Een emulgator heeft een <i>groot</i> hydrofoob deel; aceton is klein en mengt zelf.'},
+{l:3,p:'3.4 · vgl. opgave 47a',q:'Waarom lost ethanol wél en hexaan niet op in water? Kies de volledige verklaring op microniveau.',
+ en:'Why does ethanol dissolve in water and hexane not? Choose the complete micro-level explanation.',
+ opts:['Ethanolmoleculen hebben een OH-groep en een korte staart en kunnen waterstofbruggen vormen met watermoleculen; hexaanmoleculen hebben geen OH/NH en kunnen dat niet, dus ze komen niet tussen de watermoleculen.','Ethanol is hydrofiel en hexaan hydrofoob.','Ethanol is lichter dan water en hexaan is zwaarder.','In ethanol zijn de atoombindingen zwakker dan in hexaan.'],
+ h:'Volledig = beide stoffen op microniveau verklaren.',
+ u:'Hydrofiel/hydrofoob is macroniveau. Dichtheid en atoombindingen hebben er niets mee te maken (en hexaan is juist lichter dan water).<br>De volledige microverklaring noemt bij ethanol de <b>OH-groep → waterstofbruggen met water</b> en bij hexaan <b>geen OH/NH → geen waterstofbruggen</b>.'},
+{l:3,p:'3.4 · aantal OH-groepen',q:'Propaan-1-ol (C<sub>3</sub>H<sub>7</sub>OH) en glycerol (propaan-1,2,3-triol) hebben allebei een keten van 3 C-atomen. Welke stof heeft het hoogste kookpunt en welke lost beter op in water?',
+ en:'Propan-1-ol and glycerol both have a 3-carbon chain. Which has the higher boiling point, and which dissolves better in water?',
+ opts:['Glycerol bij allebei: drie OH-groepen geven meer waterstofbruggen, zowel onderling als met water.','Propaan-1-ol bij allebei: het molecuul is kleiner.','Glycerol het hoogste kookpunt, propaan-1-ol lost beter op.','Ze zijn gelijk: de keten is even lang.'],
+ h:'Combineer 3.3 (kookpunt) en 3.4 (oplossen): beide gaan over waterstofbruggen.',
+ u:'Glycerol heeft 3 OH-groepen, propaan-1-ol maar 1, op dezelfde keten.<br>Meer OH → meer waterstofbruggen <b>onderling</b> → hoger kookpunt (3.3).<br>Meer OH → meer waterstofbruggen <b>met water</b> → beter oplosbaar (3.4). Glycerol mengt in elke verhouding met water.'},
+{l:3,p:'3.4 · water of hexaan',q:'Decaan-1-ol (C<sub>10</sub>H<sub>21</sub>OH) heeft één OH-groep. Lost het beter op in water of in hexaan?',
+ en:'Decan-1-ol has one OH group. Does it dissolve better in water or in hexane?',
+ opts:['In hexaan: de lange staart van 10 C-atomen maakt de stof hydrofoob.','In water: door de OH-groep is de stof hydrofiel.','In geen van beide.','Even goed in allebei.'],
+ h:'Vergelijk met kaarsvet.',
+ u:'Eén OH-groep tegenover een staart van 10 C-atomen: het hydrofobe deel overheerst → decaan-1-ol is <b>hydrofoob</b>.<br>Hydrofoob lost op in hydrofoob → <b>in hexaan</b>.'},
+{l:3,p:'3.4 · redeneren met vuistregels',q:'Vloeistof A mengt met water. Vloeistof B mengt niet met water, maar wel met hexaan. A en B lijken geen bijzondere groepen zoals C=O te hebben. Wat verwacht je als je A en B mengt?',
+ en:'Liquid A mixes with water. Liquid B does not mix with water but does with hexane. What do you expect when you mix A and B?',
+ opts:['Twee lagen: A is hydrofiel, B is hydrofoob.','Eén laag: allebei vloeistoffen.','Eén laag: B lost op in A omdat A met water mengt.','Dat kun je niet voorspellen zonder dichtheden.'],
+ h:'Bepaal eerst: is A hydrofiel of hydrofoob? En B?',
+ u:'A mengt met water → <b>hydrofiel</b>. B mengt niet met water maar wel met hexaan → <b>hydrofoob</b>.<br>Hydrofiel en hydrofoob mengen niet → <b>twee lagen</b>. De dichtheid bepaalt alleen <i>welke</i> laag boven ligt, niet óf er lagen zijn.<br>(Een stof als aceton zou met beide mengen; die uitzondering is in de vraag uitgesloten.)'},
+];
+
+</script>
+<script>
+const $=s=>document.querySelector(s), S=$('#screen'), KEYS='ABCD';
+let st, tmr, ac;
+function beep(f,d,type='sine',v=.15){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain(); o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);
+  o.start(); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d); o.stop(ac.currentTime+d);}catch(e){} }
+const sOk=()=>{beep(660,.12);setTimeout(()=>beep(990,.18),110)}, sBad=()=>beep(160,.35,'sawtooth',.1), sTick=()=>beep(1200,.04,'square',.05);
+function pop(t,c){ const p=$('#pop'); p.textContent=t; p.style.color=c||'#fff'; p.classList.add('show'); setTimeout(()=>p.classList.remove('show'),900); }
+function confetti(n=60){ for(let i=0;i<n;i++){ const e=document.createElement('div'); e.className='confetti';
+  e.textContent=['🎉','⭐','💎','🥇','✨'][i%5]; e.style.left=Math.random()*100+'vw'; e.style.animationDuration=(2+Math.random()*2)+'s';
+  document.body.appendChild(e); setTimeout(()=>e.remove(),4500);} }
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const high=()=>+localStorage.getItem('sk34quiz2-high')||0;
+
+function intro(){
+  S.innerHTML=`<div class="card"><h1>💧 3.4 Oplossen · Toets 2 (moeilijk)</h1>
+  <p class="m">Toets 2: 24 nieuwe varianten op het niveau van de B- en C-opgaven (43–48): andere stoffen, andere lagen in de reageerbuis (ook zonder water), emulsies omgekeerd en combinaties met waterstofbruggen uit 3.3. Neem de tijd: er is geen tijdslimiet.</p>
+  <div class="ladder">${LEVELS.map(L=>`<div class="rung ${L.c}">${L.e} ${L.n}<small>${L.sub}<br>6 vragen · geen tijdslimiet<br>${L.pts} punten per vraag</small></div>`).join('')}</div>
+  <ul><li>⏱️ <b>Geen tijdslimiet</b>: neem de tijd. Een stopwatch laat zien hoe lang je over elke vraag doet.</li>
+  <li>🔥 <b>Streak</b>: elke goede op rij geeft +10% extra (max +50%).</li>
+  <li>🃏 <b>Jokers</b> (elk 1×): <b>50/50</b> (twee foute weg) en <b>💡 hint</b> (halve punten).</li>
+  <li>🏅 Haal 5 of 6 goed in een level voor de <b>medaille</b> van dat level.</li>
+  <li>⌨️ Antwoorden met <kbd>A</kbd>–<kbd>D</kbd> of <kbd>1</kbd>–<kbd>4</kbd>, verder met <kbd>Enter</kbd>.</li>
+  <li>📝 Houd pen, papier, rekenmachine en Binas (tabel 11, 45A, 65B, 99) klaar.</li></ul>
+  <p>🏆 Jouw highscore: <b>${high()}</b></p><button class="btn go" id="go">▶ Start de quiz</button></div>`;
+  $('#go').onclick=()=>start(0); nav();
+}
+function start(lv=0){ st={i:Q.findIndex(q=>q.l===lv),score:0,streak:0,best:0,good:[0,0,0,0],log:[],jok:{fifty:1,time:1,hint:1},t0:Date.now()}; splash(); }
+// direct naar een level springen; antwoorden van dat level en later worden gewist
+function jump(lv){ clearInterval(tmr); if(!st) return start(lv);
+  st.log=st.log.filter(x=>x.q.l<lv); st.good=[0,1,2,3].map(l=>st.log.filter(x=>x.q.l===l&&x.ok).length);
+  st.streak=0; st.i=Q.findIndex(q=>q.l===lv); splash(); }
+function nav(){ const cur=st&&st.i<Q.length?Q[st.i].l:-1;
+  $('#nav').innerHTML='<span class="m">Ga naar:</span>'+LEVELS.map((L,l)=>`<button class="btn${l===cur?' on':''}" onclick="jump(${l})">${L.e} ${L.n}</button>`).join('')
+   +(st&&st.log.length?'<button class="btn" onclick="clearInterval(tmr);result()">🏁 Stoppen & resultaat</button>':''); }
+function splash(){ nav();
+  const L=LEVELS[Q[st.i].l];
+  S.innerHTML=`<div class="card splash"><div class="big">${L.e}</div><h1>Level ${Q[st.i].l+1}: ${L.n}</h1>
+  <p class="m">${L.sub} · geen tijdslimiet · ${L.pts} punten per vraag</p><button class="btn go" id="go">Ik ben er klaar voor!</button></div>`;
+  $('#go').onclick=ask; beep(440,.15); setTimeout(()=>beep(660,.2),150);
+}
+function ask(){ nav();
+  const q=Q[st.i], L=LEVELS[q.l];
+  st.cur={opts:shuffle(q.opts.map((t,k)=>({t,ok:k===0}))),t0:Date.now(),secs:0,hint:false,done:false};
+  S.innerHTML=`<div class="card"><div class="hud"><span class="pill">${L.e} ${L.n}</span><span class="pill">Vraag ${st.i+1}/${Q.length}</span>
+    <span class="pill">⭐ ${st.score}</span><span class="pill">${st.streak>=2?'🔥 '+st.streak+' op rij':'🔥 0'}</span></div>
+    <div class="prog"><div style="width:${st.i/Q.length*100}%"></div></div></div>
+  <div class="card"><div class="qhead"><div class="timer" id="tm"><svg width="74" height="74"><circle cx="37" cy="37" r="32" stroke="#2c3766" stroke-width="7" fill="none"/>
+    <circle id="ring" cx="37" cy="37" r="32" stroke="#5eead4" stroke-width="7" fill="none" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><b id="tl">0:00</b></div>
+    <div><div class="m">§ ${q.p}</div><div class="qtext">${q.q}</div>${q.en?`<div class="en">🇬🇧 ${q.en}</div>`:''}</div></div>
+    <div class="opts">${st.cur.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${KEYS[k]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <div class="jokers"><button class="btn" id="j50" ${st.jok.fifty?'':'disabled'}>✂️ 50/50</button><button class="btn" id="jh" ${st.jok.hint?'':'disabled'}>💡 Hint</button></div>
+    <div class="fb" id="fb"></div><p><button class="btn go" id="nx" style="display:none">Volgende ▶</button></p></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $('#j50').onclick=()=>{ if(!st.jok.fifty||st.cur.done) return; st.jok.fifty=0; $('#j50').disabled=true;
+    shuffle([...document.querySelectorAll('.opt')].filter(b=>!st.cur.opts[b.dataset.k].ok)).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true;}); };
+  $('#jh').onclick=()=>{ if(!st.jok.hint||st.cur.done) return; st.jok.hint=0; st.cur.hint=true; $('#jh').disabled=true;
+    const f=$('#fb'); f.className='fb show'; f.innerHTML='💡 '+q.h; };
+  clearInterval(tmr); let last=Date.now();
+  tmr=setInterval(()=>{ st.cur.secs=(Date.now()-st.cur.t0)/1000; draw(); },250);
+}
+const solBox=u=>`<button class="btn sol" onclick="togSol(this)">📖 Toon uitwerking</button><div class="solu" hidden><b>Uitwerking:</b><br>${u}</div>`;
+function togSol(b){ const d=b.nextElementSibling; d.hidden=!d.hidden; b.textContent=d.hidden?'📖 Toon uitwerking':'🙈 Verberg uitwerking'; }
+const mmss=x=>{x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+function draw(){ const c=st.cur; $('#tl').textContent=mmss(c.secs);
+  $('#ring').style.strokeDashoffset=201*(1-(c.secs%60)/60); }
+function answer(k){
+  const c=st.cur; if(c.done) return; c.done=true; clearInterval(tmr);
+  const q=Q[st.i], L=LEVELS[q.l], ok=k>=0&&c.opts[k].ok, btns=[...document.querySelectorAll('.opt')];
+  btns.forEach((b,j)=>{ b.disabled=true; if(c.opts[j].ok) b.classList.add('ok'); else if(j===k) b.classList.add('bad'); });
+  document.querySelectorAll('.jokers .btn').forEach(b=>b.disabled=true);
+  let pts=0;
+  if(ok){ st.streak++; st.best=Math.max(st.best,st.streak); st.good[q.l]++;
+    pts=Math.round(L.pts*(1+.1*Math.min(st.streak-1,5))*(c.hint?.5:1)); st.score+=pts; sOk();
+    pop(st.streak>=3?`🔥 ${st.streak} op rij! +${pts}`:`+${pts}`,'#22c55e'); }
+  else { st.streak=0; sBad(); pop('✗','#ef4444'); }
+  c.secs=(Date.now()-c.t0)/1000; draw(); st.log.push({q,ok,secs:c.secs});
+  const f=$('#fb'); f.className='fb show '+(ok?'ok':'bad');
+  f.innerHTML=(ok?`✅ <b>Goed!</b> +${pts} punten${c.hint?' (hint: halve punten)':''}`:'❌ <b>Helaas.</b>'+` Het juiste antwoord is <b>${q.opts[0]}</b>.`)+`<br>⏱️ Tijd voor deze vraag: <b>${mmss(c.secs)}</b><br>${solBox(q.u)}`;
+  const nx=$('#nx'); nx.style.display='inline-block'; nx.textContent=st.i===Q.length-1?'Bekijk resultaat 🏁':'Volgende ▶'; nx.onclick=next; nx.focus();
+}
+function next(){ st.i++; if(st.i>=Q.length) return result(); (Q[st.i].l!==Q[st.i-1].l)?levelDone(Q[st.i-1].l):ask(); }
+function levelDone(l){
+  const L=LEVELS[l], g=st.good[l], medal=g>=5;
+  S.innerHTML=`<div class="card splash"><div class="big">${medal?L.e:'🙂'}</div><h1>Level ${l+1} klaar: ${g}/6 goed</h1>
+  <p>${medal?`Je verdient de <b>${['bronzen','zilveren','gouden','diamanten'][l]} medaille</b>!`:'Nog geen medaille: daarvoor heb je 5 van de 6 goed nodig. Lees de uitwerkingen nog eens na.'}</p>
+  <p class="m">Score tot nu toe: ⭐ ${st.score}</p><button class="btn go" id="go">Door naar level ${l+2} ▶</button></div>`;
+  if(medal){ confetti(30); sOk(); } $('#go').onclick=splash;
+}
+function result(){ $('#nav').innerHTML='';
+  clearInterval(tmr);
+  const n=st.good.reduce((a,b)=>a+b,0), tot=st.log.length||1, cijfer=Math.round((1+9*n/tot)*10)/10, hi=high(), rec=st.score>hi;
+  if(rec) localStorage.setItem('sk34quiz2-high',st.score);
+  const secs=Math.round((Date.now()-st.t0)/1000), wrong=st.log.filter(x=>!x.ok);
+  S.innerHTML=`<div class="card splash"><h1>🏁 Klaar!</h1><div class="m">Jouw cijfer</div><div class="grade">${cijfer.toFixed(1).replace('.',',')}</div>
+  <p>${n} van ${st.log.length} beantwoorde vragen goed · ⭐ <b>${st.score}</b> punten${rec?' · 🏆 <b>NIEUWE HIGHSCORE!</b>':` · highscore ${hi}`} · langste streak 🔥 ${st.best} · tijd ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
+  <div class="medals">${LEVELS.map((L,l)=>st.good[l]>=5?L.e:'▫️').join(' ')}</div>
+  <table style="margin-top:14px"><tr><th>Level</th><th>Goed</th><th>Gem. tijd per vraag</th></tr>${LEVELS.map((L,l)=>`<tr><td>${L.e} ${L.n} – ${L.sub}</td><td>${st.log.some(x=>x.q.l===l)?st.good[l]+'/'+st.log.filter(x=>x.q.l===l).length:'–'}</td><td>⏱️ ${(()=>{const a=st.log.filter(x=>x.q.l===l);return mmss(a.reduce((s,x)=>s+x.secs,0)/(a.length||1));})()}</td></tr>`).join('')}</table>
+  <p>${cijfer>=8?'🌟 Uitstekend, jij bent klaar voor de toets!':cijfer>=5.5?'👍 Voldoende! Bekijk hieronder wat er misging.':'💪 Nog even oefenen: lees de uitwerkingen hieronder en probeer opnieuw.'}</p>
+  <button class="btn go" id="again">🔁 Nog een keer</button></div>
+  ${wrong.length?`<div class="card"><h2>📝 Nakijken: ${wrong.length} vraag/vragen fout</h2>${wrong.map(w=>`<div class="fb bad show"><b>${LEVELS[w.q.l].e} ${w.q.q}</b> <i>(⏱️ ${mmss(w.secs)})</i><br>Juist: <b>${w.q.opts[0]}</b><br>${solBox(w.q.u)}</div>`).join('')}</div>`:'<div class="card splash"><h2>💎 Foutloos!</h2></div>'}`;
+  $('#again').onclick=()=>start(0); if(cijfer>=5.5) confetti(rec?120:60);
+}
+document.addEventListener('keydown',e=>{
+  if(!st) return; const k='ABCD1234'.indexOf(e.key.toUpperCase());
+  if(k>=0&&st.cur&&!st.cur.done&&document.querySelector('.opt')){ const b=document.querySelectorAll('.opt')[k%4]; if(b&&!b.disabled) b.click(); }
+  else if(e.key==='Enter'){ const n=$('#nx')||$('#go'); if(n&&n.style.display!=='none'){ e.preventDefault(); n.click(); } }
+});
+intro();
+</script>
+</body></html>
