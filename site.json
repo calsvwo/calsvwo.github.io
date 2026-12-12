@@ -38,7 +38,10 @@
             "added": "2026-11-30" },
           { "id": "h4", "name": "Hoofdstuk 4 – Zouten en zoutoplossingen", "emoji": "🧂",
             "desc": "Formules en namen van zouten, zouten in water, oplos- en indampvergelijkingen (4.1–4.2). Met rekenvoorbeelden en 4 oefentoetsen.",
-            "added": "2026-11-30" }
+            "added": "2026-11-30" },
+          { "id": "oefentoets", "name": "Oefentoetsen", "emoji": "📝",
+            "desc": "Extra moeilijke oefentoetsen als spel, op het niveau van de lastigste opgaven uit het boek: 3.4 Oplossen en 4.2 Zouten en water (elk 24 vragen, met uitwerkingen).",
+            "added": "2026-12-12" }
         ] }
       ] },
       { "id": "aardrijkskunde", "name": "Aardrijkskunde", "emoji": "🌎", "desc": "Gebieden: Zuid-Amerika", "teas": [

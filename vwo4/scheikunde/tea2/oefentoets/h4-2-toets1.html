@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.2 Zouten en water · Toets 1 (moeilijk) · Scheikunde</title>
+<style>
+:root{--bg:#0b1020;--p:#161d36;--p2:#1f2849;--t:#e8ecff;--m:#9aa5cf;--a:#5eead4;--g:#22c55e;--r:#ef4444;--y:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 20% 0,#24306b,#0b1020 60%);color:var(--t);min-height:100vh}
+.wrap{max-width:860px;margin:auto;padding:18px}
+.card{background:var(--p);border:1px solid #2c3766;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 10px 30px #0006}
+h1{margin:.2em 0;font-size:2rem}.m{color:var(--m)}
+.btn{background:var(--p2);color:var(--t);border:1px solid #3b4780;border-radius:12px;padding:10px 16px;font-size:1rem;cursor:pointer}
+.btn:hover{border-color:var(--a)}.btn.go{background:linear-gradient(90deg,#14b8a6,#6366f1);border:none;font-weight:800;font-size:1.1rem;padding:12px 24px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.rung{border-radius:14px;padding:12px;text-align:center;font-weight:700;border:2px solid #fff2}
+.rung small{display:block;font-weight:400;color:#fffc;margin-top:4px}
+.L1{background:linear-gradient(135deg,#7c4a1e,#b87333)}.L2{background:linear-gradient(135deg,#6b7280,#cbd5e1);color:#111}.L2 small{color:#222}
+.L3{background:linear-gradient(135deg,#a16207,#facc15);color:#111}.L3 small{color:#222}.L4{background:linear-gradient(135deg,#0e7490,#a5f3fc);color:#062}.L4 small{color:#033}
+.hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-weight:700}
+.hud .pill{background:var(--p2);border-radius:99px;padding:6px 12px}
+.prog{height:8px;background:#2c3766;border-radius:99px;overflow:hidden;margin-top:10px}.prog div{height:100%;background:var(--a);transition:width .4s}
+.qhead{display:flex;gap:16px;align-items:center}
+.timer{position:relative;width:74px;height:74px;flex:none}.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.timer b{font-size:1.15rem}
+.qtext{font-size:1.15rem;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--p2);border:2px solid #3b4780;border-radius:14px;padding:12px 14px;color:var(--t);font-size:1rem;cursor:pointer;transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--a)}
+.opt .k{background:#0b1020;border-radius:8px;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.ok{background:#14532d;border-color:var(--g)}.opt.bad{background:#5b1414;border-color:var(--r)}.opt.gone{visibility:hidden}
+.jokers{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;padding:14px;border-radius:12px;display:none;line-height:1.55}.fb.show{display:block}
+.fb.ok{background:#0f2e1c;border-left:5px solid var(--g)}.fb.bad{background:#2e0f0f;border-left:5px solid var(--r)}
+.splash{text-align:center;padding:40px 20px}.splash .big{font-size:4rem}
+.medals{font-size:2.4rem;letter-spacing:6px}.grade{font-size:4.5rem;font-weight:900;color:var(--y)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #2c3766;padding:6px;text-align:left}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.5);font-size:2.4rem;font-weight:900;opacity:0;pointer-events:none;transition:all .5s;z-index:9;text-shadow:0 4px 20px #000}
+.pop.show{opacity:1;transform:translate(-50%,-80%) scale(1)}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;animation:fall linear forwards;z-index:8;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.en{color:var(--m);font-size:.9rem;font-style:italic;margin-top:6px}
+.btn.sol{margin-top:12px;padding:6px 12px;font-size:.95rem}.solu{margin-top:10px;padding-top:10px;border-top:1px dashed #3b4780}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}.nav .btn{padding:6px 12px;font-size:.9rem}.nav .btn.on{border-color:var(--a);background:#134e4a}
+kbd{background:#2c3766;border-radius:4px;padding:0 6px}
+</style></head><body><div class="wrap">
+<a href="index.html" style="display:inline-block;margin:6px 0 0;color:#9aa5cf;text-decoration:none;font-weight:700">← Alle oefentoetsen</a>
+<div class="nav" id="nav"></div>
+<div id="screen"></div>
+</div><div class="pop" id="pop"></div>
+<script>
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const LEVELS=[
+ {n:'Brons',c:'L1',e:'🥉',t:0,pts:100,sub:'Hydratatie & notaties'},
+ {n:'Zilver',c:'L2',e:'🥈',t:0,pts:200,sub:'Binas 45A (oplosbaarheid) & 65B (kleur)'},
+ {n:'Goud',c:'L3',e:'🥇',t:0,pts:300,sub:'Rekenen met mol en gram'},
+ {n:'Diamant',c:'L4',e:'💎',t:0,pts:400,sub:'C-opgaven: hydraten, dubbelzouten & valkuilen'}];
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const Q=[
+// ---------- LEVEL 1 BRONS ----------
+{l:0,p:'4.2 · vgl. opgave 18',q:'Je lost magnesiumnitraat op in water. Hoe zijn de watermoleculen gericht rond de ionen?',
+ en:'Magnesium nitrate dissolves. How are the water molecules oriented around the ions?',
+ opts:['Rond Mg<sup>2+</sup> wijst het O-atoom (δ−) naar het ion; rond NO<sub>3</sub><sup>−</sup> wijst een H-atoom (δ+) naar het ion.','Rond Mg<sup>2+</sup> wijzen de H-atomen naar het ion; rond NO<sub>3</sub><sup>−</sup> wijst het O-atoom naar het ion.','Rond beide ionen wijst het O-atoom naar het ion.','Rond beide ionen wijzen de H-atomen naar het ion.'],
+ h:'Tegengestelde ladingen trekken elkaar aan. Welke kant van H<sub>2</sub>O is δ−?',
+ u:'In water is O δ− en zijn de H-atomen δ+.<br>Positief ion Mg<sup>2+</sup> → trekt de <b>O-kant</b> aan. Negatief ion NO<sub>3</sub><sup>−</sup> → trekt een <b>H-kant</b> aan.<br>Dit heet een ion-dipoolbinding.'},
+{l:0,p:'4.2 · vgl. opgave 21',q:'Welke notatie geeft een oplossing van ijzer(III)chloride juist weer?',
+ en:'Which notation correctly represents an iron(III) chloride solution?',
+ opts:['Fe<sup>3+</sup> (aq) + 3 Cl<sup>−</sup> (aq)','FeCl<sub>3</sub> (aq)','Fe<sup>3+</sup> (aq) + Cl<sub>3</sub><sup>3−</sup> (aq)','Fe<sup>3+</sup> (aq) + 3 Cl<sup>−</sup> (l)'],
+ h:'Een opgelost zout schrijf je als losse gehydrateerde ionen.',
+ u:'Een zoutoplossing bevat losse ionen, elk met (aq). FeCl<sub>3</sub> geeft 1 Fe<sup>3+</sup> en 3 losse Cl<sup>−</sup>-ionen: <b>Fe<sup>3+</sup> (aq) + 3 Cl<sup>−</sup> (aq)</b>.<br>Cl<sub>3</sub><sup>3−</sup> bestaat niet, en (l) is fout voor opgeloste ionen.'},
+{l:0,p:'4.2 · samengestelde ionen',q:'Wat is de juiste oplosvergelijking van ammoniumfosfaat?',
+ en:'What is the correct dissolving equation of ammonium phosphate?',
+ opts:['(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub> (s) → 3 NH<sub>4</sub><sup>+</sup> (aq) + PO<sub>4</sub><sup>3−</sup> (aq)','(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub> (s) → 3 N<sup>3−</sup> (aq) + 12 H<sup>+</sup> (aq) + PO<sub>4</sub><sup>3−</sup> (aq)','(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub> (s) → NH<sub>4</sub><sup>+</sup> (aq) + PO<sub>4</sub><sup>3−</sup> (aq)','(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub> (s) + 3 H<sub>2</sub>O (l) → 3 NH<sub>4</sub><sup>+</sup> (aq) + PO<sub>4</sub><sup>3−</sup> (aq)'],
+ h:'Samengestelde ionen blijven heel. Klopt de lading?',
+ u:'NH<sub>4</sub><sup>+</sup> en PO<sub>4</sub><sup>3−</sup> zijn samengestelde ionen: de atoombindingen erin blijven heel.<br>Lading: 3 × (+1) + (−3) = 0, dus 3 NH<sub>4</sub><sup>+</sup> per PO<sub>4</sub><sup>3−</sup>. Water schrijf je niet op.<br><b>(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub> (s) → 3 NH<sub>4</sub><sup>+</sup> (aq) + PO<sub>4</sub><sup>3−</sup> (aq)</b>'},
+{l:0,p:'4.2 · zouthydraat',q:'Wat is het verschil tussen een zouthydraat en een zoutoplossing?',
+ en:'What is the difference between a salt hydrate and a salt solution?',
+ opts:['Een zouthydraat is een vaste stof met watermoleculen in het ionrooster; in een oplossing zijn de ionen los en omringd door watermoleculen.','Een zouthydraat is een oplossing met heel weinig water.','In een zouthydraat zijn de ionen gehydrateerd en hebben ze (aq).','Er is geen verschil: beide bevatten zout en water.'],
+ h:'Welke van de twee is nog een vaste stof?',
+ u:'Zouthydraat (bijv. CuSO<sub>4</sub>·5H<sub>2</sub>O (s)): het ionrooster blijft bestaan, het water zit als <b>kristalwater</b> tussen de ionen. Het is nog een <b>vaste stof</b>.<br>Oplossing: het ionrooster is afgebroken; de ionen zijn los en gehydrateerd (aq).'},
+{l:0,p:'4.2 · geleiding',q:'Vast natriumchloride geleidt geen stroom, een natriumchloride-oplossing wel. Wat is de verklaring op microniveau?',
+ en:'Solid NaCl does not conduct, a NaCl solution does. What is the micro-level explanation?',
+ opts:['In de oplossing kunnen de ionen vrij bewegen; in de vaste stof zitten ze vast in het ionrooster.','In de oplossing zijn er vrije elektronen.','Watermoleculen zijn geladen en vervoeren de stroom.','In de vaste stof zijn er geen ionen, alleen NaCl-moleculen.'],
+ h:'Stroom = bewegende geladen deeltjes.',
+ u:'Voor stroom heb je <b>vrij bewegende geladen deeltjes</b> nodig.<br>Vast NaCl bevat wel ionen, maar die zitten vast in het rooster. Opgelost zijn de ionen los (gehydrateerd) en kunnen ze bewegen.<br>Zouten bestaan niet uit moleculen, en watermoleculen zijn neutraal (wel dipool).'},
+{l:0,p:'4.2 · indampvergelijking',q:'Je dampt een oplossing van ijzer(III)sulfaat in. Wat is de juiste indampvergelijking?',
+ en:'You evaporate an iron(III) sulfate solution. What is the correct evaporation equation?',
+ opts:['2 Fe<sup>3+</sup> (aq) + 3 SO<sub>4</sub><sup>2−</sup> (aq) → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (s)','Fe<sup>3+</sup> (aq) + SO<sub>4</sub><sup>2−</sup> (aq) → FeSO<sub>4</sub> (s)','Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (s) → 2 Fe<sup>3+</sup> (aq) + 3 SO<sub>4</sub><sup>2−</sup> (aq)','3 Fe<sup>3+</sup> (aq) + 2 SO<sub>4</sub><sup>2−</sup> (aq) → Fe<sub>3</sub>(SO<sub>4</sub>)<sub>2</sub> (s)'],
+ h:'Eerst de verhoudingsformule: Fe<sup>3+</sup> en SO<sub>4</sub><sup>2−</sup>. Indampen = ionen (aq) → vast zout.',
+ u:'Lading: 2 × (+3) = +6 en 3 × (−2) = −6 → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>.<br>Indampen is het omgekeerde van oplossen: <b>2 Fe<sup>3+</sup> (aq) + 3 SO<sub>4</sub><sup>2−</sup> (aq) → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (s)</b>.<br>De derde optie is een oplosvergelijking.'},
+// ---------- LEVEL 2 ZILVER ----------
+{l:1,p:'4.2 · Binas 45A',q:'Welk van deze zouten lost <b>goed</b> op in water?',
+ en:'Which of these salts dissolves well in water?',
+ opts:['lood(II)nitraat','calciumcarbonaat','zilverchloride','bariumsulfaat'],
+ h:'Welke negatieve ionen geven (bijna) altijd goed oplosbare zouten?',
+ u:'Binas 45A: CaCO<sub>3</sub> s, AgCl s, BaSO<sub>4</sub> s.<br>Nitraatzouten lossen (bijna) allemaal goed op → <b>Pb(NO<sub>3</sub>)<sub>2</sub>: g</b>. Lood(II) maakt met veel andere ionen slecht oplosbare zouten, maar met nitraat niet.'},
+{l:1,p:'4.2 · vgl. opgave 23',q:'Je krijgt een witte vaste stof: natriumcarbonaat óf calciumcarbonaat. Hoe kom je er het eenvoudigst achter welke het is?',
+ en:'A white solid is either sodium carbonate or calcium carbonate. What is the simplest way to find out?',
+ opts:['Water toevoegen en schudden: lost het op, dan is het natriumcarbonaat; blijft het troebel, dan calciumcarbonaat.','Kijken naar de kleur in Binas 65B.','Wit kopersulfaat toevoegen: wordt het blauw, dan is het natriumcarbonaat.','Het verwarmen: natriumcarbonaat wordt blauw.'],
+ h:'Zoek beide zouten op in Binas 45A.',
+ u:'Binas 45A: Na<sub>2</sub>CO<sub>3</sub> <b>g</b> (natriumzouten lossen bijna altijd goed op), CaCO<sub>3</sub> <b>s</b>.<br>Dus water toevoegen: <b>helder → natriumcarbonaat</b>, witte vaste stof blijft → calciumcarbonaat.<br>Beide zijn wit, dus kleur helpt niet; wit kopersulfaat toont alleen water aan.'},
+{l:1,p:'4.2 · Binas 65B',q:'Welke van deze oplossingen is <b>kleurloos</b>?',
+ en:'Which of these solutions is colourless?',
+ opts:['zinksulfaat-oplossing','koper(II)sulfaat-oplossing','kaliumpermanganaat-oplossing','kaliumdichromaat-oplossing'],
+ h:'Staat een ion niet in Binas 65B, dan is het kleurloos.',
+ u:'Cu<sup>2+</sup> (aq) is blauw, MnO<sub>4</sub><sup>−</sup> (aq) paars, Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> (aq) oranje.<br>Zn<sup>2+</sup>, K<sup>+</sup> en SO<sub>4</sub><sup>2−</sup> geven geen kleur → <b>zinksulfaat-oplossing</b> is kleurloos.'},
+{l:1,p:'4.2 · vgl. opgave 26',q:'Een oplossing van kaliumchromaat, K<sub>2</sub>CrO<sub>4</sub>, is geel. Welk deeltje veroorzaakt die kleur?',
+ en:'A potassium chromate solution is yellow. Which particle causes the colour?',
+ opts:['CrO<sub>4</sub><sup>2−</sup> (aq)','K<sup>+</sup> (aq)','Cr<sup>6+</sup> (aq)','K<sub>2</sub>CrO<sub>4</sub> (aq)'],
+ h:'Welke ionen zitten er in de oplossing, en welke staat in Binas 65B?',
+ u:'K<sub>2</sub>CrO<sub>4</sub> (s) → 2 K<sup>+</sup> (aq) + CrO<sub>4</sub><sup>2−</sup> (aq). Het chromaation blijft heel (samengesteld ion).<br>K<sup>+</sup> (aq) staat niet in 65B → kleurloos. Dus de kleur komt van <b>CrO<sub>4</sub><sup>2−</sup> (aq)</b>. "K<sub>2</sub>CrO<sub>4</sub> (aq)" bestaat niet: een opgelost zout schrijf je als ionen.'},
+{l:1,p:'4.2 · reagens',q:'Blauw kobalt(II)chloridepapier wordt roze als je er een druppel van een kleurloze vloeistof op doet. Wat mag je concluderen?',
+ en:'Blue cobalt(II) chloride paper turns pink with a drop of a colourless liquid. What can you conclude?',
+ opts:['De vloeistof bevat water.','De vloeistof is zuiver water.','De vloeistof bevat een zout.','De vloeistof is hydrofoob.'],
+ h:'Een reagens toont één stof aan. Zegt het iets over wat er nog méér in zit?',
+ u:'CoCl<sub>2</sub> (blauw) neemt kristalwater op → CoCl<sub>2</sub>·6H<sub>2</sub>O (roze/rood). Het is een reagens op <b>water</b>.<br>Je weet dus alleen dat er water in zit. Of het <i>zuiver</i> water is (of bijvoorbeeld een suikeroplossing), kun je hiermee niet zeggen.'},
+{l:1,p:'4.2 · vgl. opgave 22',q:'Welke twee van deze zouten lossen volgens Binas 45A <b>goed</b> op: magnesiumhydroxide, bariumhydroxide, calciumsulfaat, zilvernitraat?',
+ en:'Which two of these salts dissolve well according to Binas 45A?',
+ opts:['bariumhydroxide en zilvernitraat','magnesiumhydroxide en calciumsulfaat','calciumsulfaat en zilvernitraat','magnesiumhydroxide en bariumhydroxide'],
+ h:'Denk aan barietwater (opgave 25). Calciumsulfaat heeft een "m".',
+ u:'Binas 45A: Mg(OH)<sub>2</sub> <b>s</b>, Ba(OH)<sub>2</sub> <b>g</b> (barietwater is een oplossing ervan), CaSO<sub>4</sub> <b>m</b> (matig), AgNO<sub>3</sub> <b>g</b> (nitraat).<br>Dus <b>bariumhydroxide en zilvernitraat</b>.'},
+// ---------- LEVEL 3 GOUD ----------
+{l:2,p:'4.2 · vgl. opgave 24',q:'Je lost 0,35 mol ijzer(III)sulfaat op in water. Hoeveel mol ionen bevat de oplossing in totaal?',
+ en:'You dissolve 0.35 mol iron(III) sulfate. How many mol of ions does the solution contain in total?',
+ opts:['1,75 mol','0,35 mol','0,70 mol','1,05 mol'],
+ h:'Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> → 2 Fe<sup>3+</sup> + 3 SO<sub>4</sub><sup>2−</sup>.',
+ u:'Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (s) → 2 Fe<sup>3+</sup> (aq) + 3 SO<sub>4</sub><sup>2−</sup> (aq): 5 mol ionen per mol zout.<br>Fe<sup>3+</sup>: 2 × 0,35 = 0,70 mol; SO<sub>4</sub><sup>2−</sup>: 3 × 0,35 = 1,05 mol.<br>Totaal: 5 × 0,35 = <b>1,75 mol</b>.'},
+{l:2,p:'4.2 · gram → mol ionen',q:'Je lost 8,50 g calciumnitraat op in water. Hoeveel mol nitraationen komen er in de oplossing?',
+ en:'You dissolve 8.50 g calcium nitrate. How many mol nitrate ions are in the solution?',
+ opts:['0,104 mol','0,0518 mol','0,155 mol','0,137 mol'],
+ h:'Formule Ca(NO<sub>3</sub>)<sub>2</sub>. Eerst M, dan n, dan × 2.',
+ u:'M(Ca(NO<sub>3</sub>)<sub>2</sub>) = 40,08 + 2 × (14,01 + 3 × 16,00) = 164,1 g mol⁻¹<br>n(zout) = 8,50 / 164,1 = 0,0518 mol<br>Ca(NO<sub>3</sub>)<sub>2</sub> → Ca<sup>2+</sup> + 2 NO<sub>3</sub><sup>−</sup> → n(NO<sub>3</sub><sup>−</sup>) = 2 × 0,0518 = <b>0,104 mol</b>.<br>0,0518 is het zout zelf; 0,155 is het totaal aantal mol ionen.'},
+{l:2,p:'4.2 · vergelijken',q:'Welke oplossing bevat de <b>meeste</b> mol ionen?',
+ en:'Which solution contains the most mol of ions?',
+ opts:['0,10 mol Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> opgelost','0,15 mol CaCl<sub>2</sub> opgelost','0,22 mol KNO<sub>3</sub> opgelost','0,12 mol Na<sub>3</sub>PO<sub>4</sub> opgelost'],
+ h:'Reken per zout uit hoeveel ionen er per formule-eenheid ontstaan.',
+ u:'Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>: 5 ionen → 5 × 0,10 = <b>0,50 mol</b><br>CaCl<sub>2</sub>: 3 → 0,45 mol<br>KNO<sub>3</sub>: 2 → 0,44 mol (NO<sub>3</sub><sup>−</sup> blijft heel!)<br>Na<sub>3</sub>PO<sub>4</sub>: 4 → 0,48 mol<br>Dus <b>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></b>.'},
+{l:2,p:'4.2 · terugrekenen',q:'Na het oplossen van aluminiumchloride bevat een oplossing 0,60 mol Cl<sup>−</sup>-ionen. Hoeveel gram aluminiumchloride is er opgelost?',
+ en:'After dissolving aluminium chloride, a solution contains 0.60 mol Cl− ions. How many grams of aluminium chloride were dissolved?',
+ opts:['27 g','80 g','40 g','8,9 g'],
+ h:'AlCl<sub>3</sub> → Al<sup>3+</sup> + 3 Cl<sup>−</sup>. Hoeveel mol AlCl<sub>3</sub> hoort bij 0,60 mol Cl<sup>−</sup>?',
+ u:'AlCl<sub>3</sub> (s) → Al<sup>3+</sup> (aq) + 3 Cl<sup>−</sup> (aq), dus n(AlCl<sub>3</sub>) = 0,60 / 3 = 0,20 mol.<br>M(AlCl<sub>3</sub>) = 26,98 + 3 × 35,45 = 133,3 g mol⁻¹<br>m = 0,20 × 133,3 = 26,7 g → <b>27 g</b>.<br>80 g krijg je als je vergeet te delen door 3.'},
+{l:2,p:'4.2 · vgl. opgave 16c',q:'Watervrij koper(II)sulfaat neemt 5 mol water per mol op. Hoeveel gram watervrij CuSO<sub>4</sub> heb je minstens nodig om 9,0 g water te binden?',
+ en:'Anhydrous copper(II) sulfate takes up 5 mol water per mol. How many grams of CuSO4 do you need at least to bind 9.0 g water?',
+ opts:['16 g','80 g','3,2 g','1,8 g'],
+ h:'n(H<sub>2</sub>O) = 9,0 / 18,02. Dan delen door 5.',
+ u:'n(H<sub>2</sub>O) = 9,0 / 18,02 = 0,499 mol<br>n(CuSO<sub>4</sub>) = 0,499 / 5 = 0,0999 mol<br>M(CuSO<sub>4</sub>) = 63,55 + 32,06 + 4 × 16,00 = 159,6 g mol⁻¹<br>m = 0,0999 × 159,6 = 15,9 g → <b>16 g</b>.<br>80 g: vergeten te delen door 5.'},
+{l:2,p:'4.2 · massapercentage kristalwater',q:'Bereken het massapercentage kristalwater in CoCl<sub>2</sub>·6H<sub>2</sub>O.',
+ en:'Calculate the mass percentage of water of crystallisation in CoCl2·6H2O.',
+ opts:['45,4%','83,3%','7,6%','54,6%'],
+ h:'M(CoCl<sub>2</sub>·6H<sub>2</sub>O) = M(CoCl<sub>2</sub>) + 6 × M(H<sub>2</sub>O).',
+ u:'M(CoCl<sub>2</sub>) = 58,93 + 2 × 35,45 = 129,83 g mol⁻¹<br>6 × M(H<sub>2</sub>O) = 6 × 18,02 = 108,1 g mol⁻¹<br>M(hydraat) = 237,9 g mol⁻¹<br>% water = 108,1 / 237,9 × 100% = <b>45,4%</b>.<br>54,6% is het percentage CoCl<sub>2</sub>.'},
+// ---------- LEVEL 4 DIAMANT ----------
+{l:3,p:'4.2 · vgl. proef 4.4',q:'Je verwarmt 2,44 g bariumchloride-hydraat, BaCl<sub>2</sub>·<i>n</i>H<sub>2</sub>O, tot al het kristalwater weg is. Er blijft 2,08 g watervrij BaCl<sub>2</sub> over. Hoe groot is <i>n</i>?',
+ en:'Heating 2.44 g BaCl2·nH2O until all water is gone leaves 2.08 g BaCl2. What is n?',
+ opts:['2','1','6','10'],
+ h:'m(water) = 2,44 − 2,08. Bereken mol water en mol BaCl<sub>2</sub> en deel.',
+ u:'m(H<sub>2</sub>O) = 2,44 − 2,08 = 0,36 g → n = 0,36 / 18,02 = 0,0200 mol<br>M(BaCl<sub>2</sub>) = 137,33 + 2 × 35,45 = 208,2 g mol⁻¹ → n = 2,08 / 208,2 = 0,00999 mol<br><i>n</i> = 0,0200 / 0,00999 = 2,0 → <b>BaCl<sub>2</sub>·2H<sub>2</sub>O</b>.'},
+{l:3,p:'4.2 · vgl. opgave 27',q:'Een zout is slecht oplosbaar als er minder dan 0,01 mol per liter oplost. In 200 mL water lost bij kamertemperatuur maximaal 0,42 g calciumsulfaat op. Welke conclusie klopt?',
+ en:'Poorly soluble = less than 0.01 mol per litre. At most 0.42 g calcium sulfate dissolves in 200 mL water. Which conclusion is right?',
+ opts:['0,015 mol per liter → niet slecht oplosbaar (matig)','0,0031 mol per liter → slecht oplosbaar','0,015 mol per liter → slecht oplosbaar','0,00062 mol per liter → slecht oplosbaar'],
+ h:'Eerst mol in 200 mL, dan omrekenen naar 1 L (× 5).',
+ u:'M(CaSO<sub>4</sub>) = 40,08 + 32,06 + 4 × 16,00 = 136,1 g mol⁻¹<br>n = 0,42 / 136,1 = 3,09·10⁻³ mol in 200 mL<br>per liter: 3,09·10⁻³ × (1000 / 200) = 0,0154 mol → <b>0,015 mol L⁻¹</b><br>0,015 > 0,01 → <b>niet slecht</b> oplosbaar. Klopt met Binas 45A: CaSO<sub>4</sub> = <b>m</b>.<br>0,0031 krijg je als je vergeet om te rekenen naar 1 liter.'},
+{l:3,p:'4.2 · vgl. opgave 28',q:'Soda, Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O, lost op in veel water. Wat is de juiste oplosvergelijking?',
+ en:'Washing soda, Na2CO3·10H2O, dissolves in plenty of water. What is the correct dissolving equation?',
+ opts:['Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O (s) → 2 Na<sup>+</sup> (aq) + CO<sub>3</sub><sup>2−</sup> (aq) + 10 H<sub>2</sub>O (l)','Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O (s) → 2 Na<sup>+</sup> (aq) + CO<sub>3</sub><sup>2−</sup> (aq)','Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O (s) → Na<sub>2</sub><sup>2+</sup> (aq) + CO<sub>3</sub><sup>2−</sup> (aq) + 10 H<sub>2</sub>O (aq)','Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O (s) → 2 Na<sup>+</sup> (aq) + C<sup>4+</sup> (aq) + 3 O<sup>2−</sup> (aq) + 10 H<sub>2</sub>O (l)'],
+ h:'Het kristalwater komt vrij als gewoon water. Moet het dan in de vergelijking?',
+ u:'Het ionrooster valt uiteen: 2 Na<sup>+</sup> (aq) en CO<sub>3</sub><sup>2−</sup> (aq) (samengesteld ion blijft heel).<br>Het kristalwater wordt gewoon vloeibaar water: <b>+ 10 H<sub>2</sub>O (l)</b>. Zonder dat klopt de vergelijking niet (H en O ontbreken rechts).<br>Controle: 2 Na, 1 C, 13 O, 20 H links en rechts ✔.'},
+{l:3,p:'4.2 · dubbelzout (vgl. opgave 29)',q:'Een dubbelzout bevat NH<sub>4</sub><sup>+</sup>-, Fe<sup>3+</sup>- en SO<sub>4</sub><sup>2−</sup>-ionen, met precies één NH<sub>4</sub><sup>+</sup> en één Fe<sup>3+</sup> per formule-eenheid. Wat is de oplosvergelijking?',
+ en:'A double salt contains NH4+, Fe3+ and SO4 2− ions, one NH4+ and one Fe3+ per formula unit. What is the dissolving equation?',
+ opts:['NH<sub>4</sub>Fe(SO<sub>4</sub>)<sub>2</sub> (s) → NH<sub>4</sub><sup>+</sup> (aq) + Fe<sup>3+</sup> (aq) + 2 SO<sub>4</sub><sup>2−</sup> (aq)','NH<sub>4</sub>FeSO<sub>4</sub> (s) → NH<sub>4</sub><sup>+</sup> (aq) + Fe<sup>3+</sup> (aq) + SO<sub>4</sub><sup>2−</sup> (aq)','NH<sub>4</sub>Fe(SO<sub>4</sub>)<sub>3</sub> (s) → NH<sub>4</sub><sup>+</sup> (aq) + Fe<sup>3+</sup> (aq) + 3 SO<sub>4</sub><sup>2−</sup> (aq)','NH<sub>4</sub>Fe(SO<sub>4</sub>)<sub>2</sub> (s) → NH<sub>4</sub>Fe<sup>4+</sup> (aq) + 2 SO<sub>4</sub><sup>2−</sup> (aq)'],
+ h:'Positieve lading: +1 + 3 = +4. Hoeveel SO<sub>4</sub><sup>2−</sup> heb je nodig?',
+ u:'Positief: +1 + 3 = +4. Elk SO<sub>4</sub><sup>2−</sup> is −2 → 2 sulfaationen nodig → NH<sub>4</sub>Fe(SO<sub>4</sub>)<sub>2</sub>.<br>Bij oplossen wordt elk ion apart gehydrateerd: <b>NH<sub>4</sub><sup>+</sup> (aq) + Fe<sup>3+</sup> (aq) + 2 SO<sub>4</sub><sup>2−</sup> (aq)</b>. Lading: +1 + 3 − 4 = 0 ✔.'},
+{l:3,p:'4.2 · vgl. opgave 19e',q:'Voeg je ammonia toe aan een koper(II)sulfaat-oplossing, dan ontstaat het donkerblauwe Cu(NH<sub>3</sub>)<sub>4</sub><sup>2+</sup>. Hoe zijn de NH<sub>3</sub>-moleculen gericht naar het Cu<sup>2+</sup>-ion?',
+ en:'Adding ammonia to copper(II) sulfate gives dark-blue Cu(NH3)4 2+. How are the NH3 molecules oriented towards Cu2+?',
+ opts:['Met het N-atoom (δ−) naar Cu<sup>2+</sup>, de H-atomen naar buiten','Met de H-atomen (δ+) naar Cu<sup>2+</sup>, het N-atoom naar buiten','Met één H-atoom en het N-atoom naar Cu<sup>2+</sup>','Willekeurig: NH<sub>3</sub> is geen dipool'],
+ h:'N is elektronegatiever dan H. Welke kant van NH<sub>3</sub> is dus negatief?',
+ u:'In NH<sub>3</sub> trekt N de elektronen naar zich toe: N is δ−, de H-atomen zijn δ+. NH<sub>3</sub> is een dipool (net als water).<br>Cu<sup>2+</sup> is positief → trekt de <b>N-kant</b> aan; de drie H-atomen wijzen naar buiten.'},
+{l:3,p:'4.2 · valkuil hydraat',q:'Je lost 10,0 g blauw kopersulfaat (CuSO<sub>4</sub>·5H<sub>2</sub>O) op in water. Hoeveel mol Cu<sup>2+</sup>-ionen komen er in de oplossing?',
+ en:'You dissolve 10.0 g blue copper sulfate (CuSO4·5H2O). How many mol Cu2+ ions are in the solution?',
+ opts:['0,0400 mol','0,0627 mol','0,200 mol','0,0801 mol'],
+ h:'Blauw kopersulfaat is het hydraat: gebruik de molaire massa mét kristalwater.',
+ u:'M(CuSO<sub>4</sub>·5H<sub>2</sub>O) = 159,61 + 5 × 18,02 = 249,7 g mol⁻¹<br>n = 10,0 / 249,7 = 0,0400 mol; per formule-eenheid 1 Cu<sup>2+</sup> → <b>0,0400 mol</b>.<br>0,0627 mol krijg je als je per ongeluk M(CuSO<sub>4</sub>) = 159,6 gebruikt: dan reken je het kristalwater mee als kopersulfaat.'},
+];
+
+</script>
+<script>
+const $=s=>document.querySelector(s), S=$('#screen'), KEYS='ABCD';
+let st, tmr, ac;
+function beep(f,d,type='sine',v=.15){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain(); o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);
+  o.start(); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d); o.stop(ac.currentTime+d);}catch(e){} }
+const sOk=()=>{beep(660,.12);setTimeout(()=>beep(990,.18),110)}, sBad=()=>beep(160,.35,'sawtooth',.1), sTick=()=>beep(1200,.04,'square',.05);
+function pop(t,c){ const p=$('#pop'); p.textContent=t; p.style.color=c||'#fff'; p.classList.add('show'); setTimeout(()=>p.classList.remove('show'),900); }
+function confetti(n=60){ for(let i=0;i<n;i++){ const e=document.createElement('div'); e.className='confetti';
+  e.textContent=['🎉','⭐','💎','🥇','✨'][i%5]; e.style.left=Math.random()*100+'vw'; e.style.animationDuration=(2+Math.random()*2)+'s';
+  document.body.appendChild(e); setTimeout(()=>e.remove(),4500);} }
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const high=()=>+localStorage.getItem('sk42quiz-high')||0;
+
+function intro(){
+  S.innerHTML=`<div class="card"><h1>🧂 4.2 Zouten en water · Toets 1 (moeilijk)</h1>
+  <p class="m">Toets 1: 24 vragen op het niveau van de B- en C-opgaven uit het boek (15–29): hydratatie, oplos- en indampvergelijkingen, Binas 45A en 65B, rekenen met mol ionen en zouthydraten, en dubbelzouten. Neem de tijd: er is geen tijdslimiet.</p>
+  <div class="ladder">${LEVELS.map(L=>`<div class="rung ${L.c}">${L.e} ${L.n}<small>${L.sub}<br>6 vragen · geen tijdslimiet<br>${L.pts} punten per vraag</small></div>`).join('')}</div>
+  <ul><li>⏱️ <b>Geen tijdslimiet</b>: neem de tijd. Een stopwatch laat zien hoe lang je over elke vraag doet.</li>
+  <li>🔥 <b>Streak</b>: elke goede op rij geeft +10% extra (max +50%).</li>
+  <li>🃏 <b>Jokers</b> (elk 1×): <b>50/50</b> (twee foute weg) en <b>💡 hint</b> (halve punten).</li>
+  <li>🏅 Haal 5 of 6 goed in een level voor de <b>medaille</b> van dat level.</li>
+  <li>⌨️ Antwoorden met <kbd>A</kbd>–<kbd>D</kbd> of <kbd>1</kbd>–<kbd>4</kbd>, verder met <kbd>Enter</kbd>.</li>
+  <li>📝 Houd pen, papier, rekenmachine en Binas (tabel 11, 45A, 65B, 99) klaar.</li></ul>
+  <p>🏆 Jouw highscore: <b>${high()}</b></p><button class="btn go" id="go">▶ Start de quiz</button></div>`;
+  $('#go').onclick=()=>start(0); nav();
+}
+function start(lv=0){ st={i:Q.findIndex(q=>q.l===lv),score:0,streak:0,best:0,good:[0,0,0,0],log:[],jok:{fifty:1,time:1,hint:1},t0:Date.now()}; splash(); }
+// direct naar een level springen; antwoorden van dat level en later worden gewist
+function jump(lv){ clearInterval(tmr); if(!st) return start(lv);
+  st.log=st.log.filter(x=>x.q.l<lv); st.good=[0,1,2,3].map(l=>st.log.filter(x=>x.q.l===l&&x.ok).length);
+  st.streak=0; st.i=Q.findIndex(q=>q.l===lv); splash(); }
+function nav(){ const cur=st&&st.i<Q.length?Q[st.i].l:-1;
+  $('#nav').innerHTML='<span class="m">Ga naar:</span>'+LEVELS.map((L,l)=>`<button class="btn${l===cur?' on':''}" onclick="jump(${l})">${L.e} ${L.n}</button>`).join('')
+   +(st&&st.log.length?'<button class="btn" onclick="clearInterval(tmr);result()">🏁 Stoppen & resultaat</button>':''); }
+function splash(){ nav();
+  const L=LEVELS[Q[st.i].l];
+  S.innerHTML=`<div class="card splash"><div class="big">${L.e}</div><h1>Level ${Q[st.i].l+1}: ${L.n}</h1>
+  <p class="m">${L.sub} · geen tijdslimiet · ${L.pts} punten per vraag</p><button class="btn go" id="go">Ik ben er klaar voor!</button></div>`;
+  $('#go').onclick=ask; beep(440,.15); setTimeout(()=>beep(660,.2),150);
+}
+function ask(){ nav();
+  const q=Q[st.i], L=LEVELS[q.l];
+  st.cur={opts:shuffle(q.opts.map((t,k)=>({t,ok:k===0}))),t0:Date.now(),secs:0,hint:false,done:false};
+  S.innerHTML=`<div class="card"><div class="hud"><span class="pill">${L.e} ${L.n}</span><span class="pill">Vraag ${st.i+1}/${Q.length}</span>
+    <span class="pill">⭐ ${st.score}</span><span class="pill">${st.streak>=2?'🔥 '+st.streak+' op rij':'🔥 0'}</span></div>
+    <div class="prog"><div style="width:${st.i/Q.length*100}%"></div></div></div>
+  <div class="card"><div class="qhead"><div class="timer" id="tm"><svg width="74" height="74"><circle cx="37" cy="37" r="32" stroke="#2c3766" stroke-width="7" fill="none"/>
+    <circle id="ring" cx="37" cy="37" r="32" stroke="#5eead4" stroke-width="7" fill="none" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><b id="tl">0:00</b></div>
+    <div><div class="m">§ ${q.p}</div><div class="qtext">${q.q}</div>${q.en?`<div class="en">🇬🇧 ${q.en}</div>`:''}</div></div>
+    <div class="opts">${st.cur.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${KEYS[k]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <div class="jokers"><button class="btn" id="j50" ${st.jok.fifty?'':'disabled'}>✂️ 50/50</button><button class="btn" id="jh" ${st.jok.hint?'':'disabled'}>💡 Hint</button></div>
+    <div class="fb" id="fb"></div><p><button class="btn go" id="nx" style="display:none">Volgende ▶</button></p></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $('#j50').onclick=()=>{ if(!st.jok.fifty||st.cur.done) return; st.jok.fifty=0; $('#j50').disabled=true;
+    shuffle([...document.querySelectorAll('.opt')].filter(b=>!st.cur.opts[b.dataset.k].ok)).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true;}); };
+  $('#jh').onclick=()=>{ if(!st.jok.hint||st.cur.done) return; st.jok.hint=0; st.cur.hint=true; $('#jh').disabled=true;
+    const f=$('#fb'); f.className='fb show'; f.innerHTML='💡 '+q.h; };
+  clearInterval(tmr); let last=Date.now();
+  tmr=setInterval(()=>{ st.cur.secs=(Date.now()-st.cur.t0)/1000; draw(); },250);
+}
+const solBox=u=>`<button class="btn sol" onclick="togSol(this)">📖 Toon uitwerking</button><div class="solu" hidden><b>Uitwerking:</b><br>${u}</div>`;
+function togSol(b){ const d=b.nextElementSibling; d.hidden=!d.hidden; b.textContent=d.hidden?'📖 Toon uitwerking':'🙈 Verberg uitwerking'; }
+const mmss=x=>{x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+function draw(){ const c=st.cur; $('#tl').textContent=mmss(c.secs);
+  $('#ring').style.strokeDashoffset=201*(1-(c.secs%60)/60); }
+function answer(k){
+  const c=st.cur; if(c.done) return; c.done=true; clearInterval(tmr);
+  const q=Q[st.i], L=LEVELS[q.l], ok=k>=0&&c.opts[k].ok, btns=[...document.querySelectorAll('.opt')];
+  btns.forEach((b,j)=>{ b.disabled=true; if(c.opts[j].ok) b.classList.add('ok'); else if(j===k) b.classList.add('bad'); });
+  document.querySelectorAll('.jokers .btn').forEach(b=>b.disabled=true);
+  let pts=0;
+  if(ok){ st.streak++; st.best=Math.max(st.best,st.streak); st.good[q.l]++;
+    pts=Math.round(L.pts*(1+.1*Math.min(st.streak-1,5))*(c.hint?.5:1)); st.score+=pts; sOk();
+    pop(st.streak>=3?`🔥 ${st.streak} op rij! +${pts}`:`+${pts}`,'#22c55e'); }
+  else { st.streak=0; sBad(); pop('✗','#ef4444'); }
+  c.secs=(Date.now()-c.t0)/1000; draw(); st.log.push({q,ok,secs:c.secs});
+  const f=$('#fb'); f.className='fb show '+(ok?'ok':'bad');
+  f.innerHTML=(ok?`✅ <b>Goed!</b> +${pts} punten${c.hint?' (hint: halve punten)':''}`:'❌ <b>Helaas.</b>'+` Het juiste antwoord is <b>${q.opts[0]}</b>.`)+`<br>⏱️ Tijd voor deze vraag: <b>${mmss(c.secs)}</b><br>${solBox(q.u)}`;
+  const nx=$('#nx'); nx.style.display='inline-block'; nx.textContent=st.i===Q.length-1?'Bekijk resultaat 🏁':'Volgende ▶'; nx.onclick=next; nx.focus();
+}
+function next(){ st.i++; if(st.i>=Q.length) return result(); (Q[st.i].l!==Q[st.i-1].l)?levelDone(Q[st.i-1].l):ask(); }
+function levelDone(l){
+  const L=LEVELS[l], g=st.good[l], medal=g>=5;
+  S.innerHTML=`<div class="card splash"><div class="big">${medal?L.e:'🙂'}</div><h1>Level ${l+1} klaar: ${g}/6 goed</h1>
+  <p>${medal?`Je verdient de <b>${['bronzen','zilveren','gouden','diamanten'][l]} medaille</b>!`:'Nog geen medaille: daarvoor heb je 5 van de 6 goed nodig. Lees de uitwerkingen nog eens na.'}</p>
+  <p class="m">Score tot nu toe: ⭐ ${st.score}</p><button class="btn go" id="go">Door naar level ${l+2} ▶</button></div>`;
+  if(medal){ confetti(30); sOk(); } $('#go').onclick=splash;
+}
+function result(){ $('#nav').innerHTML='';
+  clearInterval(tmr);
+  const n=st.good.reduce((a,b)=>a+b,0), tot=st.log.length||1, cijfer=Math.round((1+9*n/tot)*10)/10, hi=high(), rec=st.score>hi;
+  if(rec) localStorage.setItem('sk42quiz-high',st.score);
+  const secs=Math.round((Date.now()-st.t0)/1000), wrong=st.log.filter(x=>!x.ok);
+  S.innerHTML=`<div class="card splash"><h1>🏁 Klaar!</h1><div class="m">Jouw cijfer</div><div class="grade">${cijfer.toFixed(1).replace('.',',')}</div>
+  <p>${n} van ${st.log.length} beantwoorde vragen goed · ⭐ <b>${st.score}</b> punten${rec?' · 🏆 <b>NIEUWE HIGHSCORE!</b>':` · highscore ${hi}`} · langste streak 🔥 ${st.best} · tijd ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
+  <div class="medals">${LEVELS.map((L,l)=>st.good[l]>=5?L.e:'▫️').join(' ')}</div>
+  <table style="margin-top:14px"><tr><th>Level</th><th>Goed</th><th>Gem. tijd per vraag</th></tr>${LEVELS.map((L,l)=>`<tr><td>${L.e} ${L.n} – ${L.sub}</td><td>${st.log.some(x=>x.q.l===l)?st.good[l]+'/'+st.log.filter(x=>x.q.l===l).length:'–'}</td><td>⏱️ ${(()=>{const a=st.log.filter(x=>x.q.l===l);return mmss(a.reduce((s,x)=>s+x.secs,0)/(a.length||1));})()}</td></tr>`).join('')}</table>
+  <p>${cijfer>=8?'🌟 Uitstekend, jij bent klaar voor de toets!':cijfer>=5.5?'👍 Voldoende! Bekijk hieronder wat er misging.':'💪 Nog even oefenen: lees de uitwerkingen hieronder en probeer opnieuw.'}</p>
+  <button class="btn go" id="again">🔁 Nog een keer</button></div>
+  ${wrong.length?`<div class="card"><h2>📝 Nakijken: ${wrong.length} vraag/vragen fout</h2>${wrong.map(w=>`<div class="fb bad show"><b>${LEVELS[w.q.l].e} ${w.q.q}</b> <i>(⏱️ ${mmss(w.secs)})</i><br>Juist: <b>${w.q.opts[0]}</b><br>${solBox(w.q.u)}</div>`).join('')}</div>`:'<div class="card splash"><h2>💎 Foutloos!</h2></div>'}`;
+  $('#again').onclick=()=>start(0); if(cijfer>=5.5) confetti(rec?120:60);
+}
+document.addEventListener('keydown',e=>{
+  if(!st) return; const k='ABCD1234'.indexOf(e.key.toUpperCase());
+  if(k>=0&&st.cur&&!st.cur.done&&document.querySelector('.opt')){ const b=document.querySelectorAll('.opt')[k%4]; if(b&&!b.disabled) b.click(); }
+  else if(e.key==='Enter'){ const n=$('#nx')||$('#go'); if(n&&n.style.display!=='none'){ e.preventDefault(); n.click(); } }
+});
+intro();
+</script>
+</body></html>
