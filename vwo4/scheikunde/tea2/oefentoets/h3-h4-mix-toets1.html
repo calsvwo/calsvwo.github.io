@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H3 + H4 · alle paragrafen · Mixtoets (gemiddeld) · Scheikunde</title>
+<style>
+:root{--bg:#0b1020;--p:#161d36;--p2:#1f2849;--t:#e8ecff;--m:#9aa5cf;--a:#5eead4;--g:#22c55e;--r:#ef4444;--y:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 20% 0,#24306b,#0b1020 60%);color:var(--t);min-height:100vh}
+.wrap{max-width:860px;margin:auto;padding:18px}
+.card{background:var(--p);border:1px solid #2c3766;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 10px 30px #0006}
+h1{margin:.2em 0;font-size:2rem}.m{color:var(--m)}
+.btn{background:var(--p2);color:var(--t);border:1px solid #3b4780;border-radius:12px;padding:10px 16px;font-size:1rem;cursor:pointer}
+.btn:hover{border-color:var(--a)}.btn.go{background:linear-gradient(90deg,#14b8a6,#6366f1);border:none;font-weight:800;font-size:1.1rem;padding:12px 24px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.rung{border-radius:14px;padding:12px;text-align:center;font-weight:700;border:2px solid #fff2}
+.rung small{display:block;font-weight:400;color:#fffc;margin-top:4px}
+.L1{background:linear-gradient(135deg,#7c4a1e,#b87333)}.L2{background:linear-gradient(135deg,#6b7280,#cbd5e1);color:#111}.L2 small{color:#222}
+.L3{background:linear-gradient(135deg,#a16207,#facc15);color:#111}.L3 small{color:#222}.L4{background:linear-gradient(135deg,#0e7490,#a5f3fc);color:#062}.L4 small{color:#033}
+.hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-weight:700}
+.hud .pill{background:var(--p2);border-radius:99px;padding:6px 12px}
+.prog{height:8px;background:#2c3766;border-radius:99px;overflow:hidden;margin-top:10px}.prog div{height:100%;background:var(--a);transition:width .4s}
+.qhead{display:flex;gap:16px;align-items:center}
+.timer{position:relative;width:74px;height:74px;flex:none}.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.timer b{font-size:1.15rem}
+.qtext{font-size:1.15rem;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--p2);border:2px solid #3b4780;border-radius:14px;padding:12px 14px;color:var(--t);font-size:1rem;cursor:pointer;transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--a)}
+.opt .k{background:#0b1020;border-radius:8px;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.ok{background:#14532d;border-color:var(--g)}.opt.bad{background:#5b1414;border-color:var(--r)}.opt.gone{visibility:hidden}
+.jokers{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:14px;padding:14px;border-radius:12px;display:none;line-height:1.55}.fb.show{display:block}
+.fb.ok{background:#0f2e1c;border-left:5px solid var(--g)}.fb.bad{background:#2e0f0f;border-left:5px solid var(--r)}
+.splash{text-align:center;padding:40px 20px}.splash .big{font-size:4rem}
+.medals{font-size:2.4rem;letter-spacing:6px}.grade{font-size:4.5rem;font-weight:900;color:var(--y)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #2c3766;padding:6px;text-align:left}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.5);font-size:2.4rem;font-weight:900;opacity:0;pointer-events:none;transition:all .5s;z-index:9;text-shadow:0 4px 20px #000}
+.pop.show{opacity:1;transform:translate(-50%,-80%) scale(1)}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;animation:fall linear forwards;z-index:8;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.en{color:var(--m);font-size:.9rem;font-style:italic;margin-top:6px}
+.btn.sol{margin-top:12px;padding:6px 12px;font-size:.95rem}.solu{margin-top:10px;padding-top:10px;border-top:1px dashed #3b4780}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}.nav .btn{padding:6px 12px;font-size:.9rem}.nav .btn.on{border-color:var(--a);background:#134e4a}
+kbd{background:#2c3766;border-radius:4px;padding:0 6px}
+</style></head><body><div class="wrap">
+<a href="index.html" style="display:inline-block;margin:6px 0 0;color:#9aa5cf;text-decoration:none;font-weight:700">← Alle oefentoetsen</a>
+<div class="nav" id="nav"></div>
+<div id="screen"></div>
+</div><div class="pop" id="pop"></div>
+<script>
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const LEVELS=[
+ {n:'Brons',c:'L1',e:'🥉',t:0,pts:100,sub:'3.1–3.2 · Indeling, roosters en atoombinding'},
+ {n:'Zilver',c:'L2',e:'🥈',t:0,pts:200,sub:'3.3 · Bindingen tussen moleculen'},
+ {n:'Goud',c:'L3',e:'🥇',t:0,pts:300,sub:'3.4–3.5 · Oplossen en molair volume'},
+ {n:'Diamant',c:'L4',e:'💎',t:0,pts:400,sub:'4.1–4.2 · Zouten en zoutoplossingen'}];
+// opts[0] is steeds het juiste antwoord; de volgorde wordt bij het spelen gehusseld
+const Q=[
+// ---------- LEVEL 1: 3.1–3.2 ----------
+{l:0,p:'3.1 · indeling van stoffen',q:'Een stof geleidt <b>geen</b> stroom als vaste stof, maar <b>wel</b> als vloeistof en als oplossing in water. Tot welke groep hoort deze stof?',
+ en:'A substance does not conduct as a solid, but does as a liquid and when dissolved in water. Which group does it belong to?',
+ opts:['zouten','metalen','moleculaire stoffen','legeringen'],
+ h:'Welke groep geleidt in vaste toestand wel? En welke nooit?',
+ u:'Metalen geleiden ook als vaste stof (vrije elektronen); een legering is een mengsel van metalen. Moleculaire stoffen geleiden nooit.<br><b>Zouten</b> geleiden alleen als de ionen vrij kunnen bewegen: in de vloeibare fase en opgelost in water.'},
+{l:0,p:'3.1 · formule en indeling',q:'Welke van deze stoffen is een <b>moleculaire stof</b>?',
+ en:'Which of these substances is a molecular substance?',
+ opts:['SF<sub>6</sub>','MgCl<sub>2</sub>','Zn','AgNO<sub>3</sub>'],
+ h:'Moleculaire stoffen bestaan alleen uit niet-metaalatomen.',
+ u:'Zn: alleen een metaal → metaal. MgCl<sub>2</sub> en AgNO<sub>3</sub>: metaal + niet-metaal → zout.<br><b>SF<sub>6</sub></b> (zwavelhexafluoride): alleen niet-metalen (S en F) → moleculaire stof.'},
+{l:0,p:'3.1 · roosters en geleiding',q:'Waarom geleidt vast koper wel stroom en vast natriumchloride niet?',
+ en:'Why does solid copper conduct, and solid sodium chloride not?',
+ opts:['In het metaalrooster van koper zijn vrije elektronen; in het ionrooster van NaCl zitten de ionen vast.','Koper bestaat uit ionen en NaCl uit moleculen.','In koper bewegen de koperionen vrij; in NaCl zijn er geen ionen.','NaCl heeft vanderwaalsbindingen en koper niet.'],
+ h:'Welke geladen deeltjes kunnen in elk rooster bewegen?',
+ u:'Stroom = bewegende geladen deeltjes.<br>Metaalrooster: positieve metaalionen met <b>vrije elektronen</b> → geleidt als vaste stof.<br>Ionrooster: de ionen zitten <b>vast</b> → geleidt pas als vloeistof of opgelost.'},
+{l:0,p:'3.2 · covalentie',q:'Wat is de covalentie van N, O en C (in die volgorde)?',
+ en:'What is the covalence of N, O and C (in that order)?',
+ opts:['3, 2, 4','2, 3, 4','3, 2, 2','4, 2, 3'],
+ h:'Denk aan NH<sub>3</sub>, H<sub>2</sub>O en CH<sub>4</sub>.',
+ u:'NH<sub>3</sub>: N heeft 3 bindingen → covalentie <b>3</b>.<br>H<sub>2</sub>O: O heeft 2 bindingen → <b>2</b>.<br>CH<sub>4</sub>: C heeft 4 bindingen → <b>4</b>.'},
+{l:0,p:'3.2 · systematische naam',q:'Wat is de systematische naam van P<sub>2</sub>O<sub>5</sub>?',
+ en:'What is the systematic name of P2O5?',
+ opts:['difosforpentaoxide','fosforpentaoxide','pentafosfordioxide','difosforvijfoxide'],
+ h:'Telwoorden: di = 2, penta = 5. Eerst het element dat links in de formule staat.',
+ u:'2 P → <b>di</b>fosfor; 5 O → <b>penta</b>oxide.<br>Samen: <b>difosforpentaoxide</b>. "Mono" laat je alleen vooraan weg; hier staan er twee P-atomen, dus "di" moet erbij.'},
+{l:0,p:'3.2 · polair of apolair',q:'Elektronegativiteit: H 2,1 · Br 3,0 · Cl 3,2 · O 3,4. Welke binding is <b>apolair</b>?',
+ en:'Electronegativity: H 2.1, Br 3.0, Cl 3.2, O 3.4. Which bond is non-polar?',
+ opts:['O–Cl','H–Br','H–Cl','O–H'],
+ h:'Apolair als het verschil ≤ 0,4 is.',
+ u:'O–Cl: 3,4 − 3,2 = 0,2 ≤ 0,4 → <b>apolair</b> (zoals in Cl<sub>2</sub>O).<br>H–Br: 0,9; H–Cl: 1,1; O–H: 1,3 → alle drie > 0,4 → polair.'},
+// ---------- LEVEL 2: 3.3 ----------
+{l:1,p:'3.3 · bindingen tussen moleculen',q:'Welke binding zit tussen <b>alle</b> moleculen in de vaste en vloeibare fase?',
+ en:'Which bond is present between all molecules in the solid and liquid phase?',
+ opts:['de vanderwaalsbinding','de waterstofbrug','de dipool-dipoolbinding','de atoombinding'],
+ h:'Twee van de drie bindingen tussen moleculen zijn er maar bij sommige moleculen.',
+ u:'Dipool-dipoolbindingen: alleen tussen dipoolmoleculen. Waterstofbruggen: alleen met O–H of N–H. De atoombinding zit <i>in</i> een molecuul, niet ertussen.<br>De <b>vanderwaalsbinding</b> zit tussen alle moleculen.'},
+{l:1,p:'3.3 · kookpunt en massa',q:'Ethaan (30,07 u) kookt bij 185 K, propaan (44,09 u) bij 231 K. Wat is de verklaring?',
+ en:'Ethane (30.07 u) boils at 185 K, propane (44.09 u) at 231 K. What is the explanation?',
+ opts:['Propaan heeft een grotere molecuulmassa, dus sterkere vanderwaalsbindingen.','Propaan vormt waterstofbruggen en ethaan niet.','Propaan heeft sterkere atoombindingen.','Ethaan is een dipoolmolecuul.'],
+ h:'Geen van beide heeft O–H of N–H.',
+ u:'Allebei alleen C en H → alleen vanderwaalsbindingen tussen de moleculen.<br>Hoe groter de molecuulmassa, hoe sterker de vanderwaalsbinding → <b>propaan kookt hoger</b>. Bij koken worden geen atoombindingen verbroken.'},
+{l:1,p:'3.3 · waterstofbruggen',q:'Methaanamine (CH<sub>3</sub>–NH<sub>2</sub>, 31,06 u) kookt bij 267 K, ethaan (30,07 u) bij 185 K. Waarom kookt methaanamine zoveel hoger?',
+ en:'Methanamine (31.06 u) boils at 267 K, ethane (30.07 u) at 185 K. Why is methanamine’s boiling point so much higher?',
+ opts:['Methaanaminemoleculen vormen onderling waterstofbruggen (N–H); ethaanmoleculen niet.','Methaanamine heeft een veel grotere molecuulmassa.','Ethaan heeft geen vanderwaalsbindingen.','Methaanamine is een zout.'],
+ h:'De massa is bijna gelijk. Wat heeft methaanamine wat ethaan niet heeft?',
+ u:'De massa is bijna gelijk (31 tegen 30 u), dus de vanderwaalsbindingen zijn ongeveer even sterk.<br>Methaanamine heeft een <b>N–H-groep</b> → waterstofbruggen tussen de moleculen. Die zijn veel sterker → hoger kookpunt.'},
+{l:1,p:'3.3 · waterstofbruggen',q:'Welke stof kan waterstofbruggen vormen tussen haar eigen moleculen?',
+ en:'Which substance can form hydrogen bonds between its own molecules?',
+ opts:['methanol, CH<sub>3</sub>OH','methaan, CH<sub>4</sub>','tetrachloormethaan, CCl<sub>4</sub>','waterstofsulfide, H<sub>2</sub>S'],
+ h:'Je hebt een H-atoom aan een O- of N-atoom nodig.',
+ u:'CH<sub>4</sub> en CCl<sub>4</sub>: geen H aan O/N. H<sub>2</sub>S: H aan S, en dat telt niet.<br><b>Methanol</b> heeft een O–H-groep → waterstofbruggen.'},
+{l:1,p:'3.3 · dipoolmoleculen',q:'Welk molecuul is een <b>dipoolmolecuul</b>?',
+ en:'Which molecule is a dipole molecule?',
+ opts:['HCl','Cl<sub>2</sub>','CH<sub>4</sub>','CCl<sub>4</sub>'],
+ h:'Een dipool heeft polaire bindingen én een duidelijke plus- en minkant.',
+ u:'Cl<sub>2</sub>: apolaire binding. CH<sub>4</sub>: C–H is apolair.<br>CCl<sub>4</sub>: de C–Cl-bindingen zijn wel polair, maar het molecuul is symmetrisch (vier Cl rondom) → geen plus- en minkant.<br><b>HCl</b>: polaire binding, H δ+ en Cl δ− → dipool.'},
+{l:1,p:'3.3 · micro, meso, macro',q:'Waarom drijft ijs op water?',
+ en:'Why does ice float on water?',
+ opts:['Waterstofbruggen houden de watermoleculen in ijs in een open rooster met holtes, daardoor is de dichtheid van ijs kleiner.','In ijs zijn de watermoleculen kleiner.','In ijs zijn alle waterstofbruggen verbroken.','IJs bevat lucht uit het water.'],
+ h:'Dit is een verklaring op mesoniveau: hoe zijn de moleculen gerangschikt?',
+ u:'In ijs zorgen de waterstofbruggen voor een <b>open, zeshoekig rooster met holtes</b> (mesoniveau). Dezelfde massa neemt dan meer ruimte in → kleinere dichtheid → ijs drijft (macroniveau). De moleculen zelf veranderen niet.'},
+// ---------- LEVEL 3: 3.4–3.5 ----------
+{l:2,p:'3.4 · oplosvergelijking',q:'Wat is de oplosvergelijking van vloeibaar ethanol (C<sub>2</sub>H<sub>6</sub>O) in water?',
+ en:'What is the dissolving equation of liquid ethanol in water?',
+ opts:['C<sub>2</sub>H<sub>6</sub>O (l) → C<sub>2</sub>H<sub>6</sub>O (aq)','C<sub>2</sub>H<sub>6</sub>O (l) + H<sub>2</sub>O (l) → C<sub>2</sub>H<sub>6</sub>O (aq)','C<sub>2</sub>H<sub>6</sub>O (l) → C<sub>2</sub>H<sub>5</sub>O<sup>−</sup> (aq) + H<sup>+</sup> (aq)','C<sub>2</sub>H<sub>6</sub>O (aq) → C<sub>2</sub>H<sub>6</sub>O (l)'],
+ h:'Bij een moleculaire stof verandert alleen de toestandsaanduiding.',
+ u:'Ethanol is moleculair: de moleculen blijven heel, water schrijf je niet op, alleen (l) wordt (aq).<br><b>C<sub>2</sub>H<sub>6</sub>O (l) → C<sub>2</sub>H<sub>6</sub>O (aq)</b>'},
+{l:2,p:'3.4 · hydrofiel/hydrofoob',q:'Welke stof mengt <b>goed</b> met water?',
+ en:'Which substance mixes well with water?',
+ opts:['glycerol, C<sub>3</sub>H<sub>8</sub>O<sub>3</sub>','hexaan, C<sub>6</sub>H<sub>14</sub>','tetrachloormethaan, CCl<sub>4</sub>','octaan, C<sub>8</sub>H<sub>18</sub>'],
+ h:'Zoek OH- of NH-groepen.',
+ u:'Hexaan, CCl<sub>4</sub> en octaan hebben geen OH/NH → hydrofoob.<br><b>Glycerol</b> heeft drie OH-groepen en een korte keten → vormt waterstofbruggen met water → hydrofiel.'},
+{l:2,p:'3.4 · lagen (vgl. opgave 46)',q:'Je schudt water, hexaan (ρ = 0,66·10³ kg m⁻³) en een korreltje jood in een reageerbuis. Wat zie je na een paar minuten?',
+ en:'Water, hexane (density 0.66·10³) and a grain of iodine are shaken. What do you see after a few minutes?',
+ opts:['Twee lagen; de bovenste laag (hexaan) is paars.','Twee lagen; de onderste laag (water) is paars.','Eén paarse laag.','Eén kleurloze laag; het jood ligt op de bodem.'],
+ h:'Mengen hexaan en water? Welke is lichter? Waar lost jood in op?',
+ u:'Hexaan is hydrofoob → mengt niet met water → twee lagen. Hexaan is lichter → boven.<br>Jood is hydrofoob → lost op in hexaan → <b>bovenste laag paars</b> (zoals in figuur 3.30).'},
+{l:2,p:'3.5 · mol → volume (vgl. voorbeeld 1)',q:'Bij 298 K is V<sub>m</sub> = 24,5 dm³ mol⁻¹. Welk volume heeft 0,800 mol koolstofdioxide bij die temperatuur?',
+ en:'At 298 K, Vm = 24.5 dm³/mol. What is the volume of 0.800 mol carbon dioxide?',
+ opts:['19,6 dm³','30,6 dm³','0,0327 dm³','35,2 dm³'],
+ h:'V = n × V<sub>m</sub>.',
+ u:'V = n × V<sub>m</sub> = 0,800 × 24,5 = <b>19,6 dm³</b>.<br>30,6 krijg je als je deelt (24,5 / 0,800). 35,2 is de <i>massa</i> in gram (0,800 × 44,01). Voor het volume maakt het niet uit welk gas het is.'},
+{l:2,p:'3.5 · volume → massa (vgl. voorbeeld 2)',q:'Bij 298 K is V<sub>m</sub> = 24,5 dm³ mol⁻¹. Bereken de massa van 5,00 dm³ propaan (C<sub>3</sub>H<sub>8</sub>) bij die temperatuur.',
+ en:'At 298 K, Vm = 24.5 dm³/mol. Calculate the mass of 5.00 dm³ propane.',
+ opts:['9,00 g','0,204 g','5,40·10³ g','2,78 g'],
+ h:'Eerst volume → mol (÷ V<sub>m</sub>), dan mol → gram (× M).',
+ u:'n = V / V<sub>m</sub> = 5,00 / 24,5 = 0,204 mol<br>M(C<sub>3</sub>H<sub>8</sub>) = 3 × 12,01 + 8 × 1,008 = 44,09 g mol⁻¹<br>m = 0,204 × 44,09 = <b>9,00 g</b>.<br>0,204 is het aantal mol, niet de massa.'},
+{l:2,p:'3.5 · molair volume',q:'Je vult twee ballonnen bij dezelfde temperatuur en druk: één met 1,0 g helium (He) en één met 1,0 g koolstofdioxide (CO<sub>2</sub>). Welke ballon is groter?',
+ en:'Two balloons at the same temperature and pressure: one with 1.0 g helium, one with 1.0 g CO2. Which balloon is bigger?',
+ opts:['De heliumballon: 1,0 g helium is veel meer mol dan 1,0 g CO<sub>2</sub>.','Ze zijn even groot: dezelfde massa.','De CO<sub>2</sub>-ballon: CO<sub>2</sub>-moleculen zijn groter.','De CO<sub>2</sub>-ballon: CO<sub>2</sub> is zwaarder.'],
+ h:'Bij gelijke T en p hangt het volume alleen af van het aantal mol.',
+ u:'Elk gas heeft bij dezelfde T en p hetzelfde V<sub>m</sub>, dus volume ∝ aantal mol.<br>n(He) = 1,0 / 4,003 = 0,25 mol; n(CO<sub>2</sub>) = 1,0 / 44,01 = 0,023 mol.<br>Helium is ongeveer 11 × zoveel mol → <b>de heliumballon is veel groter</b>. De grootte van de moleculen doet er bij gassen niet toe.'},
+// ---------- LEVEL 4: 4.1–4.2 ----------
+{l:3,p:'4.1 · verhoudingsformule',q:'Wat is de verhoudingsformule van aluminiumsulfaat?',
+ en:'What is the ratio formula of aluminium sulfate?',
+ opts:['Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>','AlSO<sub>4</sub>','Al<sub>3</sub>(SO<sub>4</sub>)<sub>2</sub>','Al(SO<sub>4</sub>)<sub>3</sub>'],
+ h:'Al<sup>3+</sup> en SO<sub>4</sub><sup>2−</sup>: zoek de kleinste verhouding waarbij de lading 0 is.',
+ u:'Al<sup>3+</sup> en SO<sub>4</sub><sup>2−</sup>: 2 × (+3) = +6 en 3 × (−2) = −6 → <b>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></b>.<br>Al(SO<sub>4</sub>)<sub>3</sub> klopt niet: +3 − 6 = −3, dus niet neutraal.'},
+{l:3,p:'4.1 · systematische naam',q:'Wat is de systematische naam van Fe<sub>2</sub>O<sub>3</sub>?',
+ en:'What is the systematic name of Fe2O3?',
+ opts:['ijzer(III)oxide','ijzer(II)oxide','di-ijzertrioxide','ijzeroxide'],
+ h:'Bereken eerst de lading van het ijzerion: O<sup>2−</sup>.',
+ u:'3 O<sup>2−</sup> = −6, dus 2 Fe-ionen samen +6 → Fe<sup>3+</sup> → <b>ijzer(III)oxide</b>.<br>Telwoorden (di, tri) gebruik je bij moleculaire stoffen, niet bij zouten. "IJzeroxide" is niet volledig: ijzer kan 2+ of 3+ zijn.'},
+{l:3,p:'4.1 · ionen',q:'Welk ion is een <b>samengesteld</b> ion?',
+ en:'Which ion is a composite ion?',
+ opts:['OH<sup>−</sup>','Cl<sup>−</sup>','Fe<sup>3+</sup>','S<sup>2−</sup>'],
+ h:'Uit hoeveel atomen bestaat het ion?',
+ u:'Cl<sup>−</sup>, Fe<sup>3+</sup> en S<sup>2−</sup> bestaan elk uit één atoom → enkelvoudig.<br><b>OH<sup>−</sup></b> bestaat uit twee atomen (O en H) → samengesteld.'},
+{l:3,p:'4.2 · oplosvergelijking',q:'Wat is de juiste oplosvergelijking van calciumchloride?',
+ en:'What is the correct dissolving equation of calcium chloride?',
+ opts:['CaCl<sub>2</sub> (s) → Ca<sup>2+</sup> (aq) + 2 Cl<sup>−</sup> (aq)','CaCl<sub>2</sub> (s) → CaCl<sub>2</sub> (aq)','CaCl<sub>2</sub> (s) → Ca<sup>2+</sup> (aq) + Cl<sub>2</sub><sup>2−</sup> (aq)','CaCl<sub>2</sub> (s) + H<sub>2</sub>O (l) → Ca<sup>2+</sup> (aq) + 2 Cl<sup>−</sup> (aq)'],
+ h:'Een zout splitst in losse ionen; elk ion wordt apart gehydrateerd.',
+ u:'CaCl<sub>2</sub> bestaat uit Ca<sup>2+</sup> en twee losse Cl<sup>−</sup>-ionen. Opgelost: <b>CaCl<sub>2</sub> (s) → Ca<sup>2+</sup> (aq) + 2 Cl<sup>−</sup> (aq)</b>.<br>Cl<sub>2</sub><sup>2−</sup> bestaat niet, en water schrijf je niet op.'},
+{l:3,p:'4.2 · Binas 45A',q:'Welk zout lost <b>slecht</b> op in water?',
+ en:'Which salt is poorly soluble in water?',
+ opts:['calciumcarbonaat, CaCO<sub>3</sub>','natriumchloride, NaCl','kaliumnitraat, KNO<sub>3</sub>','koper(II)sulfaat, CuSO<sub>4</sub>'],
+ h:'Na<sup>+</sup>-, K<sup>+</sup>- en nitraatzouten lossen bijna altijd goed op.',
+ u:'NaCl, KNO<sub>3</sub> en CuSO<sub>4</sub>: g (Binas 45A).<br><b>CaCO<sub>3</sub>: s</b> (kalk, kalkaanslag), slecht oplosbaar.'},
+{l:3,p:'4.2 · rekenen met ionen',q:'Je lost 11,1 g calciumchloride (CaCl<sub>2</sub>) op in water. Hoeveel mol chloride-ionen komen er in de oplossing?',
+ en:'You dissolve 11.1 g calcium chloride. How many mol chloride ions are in the solution?',
+ opts:['0,200 mol','0,100 mol','0,300 mol','0,313 mol'],
+ h:'M(CaCl<sub>2</sub>) berekenen, dan n, dan × 2.',
+ u:'M(CaCl<sub>2</sub>) = 40,08 + 2 × 35,45 = 111,0 g mol⁻¹<br>n = 11,1 / 111,0 = 0,100 mol<br>CaCl<sub>2</sub> → Ca<sup>2+</sup> + 2 Cl<sup>−</sup> → n(Cl<sup>−</sup>) = 2 × 0,100 = <b>0,200 mol</b>.<br>0,300 mol is het totaal aantal mol ionen; 0,313 krijg je als je deelt door M(Cl) = 35,45.'},
+];
+
+</script>
+<script>
+const $=s=>document.querySelector(s), S=$('#screen'), KEYS='ABCD';
+let st, tmr, ac;
+function beep(f,d,type='sine',v=.15){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain(); o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);
+  o.start(); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d); o.stop(ac.currentTime+d);}catch(e){} }
+const sOk=()=>{beep(660,.12);setTimeout(()=>beep(990,.18),110)}, sBad=()=>beep(160,.35,'sawtooth',.1), sTick=()=>beep(1200,.04,'square',.05);
+function pop(t,c){ const p=$('#pop'); p.textContent=t; p.style.color=c||'#fff'; p.classList.add('show'); setTimeout(()=>p.classList.remove('show'),900); }
+function confetti(n=60){ for(let i=0;i<n;i++){ const e=document.createElement('div'); e.className='confetti';
+  e.textContent=['🎉','⭐','💎','🥇','✨'][i%5]; e.style.left=Math.random()*100+'vw'; e.style.animationDuration=(2+Math.random()*2)+'s';
+  document.body.appendChild(e); setTimeout(()=>e.remove(),4500);} }
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const high=()=>+localStorage.getItem('skmixquiz-high')||0;
+
+function intro(){
+  S.innerHTML=`<div class="card"><h1>🧪 H3 + H4 · alle paragrafen · Mixtoets (gemiddeld)</h1>
+  <p class="m">Mixtoets over heel H3 en H4 (3.1 t/m 4.2), gemiddeld niveau: 24 meerkeuzevragen, per level één deel van de stof: indeling en atoombinding, bindingen tussen moleculen, oplossen en molair volume, en zouten. Alleen stoffen uit het boek. Neem de tijd: er is geen tijdslimiet.</p>
+  <div class="ladder">${LEVELS.map(L=>`<div class="rung ${L.c}">${L.e} ${L.n}<small>${L.sub}<br>6 vragen · geen tijdslimiet<br>${L.pts} punten per vraag</small></div>`).join('')}</div>
+  <ul><li>⏱️ <b>Geen tijdslimiet</b>: neem de tijd. Een stopwatch laat zien hoe lang je over elke vraag doet.</li>
+  <li>🔥 <b>Streak</b>: elke goede op rij geeft +10% extra (max +50%).</li>
+  <li>🃏 <b>Jokers</b> (elk 1×): <b>50/50</b> (twee foute weg) en <b>💡 hint</b> (halve punten).</li>
+  <li>🏅 Haal 5 of 6 goed in een level voor de <b>medaille</b> van dat level.</li>
+  <li>⌨️ Antwoorden met <kbd>A</kbd>–<kbd>D</kbd> of <kbd>1</kbd>–<kbd>4</kbd>, verder met <kbd>Enter</kbd>.</li>
+  <li>📝 Houd pen, papier, rekenmachine en Binas (tabel 11, 45A, 65B, 99) klaar.</li></ul>
+  <p>🏆 Jouw highscore: <b>${high()}</b></p><button class="btn go" id="go">▶ Start de quiz</button></div>`;
+  $('#go').onclick=()=>start(0); nav();
+}
+function start(lv=0){ st={i:Q.findIndex(q=>q.l===lv),score:0,streak:0,best:0,good:[0,0,0,0],log:[],jok:{fifty:1,time:1,hint:1},t0:Date.now()}; splash(); }
+// direct naar een level springen; antwoorden van dat level en later worden gewist
+function jump(lv){ clearInterval(tmr); if(!st) return start(lv);
+  st.log=st.log.filter(x=>x.q.l<lv); st.good=[0,1,2,3].map(l=>st.log.filter(x=>x.q.l===l&&x.ok).length);
+  st.streak=0; st.i=Q.findIndex(q=>q.l===lv); splash(); }
+function nav(){ const cur=st&&st.i<Q.length?Q[st.i].l:-1;
+  $('#nav').innerHTML='<span class="m">Ga naar:</span>'+LEVELS.map((L,l)=>`<button class="btn${l===cur?' on':''}" onclick="jump(${l})">${L.e} ${L.n}</button>`).join('')
+   +(st&&st.log.length?'<button class="btn" onclick="clearInterval(tmr);result()">🏁 Stoppen & resultaat</button>':''); }
+function splash(){ nav();
+  const L=LEVELS[Q[st.i].l];
+  S.innerHTML=`<div class="card splash"><div class="big">${L.e}</div><h1>Level ${Q[st.i].l+1}: ${L.n}</h1>
+  <p class="m">${L.sub} · geen tijdslimiet · ${L.pts} punten per vraag</p><button class="btn go" id="go">Ik ben er klaar voor!</button></div>`;
+  $('#go').onclick=ask; beep(440,.15); setTimeout(()=>beep(660,.2),150);
+}
+function ask(){ nav();
+  const q=Q[st.i], L=LEVELS[q.l];
+  st.cur={opts:shuffle(q.opts.map((t,k)=>({t,ok:k===0}))),t0:Date.now(),secs:0,hint:false,done:false};
+  S.innerHTML=`<div class="card"><div class="hud"><span class="pill">${L.e} ${L.n}</span><span class="pill">Vraag ${st.i+1}/${Q.length}</span>
+    <span class="pill">⭐ ${st.score}</span><span class="pill">${st.streak>=2?'🔥 '+st.streak+' op rij':'🔥 0'}</span></div>
+    <div class="prog"><div style="width:${st.i/Q.length*100}%"></div></div></div>
+  <div class="card"><div class="qhead"><div class="timer" id="tm"><svg width="74" height="74"><circle cx="37" cy="37" r="32" stroke="#2c3766" stroke-width="7" fill="none"/>
+    <circle id="ring" cx="37" cy="37" r="32" stroke="#5eead4" stroke-width="7" fill="none" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><b id="tl">0:00</b></div>
+    <div><div class="m">§ ${q.p}</div><div class="qtext">${q.q}</div>${q.en?`<div class="en">🇬🇧 ${q.en}</div>`:''}</div></div>
+    <div class="opts">${st.cur.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${KEYS[k]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <div class="jokers"><button class="btn" id="j50" ${st.jok.fifty?'':'disabled'}>✂️ 50/50</button><button class="btn" id="jh" ${st.jok.hint?'':'disabled'}>💡 Hint</button></div>
+    <div class="fb" id="fb"></div><p><button class="btn go" id="nx" style="display:none">Volgende ▶</button></p></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $('#j50').onclick=()=>{ if(!st.jok.fifty||st.cur.done) return; st.jok.fifty=0; $('#j50').disabled=true;
+    shuffle([...document.querySelectorAll('.opt')].filter(b=>!st.cur.opts[b.dataset.k].ok)).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true;}); };
+  $('#jh').onclick=()=>{ if(!st.jok.hint||st.cur.done) return; st.jok.hint=0; st.cur.hint=true; $('#jh').disabled=true;
+    const f=$('#fb'); f.className='fb show'; f.innerHTML='💡 '+q.h; };
+  clearInterval(tmr); let last=Date.now();
+  tmr=setInterval(()=>{ st.cur.secs=(Date.now()-st.cur.t0)/1000; draw(); },250);
+}
+const solBox=u=>`<button class="btn sol" onclick="togSol(this)">📖 Toon uitwerking</button><div class="solu" hidden><b>Uitwerking:</b><br>${u}</div>`;
+function togSol(b){ const d=b.nextElementSibling; d.hidden=!d.hidden; b.textContent=d.hidden?'📖 Toon uitwerking':'🙈 Verberg uitwerking'; }
+const mmss=x=>{x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+function draw(){ const c=st.cur; $('#tl').textContent=mmss(c.secs);
+  $('#ring').style.strokeDashoffset=201*(1-(c.secs%60)/60); }
+function answer(k){
+  const c=st.cur; if(c.done) return; c.done=true; clearInterval(tmr);
+  const q=Q[st.i], L=LEVELS[q.l], ok=k>=0&&c.opts[k].ok, btns=[...document.querySelectorAll('.opt')];
+  btns.forEach((b,j)=>{ b.disabled=true; if(c.opts[j].ok) b.classList.add('ok'); else if(j===k) b.classList.add('bad'); });
+  document.querySelectorAll('.jokers .btn').forEach(b=>b.disabled=true);
+  let pts=0;
+  if(ok){ st.streak++; st.best=Math.max(st.best,st.streak); st.good[q.l]++;
+    pts=Math.round(L.pts*(1+.1*Math.min(st.streak-1,5))*(c.hint?.5:1)); st.score+=pts; sOk();
+    pop(st.streak>=3?`🔥 ${st.streak} op rij! +${pts}`:`+${pts}`,'#22c55e'); }
+  else { st.streak=0; sBad(); pop('✗','#ef4444'); }
+  c.secs=(Date.now()-c.t0)/1000; draw(); st.log.push({q,ok,secs:c.secs});
+  const f=$('#fb'); f.className='fb show '+(ok?'ok':'bad');
+  f.innerHTML=(ok?`✅ <b>Goed!</b> +${pts} punten${c.hint?' (hint: halve punten)':''}`:'❌ <b>Helaas.</b>'+` Het juiste antwoord is <b>${q.opts[0]}</b>.`)+`<br>⏱️ Tijd voor deze vraag: <b>${mmss(c.secs)}</b><br>${solBox(q.u)}`;
+  const nx=$('#nx'); nx.style.display='inline-block'; nx.textContent=st.i===Q.length-1?'Bekijk resultaat 🏁':'Volgende ▶'; nx.onclick=next; nx.focus();
+}
+function next(){ st.i++; if(st.i>=Q.length) return result(); (Q[st.i].l!==Q[st.i-1].l)?levelDone(Q[st.i-1].l):ask(); }
+function levelDone(l){
+  const L=LEVELS[l], g=st.good[l], medal=g>=5;
+  S.innerHTML=`<div class="card splash"><div class="big">${medal?L.e:'🙂'}</div><h1>Level ${l+1} klaar: ${g}/6 goed</h1>
+  <p>${medal?`Je verdient de <b>${['bronzen','zilveren','gouden','diamanten'][l]} medaille</b>!`:'Nog geen medaille: daarvoor heb je 5 van de 6 goed nodig. Lees de uitwerkingen nog eens na.'}</p>
+  <p class="m">Score tot nu toe: ⭐ ${st.score}</p><button class="btn go" id="go">Door naar level ${l+2} ▶</button></div>`;
+  if(medal){ confetti(30); sOk(); } $('#go').onclick=splash;
+}
+function result(){ $('#nav').innerHTML='';
+  clearInterval(tmr);
+  const n=st.good.reduce((a,b)=>a+b,0), tot=st.log.length||1, cijfer=Math.round((1+9*n/tot)*10)/10, hi=high(), rec=st.score>hi;
+  if(rec) localStorage.setItem('skmixquiz-high',st.score);
+  const secs=Math.round((Date.now()-st.t0)/1000), wrong=st.log.filter(x=>!x.ok);
+  S.innerHTML=`<div class="card splash"><h1>🏁 Klaar!</h1><div class="m">Jouw cijfer</div><div class="grade">${cijfer.toFixed(1).replace('.',',')}</div>
+  <p>${n} van ${st.log.length} beantwoorde vragen goed · ⭐ <b>${st.score}</b> punten${rec?' · 🏆 <b>NIEUWE HIGHSCORE!</b>':` · highscore ${hi}`} · langste streak 🔥 ${st.best} · tijd ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
+  <div class="medals">${LEVELS.map((L,l)=>st.good[l]>=5?L.e:'▫️').join(' ')}</div>
+  <table style="margin-top:14px"><tr><th>Level</th><th>Goed</th><th>Gem. tijd per vraag</th></tr>${LEVELS.map((L,l)=>`<tr><td>${L.e} ${L.n} – ${L.sub}</td><td>${st.log.some(x=>x.q.l===l)?st.good[l]+'/'+st.log.filter(x=>x.q.l===l).length:'–'}</td><td>⏱️ ${(()=>{const a=st.log.filter(x=>x.q.l===l);return mmss(a.reduce((s,x)=>s+x.secs,0)/(a.length||1));})()}</td></tr>`).join('')}</table>
+  <p>${cijfer>=8?'🌟 Uitstekend, jij bent klaar voor de toets!':cijfer>=5.5?'👍 Voldoende! Bekijk hieronder wat er misging.':'💪 Nog even oefenen: lees de uitwerkingen hieronder en probeer opnieuw.'}</p>
+  <button class="btn go" id="again">🔁 Nog een keer</button></div>
+  ${wrong.length?`<div class="card"><h2>📝 Nakijken: ${wrong.length} vraag/vragen fout</h2>${wrong.map(w=>`<div class="fb bad show"><b>${LEVELS[w.q.l].e} ${w.q.q}</b> <i>(⏱️ ${mmss(w.secs)})</i><br>Juist: <b>${w.q.opts[0]}</b><br>${solBox(w.q.u)}</div>`).join('')}</div>`:'<div class="card splash"><h2>💎 Foutloos!</h2></div>'}`;
+  $('#again').onclick=()=>start(0); if(cijfer>=5.5) confetti(rec?120:60);
+}
+document.addEventListener('keydown',e=>{
+  if(!st) return; const k='ABCD1234'.indexOf(e.key.toUpperCase());
+  if(k>=0&&st.cur&&!st.cur.done&&document.querySelector('.opt')){ const b=document.querySelectorAll('.opt')[k%4]; if(b&&!b.disabled) b.click(); }
+  else if(e.key==='Enter'){ const n=$('#nx')||$('#go'); if(n&&n.style.display!=='none'){ e.preventDefault(); n.click(); } }
+});
+intro();
+</script>
+</body></html>
