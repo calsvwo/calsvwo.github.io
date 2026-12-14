@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets 2 H3 Grafieken — VWO 1</title>
+<style>
+  :root { --blue:#1f6fb5; --red:#b03a48; --green:#2e7d5b; --grid:#c9d9ea; --ok:#e3f4e8; --bad:#fde7e9; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f7fb; color: #222; line-height: 1.5; }
+  header { background: var(--blue); color: #fff; padding: 18px 24px; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  header .info { font-size: .95rem; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 22px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  h2 { color: var(--blue); margin: 0 0 6px; }
+  h2 small { color: #666; font-weight: normal; font-size: .9rem; }
+  .part { border-top: 1px solid #eee; padding: 14px 0 10px; }
+  .part .q b.letter { display: inline-block; width: 1.4em; }
+  .pts { color: #777; font-style: italic; }
+  .opts label { display: block; padding: 6px 10px; margin: 4px 0; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; }
+  .opts label:hover { background: #f0f6fc; }
+  .opts input { margin-right: 8px; }
+  input[type=text] { font-size: 1rem; padding: 5px 8px; border: 1px solid #bbb; border-radius: 5px; width: 120px; }
+  .field { display: inline-block; margin: 4px 14px 4px 0; }
+  select { font-size: 1rem; padding: 3px; }
+  button { font-size: .95rem; padding: 6px 14px; border-radius: 6px; border: none; background: var(--blue); color: #fff; cursor: pointer; margin-top: 8px; }
+  button.sec { background: #e6eef7; color: var(--blue); }
+  button:hover { filter: brightness(1.08); }
+  .fb { margin-top: 8px; padding: 8px 12px; border-radius: 6px; display: none; }
+  .fb.ok { display: block; background: var(--ok); border-left: 4px solid var(--green); }
+  .fb.bad { display: block; background: var(--bad); border-left: 4px solid var(--red); }
+  .fb.part-ok { display: block; background: #fff6dd; border-left: 4px solid #d9a400; }
+  svg.chart { width: 100%; max-width: 560px; display: block; margin: 10px auto; font-size: 11px; }
+  svg.click { cursor: crosshair; }
+  table.t { border-collapse: collapse; margin: 8px 0; }
+  table.t td { border: 1px solid #ccc; padding: 4px 10px; text-align: center; }
+  table.t td:first-child { font-style: italic; text-align: left; }
+  table.t input { width: 50px; }
+  .tools button { margin-right: 6px; }
+  .tools button.active { background: var(--red); color: #fff; }
+  #result { text-align: center; }
+  #result .grade { font-size: 3rem; font-weight: bold; color: var(--blue); }
+  .hint { color: #555; font-size: .9rem; }
+</style>
+</head>
+<body>
+<p class="backlink" style="margin:0;padding:8px 24px;background:#e6eef7"><a href="index.html" style="color:#1f6fb5;text-decoration:none;font-weight:700">← Alle oefentoetsen</a></p>
+<header>
+  <h1>Oefentoets 2 — H3 Grafieken</h1>
+  <div class="info">⏱ <span id="timer">40:00</span> &nbsp;|&nbsp; Totaal: 57 punten</div>
+</header>
+<main>
+  <div class="card">
+    <b>Zo werkt het:</b> beantwoord elke vraag en klik op <i>Controleer</i> om te zien of je antwoord goed is.
+    Typ kommagetallen met een komma (bijv. <code>7,5</code>) en coördinaten als <code>(2,5; 4)</code> of <code>(2, 4)</code>.
+    Klik onderaan op <i>Toets inleveren</i> voor je cijfer.
+  </div>
+  <div id="toets"></div>
+  <div class="card" id="result">
+    <button onclick="inleveren()">Toets inleveren</button>
+    <button class="sec" onclick="location.reload()">Opnieuw beginnen</button>
+    <div id="score"></div>
+  </div>
+</main>
+
+<script>
+// ---------- helpers ----------
+const fmt = v => String(Math.round(v * 100) / 100).replace('.', ',');
+const num = s => { s = String(s).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+function parseCoord(s) {
+  s = String(s).replace(/[()\s]/g, '');
+  let p = s.includes(';') ? s.split(';') : s.split(',');
+  if (p.length !== 2) return null;
+  const x = num(p[0]), y = num(p[1]);
+  return isNaN(x) || isNaN(y) ? null : [x, y];
+}
+const near = (a, b, tol = 0.01) => Math.abs(a - b) <= tol;
+
+// ---------- grafieken ----------
+const charts = {};
+function chart(o) {
+  const W = o.w || 540, H = o.h || 330, L = 58, R = 22, T = 18, B = 46, pw = W - L - R, ph = H - T - B;
+  const X = v => L + (v - o.x[0]) / (o.x[1] - o.x[0]) * pw;
+  const Y = v => T + ph - (v - o.y[0]) / (o.y[1] - o.y[0]) * ph;
+  let s = `<svg id="${o.id || ''}" viewBox="0 0 ${W} ${H}" class="chart ${o.click ? 'click' : ''}">`;
+  let i = 0;
+  for (let v = o.x[0]; v <= o.x[1] + 1e-9; v += o.x[2], i++) {
+    s += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T + ph}" stroke="var(--grid)"/>`;
+    const lab = o.xlab ? (o.xlab[i] ?? '') : fmt(v);
+    s += `<text x="${X(v)}" y="${T + ph + 15}" text-anchor="middle">${lab}</text>`;
+  }
+  for (let v = o.y[0]; v <= o.y[1] + 1e-9; v += o.y[2]) {
+    s += `<line x1="${L}" y1="${Y(v)}" x2="${L + pw}" y2="${Y(v)}" stroke="var(--grid)"/>`;
+    s += `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${o.ylab0 && v === o.y[0] ? o.ylab0 : fmt(v)}</text>`;
+  }
+  s += `<line x1="${L}" y1="${T + ph}" x2="${L + pw}" y2="${T + ph}" stroke="#333"/>`;
+  s += `<line x1="${L}" y1="${T}" x2="${L}" y2="${T + ph}" stroke="#333"/>`;
+  if (o.zaag) { const y0 = T + ph - 14; s += `<polyline points="${L},${y0} ${L - 5},${y0 - 4} ${L + 5},${y0 - 9} ${L},${y0 - 13}" fill="#fff" stroke="#333"/>`; }
+  if (o.xt) s += `<text x="${L + pw}" y="${H - 8}" text-anchor="end" font-style="italic">${o.xt} →</text>`;
+  if (o.yt) s += `<text transform="translate(14 ${T + ph / 2}) rotate(-90)" text-anchor="middle" font-style="italic">${o.yt} →</text>`;
+  (o.lines || []).forEach(l => {
+    s += `<polyline fill="none" stroke="${l.c || 'var(--red)'}" stroke-width="2.2" points="${l.p.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}"/>`;
+    if (l.label) s += `<text x="${X(l.label[0])}" y="${Y(l.label[1])}" fill="${l.c || 'var(--red)'}" font-weight="bold">${l.label[2]}</text>`;
+  });
+  (o.dots || []).forEach(d => {
+    s += `<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="${d[3] ? 8 : 3}" fill="${d[3] ? 'var(--red)' : '#000'}"/>`;
+    s += d[3] ? `<text x="${X(d[0])}" y="${Y(d[1]) + 4}" fill="#fff" text-anchor="middle" font-weight="bold">${d[2]}</text>`
+              : `<text x="${X(d[0]) + 5}" y="${Y(d[1]) - 6}" font-weight="bold" font-style="italic">${d[2]}</text>`;
+  });
+  s += `<g class="user"></g></svg>`;
+  if (o.id) charts[o.id] = { o, X, Y, L, T, pw, ph };
+  return s;
+}
+function sine(t0, t1, mid, amp, per, phase) {
+  const p = []; for (let t = t0; t <= t1 + 1e-9; t += 0.2) p.push([t, mid + amp * Math.cos(2 * Math.PI * (t - phase) / per)]); return p;
+}
+
+// ---------- klikbare roosters ----------
+const plots = {};   // id -> {label: [x,y]} of lijst punten
+function setupPlot(part) {
+  const c = charts[part.id], svg = document.getElementById(part.id);
+  plots[part.id] = part.labels ? {} : [];
+  part.cur = part.labels ? part.labels[0] : null;
+  svg.addEventListener('click', e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const o = c.o, snapX = part.snap[0], snapY = part.snap[1];
+    let x = o.x[0] + (p.x - c.L) / c.pw * (o.x[1] - o.x[0]);
+    let y = o.y[0] + (c.T + c.ph - p.y) / c.ph * (o.y[1] - o.y[0]);
+    x = Math.round(x / snapX) * snapX; y = Math.round(y / snapY) * snapY;
+    if (x < o.x[0] || x > o.x[1] || y < o.y[0] || y > o.y[1]) return;
+    if (part.labels) plots[part.id][part.cur] = [x, y];
+    else {
+      const list = plots[part.id], i = list.findIndex(q => q[0] === x);
+      if (i >= 0) list[i] = [x, y]; else list.push([x, y]);
+      list.sort((a, b) => a[0] - b[0]);
+    }
+    drawPlot(part);
+  });
+}
+function drawPlot(part) {
+  const c = charts[part.id], g = document.querySelector(`#${part.id} .user`), d = plots[part.id];
+  let s = '';
+  if (part.labels) {
+    for (const [k, [x, y]] of Object.entries(d))
+      s += `<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="4" fill="var(--blue)"/><text x="${c.X(x) + 6}" y="${c.Y(y) - 6}" font-weight="bold" fill="var(--blue)">${k}</text>`;
+  } else {
+    if (d.length > 1) s += `<polyline fill="none" stroke="var(--blue)" stroke-width="2" points="${d.map(p => c.X(p[0]) + ',' + c.Y(p[1])).join(' ')}"/>`;
+    d.forEach(([x, y]) => s += `<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="4" fill="var(--blue)"/>`);
+  }
+  g.innerHTML = s;
+}
+function pickLabel(pid, k, btn) {
+  PARTS.find(p => p.id === pid).cur = k;
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+}
+function clearPlot(pid) { const p = PARTS.find(p => p.id === pid); plots[pid] = p.labels ? {} : []; drawPlot(p); }
+
+// ---------- vragen ----------
+const OPGAVEN = [
+{ n: 1, titel: '3.1 en 3.3 Coördinaten en grafieken aflezen — 9 punten',
+  intro: 'Daan maakt een bergwandeling. De grafiek laat zien op welke hoogte hij is.' +
+    chart({ x: [0, 8, 1], y: [400, 2200, 200], ylab0: '0', zaag: true, xt: 'tijd in uren', yt: 'hoogte in meters',
+      lines: [{ p: [[0,800],[2,1200],[3,1200],[5,2000],[6,1800],[7,1000],[8,800]] }], dots: [[5, 2000, 'Q']] }),
+  parts: [
+  { l: 'a', p: 1, t: 'num', q: 'Op welke hoogte begint Daan aan zijn wandeling?', fields: [{ unit: 'meter', a: 800 }],
+    uitleg: '800 meter. Let op de zaagtand: de verticale as begint niet bij 0, maar de grafiek begint bij 800 m.' },
+  { l: 'b', p: 2, t: 'mc', q: 'Daan houdt een pauze. Hoe lang duurt de pauze? Hoe zie je dat aan de grafiek?',
+    opts: ['2 uur; de grafiek stijgt daar langzaam.', '1 uur; de grafiek is daar constant (horizontaal).',
+           '1 uur; de grafiek daalt daar.', '3 uur; de grafiek is daar het hoogst.'],
+    a: 1, uitleg: '1 uur (van 2 tot 3 uur). De grafiek is daar horizontaal: de hoogte blijft gelijk.' },
+  { l: 'c', p: 1, t: 'coord', q: 'Schrijf de coördinaten van punt Q op.', a: [5, 2000], uitleg: 'Q(5, 2000).' },
+  { l: 'c', p: 1, t: 'mc', q: 'Wat is de betekenis van de coördinaten van Q?',
+    opts: ['Daan heeft 2000 meter gelopen in 5 uur.', 'Na 5 uur is Daan op 2000 meter hoogte; dat is het hoogste punt van de wandeling.',
+           'Na 2000 minuten is Daan op 5 meter hoogte.'],
+    a: 1, uitleg: 'Na 5 uur is Daan op 2000 meter hoogte; dat is het hoogste punt.' },
+  { l: 'd', p: 2, t: 'mc', q: 'Op welke tijdstippen is Daan op 1800 meter hoogte?',
+    opts: ['Alleen na 6 uur.', 'Na 4 uur en na 6 uur.', 'Na 4½ uur en na 6 uur.', 'Na 4½ uur en na 7 uur.'],
+    a: 2, uitleg: 'Van 3 tot 5 uur stijgt hij 800 m, dus 400 m per uur. 1800 m is 600 m boven 1200 m: na 1½ uur stijgen, dus na 4½ uur. Bij het dalen is hij na 6 uur op 1800 m.' },
+  { l: 'e', p: 2, t: 'mc', q: 'In welk uur daalt Daan het snelst? Hoe zie je dat aan de grafiek?',
+    opts: ['Van 5 tot 6 uur, want daar begint het dalen.', 'Van 6 tot 7 uur, want daar loopt de grafiek het steilst omlaag.',
+           'Van 7 tot 8 uur, want daar komt hij beneden.', 'Van 3 tot 5 uur, want daar is de grafiek steil.'],
+    a: 1, uitleg: 'Van 6 tot 7 uur: 800 m omlaag in 1 uur. Van 5 tot 6 en van 7 tot 8 uur is het maar 200 m per uur. (Van 3 tot 5 uur stijgt hij juist.)' },
+]},
+{ n: 2, titel: '3.2 Werken met coördinaten — 8 punten',
+  intro: '',
+  parts: [
+  { l: 'a', p: 1, t: 'plot', id: 'grid2', labels: ['P', 'Q', 'R', 'S'], snap: [0.5, 0.5], check: ['P', 'Q', 'R'],
+    grid: { x: [0, 10, 1], y: [0, 7, 1], h: 360 },
+    q: 'Teken in het assenstelsel de punten P(1, 1), Q(6, 1) en R(8, 5). <span class="hint">(Kies een letter en klik in het rooster. Punt S gebruik je bij vraag b.)</span>',
+    targets: { P: [1, 1], Q: [6, 1], R: [8, 5] }, uitleg: 'Eerst naar rechts (x), dan omhoog (y)!' },
+  { l: 'b', p: 2, t: 'coord', q: 'Teken punt S zo dat PQRS een parallellogram is (in het rooster hierboven). Schrijf de coördinaten van S op.', a: [3, 5],
+    uitleg: 'S(3, 5). Van Q naar R ga je 2 naar rechts en 4 omhoog. Doe hetzelfde vanaf P: (1 + 2, 1 + 4) = (3, 5).' },
+  { l: 'c', p: 2, t: 'coord', q: 'Punt M is het midden van lijnstuk PQ. Schrijf de coördinaten van M op.', a: [3.5, 1],
+    uitleg: 'M(3,5; 1). P en Q liggen 5 hokjes uit elkaar; de helft is 2,5. 1 + 2,5 = 3,5.' },
+  { l: 'd', p: 2, t: 'coord', q: 'De diagonalen PR en QS snijden elkaar in punt T. Schrijf de coördinaten van T op.', a: [4.5, 3],
+    uitleg: 'T(4,5; 3). T is het midden van PR: x = (1 + 8) : 2 = 4,5 en y = (1 + 5) : 2 = 3.' },
+  { l: 'e', p: 1, t: 'mc', q: 'Ligt het punt U(7,5; 4) op lijn QR?',
+    opts: ['Ja: vanaf Q(6, 1) ga je steeds ½ naar rechts en 1 omhoog; 3 keer geeft (7,5; 4).', 'Nee: U ligt links van lijn QR.', 'Nee: U ligt op lijn PS.'],
+    a: 0, uitleg: 'Ja. Lijn QR gaat 2 naar rechts en 4 omhoog, dus ½ naar rechts en 1 omhoog. Vanaf Q(6, 1): (6,5; 2), (7; 3), (7,5; 4).' },
+]},
+{ n: 3, titel: '3.3 Grafieken aflezen — 7 punten',
+  intro: 'Emma en Sem lopen een hardloopwedstrijd van 10 km. Ze starten allebei om 10.00 uur. In de grafiek zie je hoeveel km ze na een bepaalde tijd hebben gelopen.' +
+    chart({ x: [0, 60, 10], y: [0, 10, 1], xt: 'tijd in minuten', yt: 'afstand in km',
+      lines: [{ p: [[0,0],[20,5],[30,5],[50,10]], label: [12, 5.2, 'Emma'] },
+              { p: [[0,0],[60,10]], c: 'var(--green)', label: [42, 6, 'Sem'] }] }),
+  parts: [
+  { l: 'a', p: 1, t: 'num', q: 'Hoeveel km heeft Sem na 30 minuten gelopen?', fields: [{ unit: 'km', a: 5 }], uitleg: '5 km.' },
+  { l: 'b', p: 2, t: 'mc', q: 'Emma staat een tijdje stil. Hoe lang staat ze stil en hoe laat gaat ze weer verder?',
+    opts: ['20 minuten; om 10.20 uur.', '10 minuten; om 10.30 uur.', '10 minuten; om 10.20 uur.', '30 minuten; om 10.30 uur.'],
+    a: 1, uitleg: 'Van 20 tot 30 minuten is de grafiek horizontaal: 10 minuten. Ze gaat om 10.30 uur weer verder.' },
+  { l: 'c', p: 1, t: 'mc', q: 'Wie loopt in de eerste 20 minuten het snelst? Hoe zie je dat?',
+    opts: ['Sem, want zijn lijn is langer.', 'Emma, want haar grafiek is daar steiler.', 'Ze lopen even snel, want ze starten tegelijk.'],
+    a: 1, uitleg: 'Emma: haar grafiek loopt steiler omhoog (5 km in 20 minuten; Sem maar ruim 3 km).' },
+  { l: 'd', p: 1, t: 'coord', q: 'Na de start snijden de grafieken elkaar nog één keer. Schrijf de coördinaten van dit snijpunt op.', a: [30, 5],
+    uitleg: '(30, 5).' },
+  { l: 'd', p: 1, t: 'mc', q: 'Wat is de betekenis van dit snijpunt?',
+    opts: ['Na 30 minuten hebben Emma en Sem allebei 5 km gelopen; Sem heeft Emma daar net ingehaald.', 'Na 5 minuten hebben ze 30 km gelopen.', 'Na 30 minuten is de wedstrijd afgelopen.'],
+    a: 0, uitleg: 'Om 10.30 uur hebben ze allebei 5 km gelopen. Daarna gaat Emma weer lopen en loopt ze weer voor.' },
+  { l: 'e', p: 1, t: 'num', q: 'Hoeveel minuten eerder dan Sem is Emma bij de finish?', fields: [{ unit: 'minuten', a: 10 }],
+    uitleg: 'Emma is na 50 minuten bij 10 km, Sem na 60 minuten: 10 minuten eerder.' },
+]},
+{ n: 4, titel: '3.3 Stijgen, dalen en constant — 4 punten',
+  intro: 'Lisa fietst op zaterdag naar de bakker en daarna naar haar vriendin. De grafiek laat zien hoe ver Lisa van huis is. De grafiek is verdeeld in zes stukken.' +
+    chart({ x: [0, 90, 10], y: [0, 8, 1], xt: 'tijd in minuten', yt: 'afstand tot huis in km',
+      lines: [{ p: [[0,0],[10,2],[20,2],[30,6],[60,6],[65,4],[90,0]] }],
+      dots: [[3, 1.6, '1', 1], [15, 2.6, '2', 1], [22, 4.4, '3', 1], [45, 6.6, '4', 1], [65.5, 5.4, '5', 1], [80, 2.8, '6', 1]] }),
+  parts: [
+  { l: 'a', p: 3, t: 'match', q: 'Zoek bij elke beschrijving het nummer van het stuk grafiek dat erbij hoort. <span class="pts">(½ punt per goed antwoord)</span>',
+    opts: ['1', '2', '3', '4', '5', '6'],
+    items: [['A', 'Lisa is bij haar vriendin.', '4'], ['B', 'Lisa fietst naar de bakker.', '1'], ['C', 'Lisa koopt brood bij de bakker.', '2'],
+            ['D', 'Lisa heeft een lekke band en loopt met haar fiets naar huis.', '6'], ['E', 'Lisa fietst hard naar haar vriendin.', '3'], ['F', 'Lisa fietst snel terug richting huis.', '5']],
+    uitleg: 'A–4, B–1, C–2, D–6, E–3, F–5. Constant = stilstaan. Stijgen = verder van huis. Dalen = dichter naar huis. Hoe steiler, hoe sneller; lopen met een lekke band gaat het langzaamst (stuk 6 is het minst steil).' },
+  { l: 'b', p: 1, t: 'num', q: 'Hoe ver woont de vriendin van Lisa\'s huis?', fields: [{ unit: 'km', a: 6 }], uitleg: '6 km (stuk 4).' },
+]},
+{ n: 5, titel: '3.4 Periodieke grafieken — 8 punten',
+  intro: 'Fenna zit in een reuzenrad. De grafiek laat zien hoe hoog haar bakje boven de grond is. De grafiek is getekend van 0 tot 20 minuten.',
+  parts: [
+  { l: 'a', p: 3, t: 'num', q: 'Bereken de periode, de evenwichtsstand en de amplitude.',
+    fields: [{ label: 'periode', unit: 'minuten', a: 20 }, { label: 'evenwichtsstand', unit: 'm', a: 22 }, { label: 'amplitude', unit: 'm', a: 20 }],
+    uitleg: 'Periode = 20 minuten (van dal tot dal). Evenwichtsstand = (42 + 2) : 2 = 22 m. Amplitude = 42 − 22 = 20 m.' },
+  { l: 'b', p: 1, t: 'plot', id: 'grid5', snap: [1, 1], targets: [[30, 42], [40, 2]],
+    grid: { x: [0, 40, 5], y: [0, 50, 5], xt: 'tijd in minuten', yt: 'hoogte in m', lines: [{ p: sine(0, 20, 22, 20, 20, 10) }] },
+    q: 'Teken de grafiek verder tot 40 minuten. <span class="hint">(Klik de belangrijke punten aan: het hoogste punt en het laagste punt.)</span>',
+    uitleg: 'Na 30 minuten weer bovenaan (42 m), na 40 minuten weer onderaan (2 m).',
+    showAfter: { p: sine(20, 40, 22, 20, 20, 10) } },
+  { l: 'c', p: 2, t: 'num', q: 'Hoe hoog is Fenna na 50 minuten? <span class="hint">(Bedenk hoe je dat zonder tekenen kunt weten.)</span>',
+    fields: [{ unit: 'm', a: 42 }], uitleg: '50 = 20 + 20 + 10. Na 50 minuten is ze even hoog als na 10 minuten: 42 m.' },
+  { l: 'd', p: 2, t: 'num', q: 'Een gewichtje aan een veer gaat op en neer. De evenwichtsstand is 30 cm en de amplitude is 8 cm. Wat is de hoogste en de laagste stand?',
+    fields: [{ label: 'hoogste stand', unit: 'cm', a: 38 }, { label: 'laagste stand', unit: 'cm', a: 22 }],
+    uitleg: 'Hoogste stand = 30 + 8 = 38 cm. Laagste stand = 30 − 8 = 22 cm.' },
+]},
+{ n: 6, titel: '3.5 en 3.6 Grafieken tekenen en stapgrootte — 9 punten',
+  intro: 'Een baby wordt elke maand gemeten.' +
+    '<table class="t"><tr><td>leeftijd in maanden</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>' +
+    '<tr><td>lengte in cm</td><td>50</td><td>55</td><td>59</td><td>62</td><td>64</td><td>66</td><td>67</td></tr></table>',
+  parts: [
+  { l: 'a', p: 2, t: 'mc', q: 'Waarom gebruik je op de verticale as een zaagtand?',
+    opts: ['Omdat een baby nooit 0 cm lang is.', 'De lengtes liggen tussen 50 en 67 cm; van 0 tot 50 cm blijft een groot stuk leeg. Met een zaagtand sla je dat stuk over.',
+           'Omdat de leeftijd bij 0 begint.'],
+    a: 1, uitleg: 'De lengtes liggen tussen 50 en 67 cm. Van 0 tot 50 cm zou een groot stuk van het assenstelsel leeg blijven; daarom een zaagtand.' },
+  { l: 'b', p: 1, t: 'mc', q: 'Welke stapgrootte is het handigst op de verticale as als je ongeveer 10 hokjes hoog hebt?',
+    opts: ['1 cm', '2 cm', '10 cm'],
+    a: 1, uitleg: 'Van 50 tot 67 cm is 17 cm. Met stappen van 2 cm heb je ongeveer 9 hokjes nodig; dat past mooi. Met 1 cm heb je 17 hokjes nodig, met 10 cm maar 2.' },
+  { l: 'c', p: 4, t: 'plot', id: 'grid6', snap: [1, 1], targets: [[0,50],[1,55],[2,59],[3,62],[4,64],[5,66],[6,67]],
+    grid: { x: [0, 6, 1], y: [46, 70, 2], zaag: true, ylab0: '0', xt: 'leeftijd in maanden', yt: 'lengte in cm' },
+    q: 'Teken een grafiek bij de tabel. De assen met zaagtand staan er al. <span class="hint">(Klik elk punt uit de tabel aan. Klik opnieuw boven dezelfde leeftijd om een punt te verplaatsen.)</span>',
+    uitleg: 'Let op op papier: zaagtand op de verticale as, gelijke stappen, <i>leeftijd in maanden</i> en <i>lengte in cm</i> bij de assen, vloeiende lijn door de punten.' },
+  { l: 'd', p: 1, t: 'num', q: 'Schat met je grafiek de lengte van de baby bij 2½ maand.', fields: [{ unit: 'cm', a: 60.5, tol: 0.5 }],
+    uitleg: 'Ongeveer 60,5 cm (60 tot 61 cm is goed): halverwege 59 en 62 cm.' },
+  { l: 'e', p: 1, t: 'mc', q: 'In welke maand groeit de baby het snelst?', opts: ['Van 0 tot 1 maand', 'Van 2 tot 3 maanden', 'Van 5 tot 6 maanden'],
+    a: 0, uitleg: 'Van 0 tot 1 maand: 5 cm erbij. Daar is de grafiek het steilst. Daarna groeit hij steeds langzamer.' },
+]},
+{ n: 7, titel: '3.6 Langs de assen — 8 punten',
+  intro: 'Een zwembad wordt gevuld. Er staat al 20 cm water in. Elk uur komt er 15 cm water bij. Het bad is vol als het water 125 cm hoog staat.',
+  parts: [
+  { l: 'a', p: 2, t: 'num', q: 'Vul de tabel verder in: waterhoogte in cm na …',
+    fields: [{ label: '1 uur', unit: 'cm', a: 35 }, { label: '2 uur', unit: 'cm', a: 50 }, { label: '3 uur', unit: 'cm', a: 65 },
+             { label: '5 uur', unit: 'cm', a: 95 }, { label: '6 uur', unit: 'cm', a: 110 }],
+    uitleg: '20 → 35 → 50 → 65 → (80) → 95 → 110. Let op: na 3 uur komt 5 uur, dus twee keer 15 cm erbij!' },
+  { l: 'b', p: 1, t: 'mc', q: 'Waarom is de grafiek bij deze tabel een rechte lijn?',
+    opts: ['Omdat er al 20 cm water in staat.', 'Er komt elk uur even veel (15 cm) water bij.', 'Omdat het bad uiteindelijk vol is.'],
+    a: 1, uitleg: 'Er komt elk uur even veel (15 cm) bij.' },
+  { l: 'c', p: 1, t: 'num', q: 'Na hoeveel uur is het bad vol?', fields: [{ unit: 'uur', a: 7 }],
+    uitleg: 'Er moet nog 125 − 20 = 105 cm bij. 105 : 15 = 7 uur.' },
+  { l: 'd', p: 1, t: 'coord', q: 'Schrijf de coördinaten op van het snijpunt van de grafiek met de verticale as.', a: [0, 20],
+    uitleg: '(0, 20).' },
+  { l: 'd', p: 1, t: 'mc', q: 'Wat is de betekenis van dit snijpunt?', opts: ['Na 20 uur is het bad vol.', 'Op het begin (na 0 uur) staat het water 20 cm hoog.', 'Er komt 20 cm per uur bij.'],
+    a: 1, uitleg: 'Op het begin (na 0 uur) staat het water al 20 cm hoog.' },
+  { l: 'e', p: 2, t: 'num', q: 'Beantwoord met de tabel of een berekening:',
+    fields: [{ label: 'waterhoogte na 2½ uur', unit: 'cm', a: 57.5 }, { label: 'na hoeveel uur staat het water op 80 cm?', unit: 'uur', a: 4 }],
+    uitleg: 'Na 2½ uur: halverwege 50 en 65 cm = 57,5 cm. 80 cm: 80 − 20 = 60 cm erbij, 60 : 15 = 4 uur.' },
+]},
+{ n: 8, titel: '3.6 Langs de assen — 4 punten',
+  intro: 'In een krant staat deze grafiek met de kop: <i>"Verkoop van ijsjes schiet omhoog!"</i>' +
+    chart({ x: [0, 5, 1], xlab: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun'], y: [940, 1000, 10], xt: 'maand', yt: 'aantal verkochte ijsjes',
+      lines: [{ p: [[0,950],[1,955],[2,960],[3,970],[4,985],[5,1000]] }] }),
+  parts: [
+  { l: 'a', p: 2, t: 'mc', q: 'Waarom is deze grafiek misleidend?',
+    opts: ['De horizontale as heeft geen getallen.', 'De verticale as begint bij 940 en er staat geen zaagtand. Daardoor lijkt de stijging veel groter dan hij is.',
+           'De grafiek had een kromme lijn moeten zijn.', 'De stapgrootte op de verticale as is niet gelijk.'],
+    a: 1, uitleg: 'De verticale as begint bij 940 zonder zaagtand. Zo lijkt het alsof de verkoop enorm stijgt.' },
+  { l: 'b', p: 2, t: 'mc', q: 'In de grafiek lijkt het alsof de verkoop van januari tot juni ongeveer 6 keer zo groot is geworden. Klopt dat?',
+    opts: ['Ja, de lijn eindigt 6 keer zo hoog.', 'Nee. Van 950 naar 1000 is maar 50 ijsjes meer; dat is ongeveer 5% meer.', 'Nee, de verkoop is juist gedaald.'],
+    a: 1, uitleg: 'Nee. In januari 950 en in juni 1000 ijsjes: maar 50 meer. Als de as bij 0 begon, zag je een bijna vlakke lijn.' },
+]},
+];
+
+// ---------- opbouwen ----------
+const PARTS = [];
+function inputHtml(p) {
+  switch (p.t) {
+    case 'mc': return `<div class="opts">${p.opts.map((o, j) => `<label><input type="radio" name="${p.uid}" value="${j}">${o}</label>`).join('')}</div>`;
+    case 'num': return p.fields.map((f, j) => `<span class="field">${f.label ? f.label + ': ' : ''}<input type="text" id="${p.uid}_${j}"> ${f.unit || ''}</span>`).join('');
+    case 'coord': return `<input type="text" id="${p.uid}_c" placeholder="(x; y)">`;
+    case 'match': return `<table class="t">${p.items.map((it, j) => `<tr><td><b>${it[0]}</b> ${it[1]}</td><td><select id="${p.uid}_${j}"><option value="">–</option>${p.opts.map(o => `<option>${o}</option>`).join('')}</select></td></tr>`).join('')}</table>`;
+    case 'plot': return `<div class="tools">${(p.labels || []).map((k, j) => `<button class="sec ${j ? '' : 'active'}" onclick="pickLabel('${p.id}','${k}',this)">Punt ${k}</button>`).join('')}
+      <button class="sec" onclick="clearPlot('${p.id}')">Wissen</button></div>` + chart({ ...p.grid, id: p.id, click: true });
+  }
+}
+function render() {
+  let h = '';
+  OPGAVEN.forEach(op => {
+    h += `<div class="card"><h2>Opgave ${op.n} <small>(${op.titel})</small></h2><div>${op.intro}</div>`;
+    op.parts.forEach(p => {
+      p.uid = 'p' + PARTS.length; PARTS.push(p);
+      h += `<div class="part" id="${p.uid}"><div class="q"><b class="letter">${p.l}</b>${p.q} <span class="pts">(${p.p}p)</span></div>
+        ${inputHtml(p)}<br><button onclick="check(${PARTS.length - 1})">Controleer</button><div class="fb"></div></div>`;
+    });
+    h += '</div>';
+  });
+  document.getElementById('toets').innerHTML = h;
+  PARTS.filter(p => p.t === 'plot').forEach(setupPlot);
+}
+
+// ---------- nakijken ----------
+function score(p) {
+  const val = id => document.getElementById(id).value;
+  switch (p.t) {
+    case 'mc': { const r = document.querySelector(`input[name=${p.uid}]:checked`); return r && +r.value === p.a ? 1 : 0; }
+    case 'num': return p.fields.filter((f, j) => near(num(val(`${p.uid}_${j}`)), f.a, f.tol ?? 0.01)).length / p.fields.length;
+    case 'coord': { const c = parseCoord(val(`${p.uid}_c`)); return c && near(c[0], p.a[0]) && near(c[1], p.a[1]) ? 1 : 0; }
+    case 'match': return p.items.filter((it, j) => val(`${p.uid}_${j}`) === it[2]).length / p.items.length;
+    case 'plot': {
+      const d = plots[p.id];
+      if (p.labels) return p.check.filter(k => d[k] && near(d[k][0], p.targets[k][0]) && near(d[k][1], p.targets[k][1])).length / p.check.length;
+      return p.targets.filter(t => d.some(q => near(q[0], t[0]) && near(q[1], t[1]))).length / p.targets.length;
+    }
+  }
+}
+function showSolution(p) {
+  const c = charts[p.id], svg = document.getElementById(p.id);
+  let g = svg.querySelector('.sol');
+  if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'sol'); svg.insertBefore(g, svg.querySelector('.user')); }
+  const pts = p.labels ? Object.values(p.targets) : p.targets;
+  let s = pts.map(([x, y]) => `<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="7" fill="none" stroke="var(--green)" stroke-width="2"/>`).join('');
+  const line = p.showAfter ? p.showAfter.p : (p.labels ? null : p.targets);
+  if (line) s += `<polyline fill="none" stroke="var(--green)" stroke-dasharray="5 4" stroke-width="2" points="${line.map(q => c.X(q[0]) + ',' + c.Y(q[1])).join(' ')}"/>`;
+  g.innerHTML = s;
+}
+function check(i) {
+  const p = PARTS[i], f = score(p), pts = Math.round(f * p.p * 2) / 2;
+  const fb = document.querySelector(`#${p.uid} .fb`);
+  fb.className = 'fb ' + (f === 1 ? 'ok' : f > 0 ? 'part-ok' : 'bad');
+  fb.innerHTML = (f === 1 ? `✅ <b>Goed!</b> (${fmt(pts)}/${p.p}p) ` : f > 0 ? `🟡 <b>Deels goed</b> (${fmt(pts)}/${p.p}p). ` : `❌ <b>Nog niet goed</b> (0/${p.p}p). `)
+    + `<br><b>Uitwerking:</b> ${p.uitleg}`;
+  if (p.t === 'plot') showSolution(p);
+  return pts;
+}
+function inleveren() {
+  const totaal = PARTS.reduce((s, p, i) => s + check(i), 0);
+  const cijfer = Math.round(((totaal / 57) * 9 + 1) * 10) / 10;
+  document.getElementById('score').innerHTML =
+    `<p>Je hebt <b>${fmt(totaal)}</b> van de 57 punten.</p><div class="grade">${fmt(cijfer)}</div>
+     <p class="hint">Cijfer = (punten ÷ 57) × 9 + 1. Scroll omhoog om bij elke vraag de uitwerking te zien.</p>`;
+  clearInterval(timer);
+}
+
+// ---------- timer ----------
+let rest = 40 * 60;
+const timer = setInterval(() => {
+  rest--;
+  const el = document.getElementById('timer');
+  if (rest <= 0) { el.textContent = 'Tijd is om!'; clearInterval(timer); return; }
+  el.textContent = `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, '0')}`;
+}, 1000);
+
+render();
+</script>
+</body>
+</html>
