@@ -22,8 +22,8 @@
             "desc": "Krachten, samenstellen, ontbinden en de drie wetten van Newton. Met labs, rekenvoorbeelden en 12 oefentoetsen.",
             "added": "2026-11-30" },
           { "id": "oefentoets", "name": "Oefentoetsen", "emoji": "📝",
-            "desc": "Losse oefentoetsen als spel. Nu: 3.4 Eerste wet van Newton, toets 1 (rekenvragen + figuren). Meer volgt.",
-            "added": "2026-12-02" }
+            "desc": "Losse oefentoetsen: 3.4 Eerste wet van Newton (spel: rekenvragen + figuren) en een printbare toets over de wetten van Newton in de stijl van de schooltoets.",
+            "added": "2026-12-16" }
         ] }
       ] },
       { "id": "wiskunde", "name": "Wiskunde", "emoji": "📐", "desc": "Machten, functies en grafieken", "teas": [
