@@ -30,8 +30,8 @@ function render() {
   el('lvl').textContent = LEVELS[i][1];
   el('xpnum').textContent = S.xp + ' XP';
   el('xpfill').style.width = Math.min(100, (S.xp - cur) / (nxt - cur) * 100) + '%';
-  const badgeCount = Object.keys(S.badges).length;
-  el('badges').innerHTML = `<span title="Badges verdiend">🏅 ${badgeCount}/${Object.keys(BADGES).length}</span>`;
+  if (el('badges')) el('badges').remove();   // badges worden niet meer getoond (alleen intern bijgehouden)
+  steps();
   document.querySelectorAll('[data-best]').forEach(b => {
     const t = S.tests[b.dataset.best];
     b.textContent = t ? `Beste cijfer: ${t.best.toFixed(1).replace('.', ',')} · ${t.attempts}× gemaakt` : 'Nog niet gemaakt';
@@ -46,7 +46,22 @@ function addXP(n, key) {
 }
 function badge(k) {
   if (S.badges[k] || !BADGES[k]) return; S.badges[k] = 1; save(); render();
-  setTimeout(() => toast('🏅 Badge: ' + BADGES[k][1]), 900);
+}
+// stappenbalk op een paragraafpagina: 1 Uitleg › 2 Voorbeelden › 3 Toets A › 4 Toets B, met ✅ als klaar
+const passed = t => S.tests[t] && S.tests[t].best >= 5.5;
+const allDone = sel => { const ids = [...document.querySelectorAll(sel + ' [data-id]')].map(e => e.dataset.id); return ids.length > 0 && ids.every(id => S.done[id]); };
+function steps() {
+  const par = document.body.dataset.par, nav = document.querySelector('nav.tabs');
+  if (!par || !nav) return;
+  const items = [['button[data-go="uitleg"]', allDone('#uitleg')], ['button[data-go="voorbeelden"]', allDone('#voorbeelden')],
+                 ['a.testA', passed(par + 'a')], ['a.testB', passed(par + 'b')]];
+  nav.classList.add('steps');
+  items.forEach(([sel, ok], i) => {
+    const b = nav.querySelector(sel); if (!b) return;
+    if (!b.dataset.label) b.dataset.label = b.innerHTML;
+    b.innerHTML = `<span class="sn">${ok ? '✅' : i + 1}</span> ${b.dataset.label}`;
+    b.classList.toggle('done', !!ok);
+  });
 }
 function checkPageBadge() {
   const par = document.body.dataset.par; if (!par) return;
@@ -58,7 +73,8 @@ window.Game = { addXP, badge, toast, S, save, render, PARS, BADGES };
 document.addEventListener('DOMContentLoaded', () => {
   const par = document.body.dataset.par;
   if (par) { const ids = [...document.querySelectorAll('[data-id]')].map(e => e.dataset.id);
-    S.totals[par] = { total: ids.length, ids }; save(); }
+    const ex = [...document.querySelectorAll('#voorbeelden [data-id]')].map(e => e.dataset.id);
+    S.totals[par] = { total: ids.length, ids, ex }; save(); }
 
   // tabs binnen de pagina
   const pages = [...document.querySelectorAll('section.page')];
@@ -118,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const reset = document.getElementById('reset');
   if (reset) reset.addEventListener('click', () => {
-    if (confirm('Alle XP, badges en toetscijfers van ' + (CH.short || 'dit hoofdstuk') + ' wissen?')) { localStorage.removeItem(SAVE); location.reload(); }
+    if (confirm('Alle XP en toetscijfers van ' + (CH.short || 'dit hoofdstuk') + ' wissen?')) { localStorage.removeItem(SAVE); location.reload(); }
   });
   render(); checkPageBadge();
   if (window.Track) Track.syncProgress(SAVE);

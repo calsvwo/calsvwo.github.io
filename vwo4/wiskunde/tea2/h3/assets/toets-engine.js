@@ -25,6 +25,7 @@
   }
   function fail(msg) { $('toetsIntro').innerHTML = `<p>⚠️ ${msg}</p><p><a class="btn" href="index.html">← Terug naar ${(window.CHAPTER || {}).short || 'het hoofdstuk'}</a></p>`; }
 
+  const EXW = (window.CHAPTER || {}).exWord || 'rekenvoorbeelden';
   function intro() {
     const B = tid.endsWith('b'), P = Game.PARS[par];
     document.title = T.title + ' – Oefentoets';
@@ -40,10 +41,10 @@
         <li>💡 Een <b>hint</b> kost 5 punten. 🔥 Meerdere goed op rij geeft extra XP.</li>
         <li>Rekenvragen: komma of punt mag, machten als <kbd>1,2e3</kbd> of <kbd>1,2·10^3</kbd>. Kleine afrondingsverschillen worden goedgerekend.</li>
         <li>${(window.CHAPTER || {}).toolsLine || 'Pak pen, papier en je rekenmachine.'}</li>
-        <li>Haal je een <b>5,5 of hoger</b>, dan verdien je de badge ${B ? '🥇' : '🥈'}.</li>
+        <li>Haal je een <b>5,5 of hoger</b>, dan krijgt deze stap een ✅ op de pagina van het hoofdstuk.</li>
       </ul>
       <p class="best">${best ? `Jouw beste cijfer: <b>${best.best.toFixed(1).replace('.', ',')}</b> · ${best.attempts}× gemaakt` : 'Je hebt deze toets nog niet gemaakt.'}</p>
-      <button class="btn primary" id="startToets">⚔️ Start de toets</button> <a class="btn" href="p${par}.html#voorbeelden">Eerst de rekenvoorbeelden</a>`;
+      <button class="btn primary" id="startToets">⚔️ Start de toets</button> <a class="btn" href="p${par}.html#voorbeelden">Eerst de ${EXW}</a>`;
     $('startToets').onclick = start;
   }
   function hearts() { $('hearts').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives); }
@@ -128,13 +129,19 @@
       total: T.questions.length, duration: Math.round((Date.now() - t0) / 1000), details: { gameOver: !!dead, answered: log.length, livesLeft: lives, questions: log } });
     const msg = dead ? '💀 Game over! Lees de uitwerkingen hieronder en probeer opnieuw.'
       : perfect ? '💎 FOUTLOOS! Geweldig!' : cijfer >= 8 ? '🏆 Uitstekend gedaan!'
-      : cijfer >= 5.5 ? '👍 Voldoende! Kijk nog even naar de vragen die fout gingen.' : '💪 Nog even oefenen: bekijk de rekenvoorbeelden en probeer opnieuw.';
+      : cijfer >= 5.5 ? '👍 Voldoende! Kijk nog even naar de vragen die fout gingen.' : '💪 Nog even oefenen: bekijk de ' + EXW + ' en probeer opnieuw.';
     const wrong = log.filter(x => !x.ok).map(x => T.questions[x.nr - 1]);
-    const other = tid.endsWith('a') ? par + 'b' : par + 'a';
+    const nextStep = passed => {
+      const ks = Object.keys(Game.PARS), nx = ks[ks.indexOf(par) + 1];
+      if (!passed) return `<a class="btn" href="toets.html?t=${tid.endsWith('a') ? par + 'b' : par + 'a'}">${tid.endsWith('a') ? '🔥 Naar Toets B' : '🟢 Naar Toets A'}</a>`;
+      if (tid.endsWith('a')) return `<a class="btn primary" href="toets.html?t=${par}b">Volgende stap: 🔥 Toets B ▶</a>`;
+      return nx ? `<a class="btn primary" href="p${nx}.html">Volgende stap: ${Game.PARS[nx][1]} ▶</a>`
+                : `<a class="btn primary" href="index.html#hoofdstuktoets">Volgende stap: toets over het hele hoofdstuk ▶</a>`;
+    };
     $('toetsResult').innerHTML = `<div class="result"><div>Jouw cijfer</div><div class="grade">${cijfer.toFixed(1).replace('.', ',')}</div>
       <p>${pts} van ${maxPts} punten · ${log.filter(x => x.ok).length} van ${T.questions.length} goed · tijd ${$('timer').textContent}${dead ? ` · gestopt bij vraag ${i + 1}` : ''}</p>
       <p>${msg}</p>
-      <p><button class="btn primary" id="again">🔁 Opnieuw</button> <a class="btn" href="toets.html?t=${other}">${other.endsWith('b') ? '🔥 Naar Toets B' : '🟢 Naar Toets A'}</a> <a class="btn" href="p${par}.html">← Terug naar de paragraaf</a></p></div>
+      <p>${nextStep(cijfer >= 5.5 && !dead)} <button class="btn" id="again">🔁 Opnieuw</button> <a class="btn" href="p${par}.html">← Terug naar de paragraaf</a></p></div>
       ${wrong.length ? `<h2>📝 Nakijken</h2>${wrong.map(q => `<div class="card"><p><b>${q.q}</b></p><div class="uitw show"><b>Uitwerking</b><br>${q.uitw}</div></div>`).join('')}` : ''}`;
     $('toetsResult').style.display = 'block';
     $('again').onclick = start;

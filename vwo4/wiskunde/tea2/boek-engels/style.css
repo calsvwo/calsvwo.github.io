@@ -1,0 +1,124 @@
+:root {
+  --ch1: #5a9e3a;     /* chapter 2 green, as in the book */
+  --ch2: #c2577a;     /* chapter 3 pink */
+  --ink: #1f2933;
+  --muted: #5f6b7a;
+  --line: #dde3ea;
+  --bg: #f4f6f8;
+  --blue: #1b6ca8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--bg);
+  display: flex; flex-direction: column;
+}
+
+/* ---------- top bar ---------- */
+#topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+.brand { font-weight: 700; font-size: 17px; white-space: nowrap; }
+.brand span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+#jump { flex: 1; max-width: 560px; padding: 6px 8px; font-size: 14px; border-radius: 6px; border: 1px solid var(--line); }
+.nav { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+#counter { color: var(--muted); font-size: 14px; min-width: 60px; text-align: center; }
+button {
+  font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 6px;
+  border: 1px solid #c9d2dc; background: #fff; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef3f8; }
+button:disabled { opacity: .4; cursor: default; }
+
+/* ---------- two panes ---------- */
+#main { flex: 1; display: flex; min-height: 0; }
+#left {
+  flex: 0 0 46%; display: flex; flex-direction: column;
+  border-right: 1px solid var(--line); background: #e9ecef; min-width: 0;
+}
+#imgtools { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+#imgwrap { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 0 12px 12px; }
+#pageimg { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; box-shadow: 0 2px 10px rgba(0,0,0,.15); background: #fff; }
+#imgwrap.zoomed { display: block; }
+#imgwrap.zoomed #pageimg { max-width: none; max-height: none; width: 180%; cursor: zoom-out; }
+body.noimage #left { display: none; }
+
+#right { flex: 1; overflow-y: auto; background: #fff; min-width: 0; }
+#pagehead {
+  position: sticky; top: 0; z-index: 2; background: #fff;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 32px 10px; border-bottom: 1px solid var(--line);
+}
+#title { font-size: 22px; margin: 0; flex: 1; }
+#content { padding: 8px 32px 24px; max-width: 900px; }
+body.noimage #content { margin: 0 auto; }
+#bottomnav { display: flex; justify-content: space-between; padding: 0 32px 32px; max-width: 900px; }
+
+/* ---------- content building blocks ---------- */
+#content h2 { font-size: 19px; margin: 26px 0 8px; color: var(--blue); }
+#content h3 { font-size: 16.5px; margin: 20px 0 6px; }
+#content p { margin: 8px 0; }
+#content ul, #content ol { padding-left: 24px; margin: 6px 0; }
+#content li { margin: 3px 0; }
+#content table { border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+#content th, #content td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+#content th { background: #f1f4f7; }
+#content b.term, #content strong.term { color: var(--blue); }
+
+/* Dutch term shown after the English word: <span class="nl">mengsel</span> -> (mengsel) */
+.nl { color: #8a5a00; font-style: italic; font-size: .93em; white-space: nowrap; }
+.nl::before { content: "("; } .nl::after { content: ")"; }
+
+/* Box types */
+.learn, .example, .summary, .parent, .note, .text-box {
+  border-radius: 8px; padding: 10px 16px; margin: 14px 0;
+}
+.learn   { background: #f6f8e4; border-left: 5px solid var(--ch1); }
+.example { background: #f3f6f9; border: 1px solid #cfd8e2; }
+.summary { background: #f4faee; border: 2px solid var(--ch2); }
+.text-box{ background: #eaf4fb; border: 1px solid #b9d7ec; }
+.note    { background: #fff8e1; border-left: 5px solid #f0b400; font-size: 15px; }
+.parent  { background: #f3eefc; border-left: 5px solid #7b4fc9; }
+.learn > :first-child, .example > :first-child, .summary > :first-child,
+.parent > :first-child, .note > :first-child, .text-box > :first-child { margin-top: 4px; }
+.box-title { font-weight: 700; margin-bottom: 4px; }
+.parent .box-title::before { content: "👪 "; }
+.example .box-title::before { content: "✏️ "; }
+.summary .box-title::before { content: "📌 "; }
+.note .box-title::before { content: "ℹ️ "; }
+
+.fig { color: var(--muted); font-style: italic; font-size: 14.5px; }
+.margin-note { color: var(--muted); font-size: 14px; }
+.margin-note::before { content: "▸ "; }
+
+/* Exercises */
+.exercise { border-top: 1px dashed var(--line); padding: 10px 0 6px; }
+.qhead { font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.lvl { display: inline-block; min-width: 22px; text-align: center; border-radius: 4px; color: #fff; font-size: 13px; padding: 1px 6px; }
+.lvl.A { background: #4b9b4b; } .lvl.B { background: #2f7cbf; } .lvl.C { background: #c0582b; }
+.star::after { content: " ★"; color: #c0582b; }
+.key::after  { content: " ◉"; color: #2f7cbf; }
+
+details.answer { margin: 8px 0 4px; border: 1px solid #cde3cd; border-radius: 6px; background: #f6fbf6; }
+details.answer > summary { cursor: pointer; padding: 6px 12px; font-weight: 600; color: #2e7d32; }
+details.answer[open] > summary { border-bottom: 1px solid #cde3cd; }
+details.answer > div { padding: 6px 14px 10px; }
+
+.her { margin: 6px 0; padding: 6px 12px; border-radius: 6px; font-size: 15px; background: #fafafa; border: 1px solid #e1e4e8; }
+.her::before { content: "✍️ Her written answer: "; font-weight: 600; }
+.her.ok { border-color: #9ccc9c; background: #f3fbf3; }
+.her.fix { border-color: #e6a39a; background: #fdf3f1; }
+
+/* Simple stacked fraction: <span class="frac"><span>top</span><span>bottom</span></span> */
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; font-size: .95em; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.calc { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 14.5px; background: #f6f8fa; padding: 6px 10px; border-radius: 6px; display: block; margin: 6px 0; white-space: pre-wrap; }
+
+@media print {
+  #topbar, #bottomnav, #revealall, #imgtools { display: none; }
+  details.answer { display: block; }
+}

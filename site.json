@@ -1,61 +1,633 @@
 {
-  "title": "📚 Oefenen & leren",
-  "years": [
-    { "id": "vwo1", "name": "VWO 1", "emoji": "1️⃣", "desc": "Brugklas: wiskunde", "subjects": [
-      { "id": "wiskunde", "name": "Wiskunde", "emoji": "📐", "desc": "Grafieken, rekenen, machten en breuken", "teas": [
-        { "id": "tea1", "name": "TEA 1", "chapters": [
-          { "id": "oefentoets", "name": "Oefentoetsen H3 Grafieken", "emoji": "📈",
-            "desc": "Vier online oefentoetsen voor Hoofdstuk 3: coördinaten, grafieken aflezen, periodieke grafieken en grafieken tekenen. Toets 4 is iets moeilijker.",
-            "added": "2026-12-14" }
-        ] },
-        { "id": "tea2", "name": "TEA 2", "chapters": [
-          { "id": "oefentoets", "name": "Oefentoetsen H2 en H7", "emoji": "📝",
-            "desc": "Vijf oefentoetsen op papier (PDF) voor Hoofdstuk 2 en 7: rekenvolgorde, machten, breuken en verhaaltjessommen. Met Engelse vertaling en volledige uitwerkingen.",
-            "added": "2026-12-07" }
-        ] }
-      ] }
-    ] },
-    { "id": "vwo4", "name": "VWO 4", "emoji": "4️⃣", "desc": "Natuurkunde, wiskunde, scheikunde, aardrijkskunde", "subjects": [
-      { "id": "natuurkunde", "name": "Natuurkunde", "emoji": "⚡", "desc": "Krachten, beweging en meer", "teas": [
-        { "id": "tea2", "name": "TEA 2", "chapters": [
-          { "id": "h3", "name": "Hoofdstuk 3 – Kracht en beweging", "emoji": "🏋️",
-            "desc": "Krachten, samenstellen, ontbinden en de drie wetten van Newton. Met labs, rekenvoorbeelden en 12 oefentoetsen.",
-            "added": "2026-11-30" },
-          { "id": "oefentoets", "name": "Oefentoetsen", "emoji": "📝",
-            "desc": "Losse oefentoetsen: 3.4 Eerste wet van Newton (spel: rekenvragen + figuren) en een printbare toets over de wetten van Newton in de stijl van de schooltoets.",
-            "added": "2026-12-16" }
-        ] }
-      ] },
-      { "id": "wiskunde", "name": "Wiskunde", "emoji": "📐", "desc": "Machten, functies en grafieken", "teas": [
-        { "id": "tea2", "name": "TEA 2", "chapters": [
-          { "id": "h2", "name": "Hoofdstuk 2 – Machtsfuncties", "emoji": "🔢",
-            "desc": "Negatieve en gebroken exponenten, machtsfuncties, vergelijkingen met machten en formules herleiden. Met rekenvoorbeelden en 10 oefentoetsen.", "added": "2026-12-07" },
-          { "id": "h3", "name": "Hoofdstuk 3 – Functies en grafieken", "emoji": "📈",
-            "desc": "Domein en bereik, gebroken functies en asymptoten, soorten functies, grafieken verschuiven en vermenigvuldigen, vergelijkingen oplossen. Met rekenvoorbeelden en 10 oefentoetsen.", "added": "2026-12-07" },
-          { "id": "oefentoets", "name": "Oefentoetsen", "emoji": "📝",
-            "desc": "Oefentoetsen als een echte toets op papier (PDF): een toets alleen over H3, en vier toetsen over H2 en H3 samen (toets 4 iets moeilijker). Elk 70 minuten, met Engelse vertaling en volledige uitwerkingen.", "added": "2026-12-10" }
-        ] }
-      ] },
-      { "id": "scheikunde", "name": "Scheikunde", "emoji": "🧪", "desc": "Stoffen, bindingen, zouten en rekenen met mol", "teas": [
-        { "id": "tea2", "name": "TEA 2", "chapters": [
-          { "id": "h3", "name": "Hoofdstuk 3 – Moleculaire stoffen", "emoji": "💧",
-            "desc": "Indeling van stoffen, atoombinding, vanderwaalsbinding en waterstofbruggen, oplossen en molair volume. Met labs, rekenvoorbeelden en 10 oefentoetsen.",
-            "added": "2026-11-30" },
-          { "id": "h4", "name": "Hoofdstuk 4 – Zouten en zoutoplossingen", "emoji": "🧂",
-            "desc": "Formules en namen van zouten, zouten in water, oplos- en indampvergelijkingen (4.1–4.2). Met rekenvoorbeelden en 4 oefentoetsen.",
-            "added": "2026-11-30" },
-          { "id": "oefentoets", "name": "Oefentoetsen", "emoji": "📝",
-            "desc": "Extra moeilijke oefentoetsen als spel, op het niveau van de lastigste opgaven uit het boek: 3.4 Oplossen en 4.2 Zouten en water (elk 2 toetsen), plus een mixtoets over heel H3 en H4 op gemiddeld niveau. Alleen stoffen uit het boek, met uitwerkingen.",
-            "added": "2026-12-12" }
-        ] }
-      ] },
-      { "id": "aardrijkskunde", "name": "Aardrijkskunde", "emoji": "🌎", "desc": "Gebieden: Zuid-Amerika", "teas": [
-        { "id": "tea2", "name": "TEA 2", "chapters": [
-          { "id": "h4", "name": "Hoofdstuk 4 – Zuid-Amerika", "emoji": "🌎",
-            "desc": "Regionale beeldvorming, culturele diversiteit, bevolking en verstedelijking, en politieke ontwikkelingen tot en na 1980. Met kaarten uit het boek, voorbeeldopgaven en 10 oefentoetsen.",
-            "added": "2026-12-09" }
-        ] }
-      ] }
-    ] }
-  ]
+ "title": "📚 Oefenen & leren",
+ "years": [
+  {
+   "id": "vwo1",
+   "name": "VWO 1",
+   "emoji": "1️⃣",
+   "desc": "Brugklas: wiskunde",
+   "subjects": [
+    {
+     "id": "wiskunde",
+     "name": "Wiskunde",
+     "emoji": "📐",
+     "desc": "Grafieken, rekenen, machten en breuken",
+     "teas": [
+      {
+       "id": "tea1",
+       "name": "TEA 1",
+       "chapters": [],
+       "tests": [
+        {
+         "emoji": "📈",
+         "name": "Oefentoets 1 – H3 Grafieken",
+         "desc": "8 opgaven, 57 punten, 40 minuten. Klik bij elke vraag op Controleer en lever aan het eind in voor je cijfer. Luchtballon, rechthoek in een rooster, fietstocht, bad van Mila, eb en vloed, temperatuur tekenen, kaars, zonnebloem.",
+         "type": "online",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Start",
+           "href": "oefentoets/toets1.html"
+          }
+         ]
+        },
+        {
+         "emoji": "📈",
+         "name": "Oefentoets 2 – H3 Grafieken",
+         "desc": "8 opgaven, 57 punten, 40 minuten. Klik bij elke vraag op Controleer en lever aan het eind in voor je cijfer. Bergwandeling met zaagtand, parallellogram, hardloopwedstrijd, fietstocht van Lisa, reuzenrad en veer, babylengte, zwembad, misleidende grafiek.",
+         "type": "online",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Start",
+           "href": "oefentoets/toets2.html"
+          }
+         ]
+        },
+        {
+         "emoji": "📈",
+         "name": "Oefentoets 3 – H3 Grafieken",
+         "desc": "8 opgaven, 57 punten, 40 minuten. Klik bij elke vraag op Controleer en lever aan het eind in voor je cijfer. Temperatuur op een dag, driehoek en midden van lijnstukken, Bas en Lotte, lift, windmolen, afkoelende thee, regenton, scheve tijdas.",
+         "type": "online",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Start",
+           "href": "oefentoets/toets3.html"
+          }
+         ]
+        },
+        {
+         "emoji": "🔥",
+         "name": "Oefentoets 4 – H3 Grafieken",
+         "desc": "8 opgaven, 57 punten, 45 minuten. Klik bij elke vraag op Controleer en lever aan het eind in voor je cijfer. Zweefvliegtuig, parallellogram met kommagetallen, sparen, oven, watertank, grote getallen, fietsverhuur, twee misleidende grafieken.",
+         "type": "online",
+         "level": "moeilijk",
+         "links": [
+          {
+           "label": "Start",
+           "href": "oefentoets/toets4.html"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tea2",
+       "name": "TEA 2",
+       "chapters": [],
+       "tests": [
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 1 – H2 Rekenen en H7 Breuken",
+         "desc": "6 opgaven, 60 punten, 50 minuten, zonder rekenmachine. Rekenvolgorde, machten, negatieve getallen, breuken en verhaaltjessommen. Uitwerkingen staan los: pas openen als je klaar bent!",
+         "type": "papier",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Online (met Engels)",
+           "href": "oefentoets/toets1.html"
+          },
+          {
+           "label": "PDF (met Engels)",
+           "href": "oefentoets/toets1.pdf"
+          },
+          {
+           "label": "PDF zoals op school",
+           "href": "oefentoets/toets1-schoolversie.pdf"
+          },
+          {
+           "label": "🔒 Uitwerkingen",
+           "href": "oefentoets/toets1-uitwerkingen.html"
+          },
+          {
+           "label": "🔒 Uitwerkingen PDF",
+           "href": "oefentoets/toets1-uitwerkingen.pdf"
+          }
+         ]
+        },
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 2 – H2 Rekenen en H7 Breuken",
+         "desc": "6 opgaven, 60 punten, 50 minuten, zonder rekenmachine. Rekenvolgorde, machten, negatieve getallen, breuken en verhaaltjessommen. Uitwerkingen staan los: pas openen als je klaar bent!",
+         "type": "papier",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Online (met Engels)",
+           "href": "oefentoets/toets2.html"
+          },
+          {
+           "label": "PDF (met Engels)",
+           "href": "oefentoets/toets2.pdf"
+          },
+          {
+           "label": "PDF zoals op school",
+           "href": "oefentoets/toets2-schoolversie.pdf"
+          },
+          {
+           "label": "🔒 Uitwerkingen",
+           "href": "oefentoets/toets2-uitwerkingen.html"
+          },
+          {
+           "label": "🔒 Uitwerkingen PDF",
+           "href": "oefentoets/toets2-uitwerkingen.pdf"
+          }
+         ]
+        },
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 3 – H2 Rekenen en H7 Breuken",
+         "desc": "6 opgaven, 60 punten, 50 minuten, zonder rekenmachine. Rekenvolgorde, machten, negatieve getallen, breuken en verhaaltjessommen. Uitwerkingen staan los: pas openen als je klaar bent!",
+         "type": "papier",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Online (met Engels)",
+           "href": "oefentoets/toets3.html"
+          },
+          {
+           "label": "PDF (met Engels)",
+           "href": "oefentoets/toets3.pdf"
+          },
+          {
+           "label": "PDF zoals op school",
+           "href": "oefentoets/toets3-schoolversie.pdf"
+          },
+          {
+           "label": "🔒 Uitwerkingen",
+           "href": "oefentoets/toets3-uitwerkingen.html"
+          },
+          {
+           "label": "🔒 Uitwerkingen PDF",
+           "href": "oefentoets/toets3-uitwerkingen.pdf"
+          }
+         ]
+        },
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 4 – H2 Rekenen en H7 Breuken",
+         "desc": "6 opgaven, 60 punten, 50 minuten, zonder rekenmachine. Rekenvolgorde, machten, negatieve getallen, breuken en verhaaltjessommen. Uitwerkingen staan los: pas openen als je klaar bent!",
+         "type": "papier",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Online (met Engels)",
+           "href": "oefentoets/toets4.html"
+          },
+          {
+           "label": "PDF (met Engels)",
+           "href": "oefentoets/toets4.pdf"
+          },
+          {
+           "label": "PDF zoals op school",
+           "href": "oefentoets/toets4-schoolversie.pdf"
+          },
+          {
+           "label": "🔒 Uitwerkingen",
+           "href": "oefentoets/toets4-uitwerkingen.html"
+          },
+          {
+           "label": "🔒 Uitwerkingen PDF",
+           "href": "oefentoets/toets4-uitwerkingen.pdf"
+          }
+         ]
+        },
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 5 – H2 Rekenen en H7 Breuken",
+         "desc": "6 opgaven, 60 punten, 50 minuten, zonder rekenmachine. Rekenvolgorde, machten, negatieve getallen, breuken en verhaaltjessommen. Uitwerkingen staan los: pas openen als je klaar bent!",
+         "type": "papier",
+         "level": "gemiddeld",
+         "links": [
+          {
+           "label": "Online (met Engels)",
+           "href": "oefentoets/toets5.html"
+          },
+          {
+           "label": "PDF (met Engels)",
+           "href": "oefentoets/toets5.pdf"
+          },
+          {
+           "label": "PDF zoals op school",
+           "href": "oefentoets/toets5-schoolversie.pdf"
+          },
+          {
+           "label": "🔒 Uitwerkingen",
+           "href": "oefentoets/toets5-uitwerkingen.html"
+          },
+          {
+           "label": "🔒 Uitwerkingen PDF",
+           "href": "oefentoets/toets5-uitwerkingen.pdf"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vwo4",
+   "name": "VWO 4",
+   "emoji": "4️⃣",
+   "desc": "Natuurkunde, wiskunde, scheikunde, aardrijkskunde",
+   "subjects": [
+    {
+     "id": "natuurkunde",
+     "name": "Natuurkunde",
+     "emoji": "⚡",
+     "desc": "Krachten, beweging en meer",
+     "teas": [
+      {
+       "id": "tea2",
+       "name": "TEA 2",
+       "chapters": [
+        {
+         "id": "h3",
+         "name": "Hoofdstuk 3 – Kracht en beweging",
+         "emoji": "🏋️",
+         "desc": "Krachten, samenstellen, ontbinden en de drie wetten van Newton. Met labs, rekenvoorbeelden, toetsen per paragraaf en toetsen over het hele hoofdstuk.",
+         "added": "2026-11-30",
+         "book": {
+          "href": "../boek-engels/index.html#p115"
+         },
+         "learn": [
+          {
+           "emoji": "☕",
+           "name": "Krachten in Stars Hollow",
+           "desc": "3.1 – 3.3 nog een keer uitgelegd, met Gilmore Girls-personages en voice-over.",
+           "href": "extra/gilmore/index.html"
+          }
+         ],
+         "tests": [
+          {
+           "emoji": "⚖️",
+           "name": "Newton-quiz deel A – Rekenvragen",
+           "desc": "24 meerkeuzevragen over Fres = 0: horizontaal, verticaal, hellingen en drie krachten. Van brons tot diamant.",
+           "type": "online",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Start",
+             "href": "../oefentoets/h3-4-toets1-rekenen.html"
+            }
+           ],
+           "par": "34"
+          },
+          {
+           "emoji": "🖼️",
+           "name": "Newton-quiz deel B – Figuren",
+           "desc": "24 vragen met figuren: krachtpijlen aflezen, hokjes tellen, (v,t)-diagrammen en krachten construeren.",
+           "type": "online",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Start",
+             "href": "../oefentoets/h3-4-toets1-figuren.html"
+            }
+           ],
+           "par": "34"
+          },
+          {
+           "emoji": "💎",
+           "name": "Krachten-quiz §3.1 – 3.3: brons tot diamant",
+           "desc": "24 meerkeuzevragen met timer, jokers en highscore.",
+           "type": "online",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Start",
+             "href": "extra/quiz-brons-diamant.html"
+            }
+           ]
+          },
+          {
+           "emoji": "📄",
+           "name": "Oefentoets §3.1 – 3.3",
+           "desc": "Open vragen met uitwerkingen en puntenverdeling.",
+           "type": "papier",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Openen",
+             "href": "extra/oefentoets-h3-1-3.html"
+            }
+           ]
+          },
+          {
+           "emoji": "📄",
+           "name": "Oefentoets H3",
+           "desc": "Open vragen over het hele hoofdstuk.",
+           "type": "papier",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Openen",
+             "href": "extra/oefentoets-h3.html"
+            }
+           ]
+          },
+          {
+           "emoji": "📄",
+           "name": "Oefentoets H3 – versie 2",
+           "desc": "15 open vragen, 70 punten, 75 min. Meer stappen per vraag, met volledige uitwerkingen.",
+           "type": "papier",
+           "level": "moeilijk",
+           "links": [
+            {
+             "label": "Openen",
+             "href": "extra/oefentoets-h3-moeilijker.html"
+            }
+           ]
+          },
+          {
+           "emoji": "🏫",
+           "name": "Wetten van Newton – zoals de schooltoets",
+           "desc": "6 contextvragen: helikopter, bobslee, noodstop, katapult, bus op een helling en een (v,t)-diagram. 38 punten, 50 min, met uitwerkbijlage.",
+           "type": "papier",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Openen",
+             "href": "../oefentoets/h3-newton-schooltoets1.html"
+            }
+           ]
+          },
+          {
+           "emoji": "✅",
+           "name": "Proeftoets van school – uitgewerkt",
+           "desc": "De 6 vragen van de proeftoets van school (raket, slee, noodstop, boogschutter, vrachtwagen, (v,t)-diagram) met stap-voor-stap uitwerkingen. 35 punten, 50 min.",
+           "type": "uitgewerkt",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Openen",
+             "href": "../oefentoets/h3-proeftoets-uitgewerkt.html"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wiskunde",
+     "name": "Wiskunde",
+     "emoji": "📐",
+     "desc": "Machten, functies en grafieken",
+     "teas": [
+      {
+       "id": "tea2",
+       "name": "TEA 2",
+       "chapters": [
+        {
+         "id": "h2",
+         "name": "Hoofdstuk 2 – Machtsfuncties",
+         "emoji": "🔢",
+         "desc": "Negatieve en gebroken exponenten, machtsfuncties, vergelijkingen met machten en formules herleiden. Met rekenvoorbeelden en 10 oefentoetsen.",
+         "added": "2026-12-07",
+         "book": {
+          "href": "../boek-engels/index.html#p054"
+         }
+        },
+        {
+         "id": "h3",
+         "name": "Hoofdstuk 3 – Functies en grafieken",
+         "emoji": "📈",
+         "desc": "Domein en bereik, gebroken functies en asymptoten, soorten functies, grafieken verschuiven en vermenigvuldigen, vergelijkingen oplossen. Met rekenvoorbeelden en 10 oefentoetsen.",
+         "added": "2026-12-07",
+         "book": {
+          "href": "../boek-engels/index.html#p102"
+         },
+         "tests": [
+          {
+           "emoji": "📈",
+           "name": "Oefentoets H3 – Functies en grafieken",
+           "desc": "16 vragen, 68 punten, 70 minuten. §3.1 t/m 3.5, met Engelse vertaling onder elke vraag en uitwerkingen achterin.",
+           "type": "papier",
+           "level": "normaal",
+           "links": [
+            {
+             "label": "Online bekijken",
+             "href": "../oefentoets/h3-toets1.html"
+            },
+            {
+             "label": "PDF",
+             "href": "../oefentoets/h3-toets1.pdf"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tests": [
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 1 – H2 en H3",
+         "desc": "15 vragen, 68 punten, 70 minuten. §2.1 t/m 2.5 en §3.1 t/m 3.5. Met Engelse vertaling onder elke vraag en uitwerkingen achterin.",
+         "type": "papier",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Online bekijken",
+           "href": "oefentoets/tea2-toets1.html"
+          },
+          {
+           "label": "PDF",
+           "href": "oefentoets/tea2-toets1.pdf"
+          }
+         ]
+        },
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 2 – H2 en H3",
+         "desc": "15 vragen, 68 punten, 70 minuten. §2.1 t/m 2.5 en §3.1 t/m 3.5. Met Engelse vertaling onder elke vraag en uitwerkingen achterin.",
+         "type": "papier",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Online bekijken",
+           "href": "oefentoets/tea2-toets2.html"
+          },
+          {
+           "label": "PDF",
+           "href": "oefentoets/tea2-toets2.pdf"
+          }
+         ]
+        },
+        {
+         "emoji": "📝",
+         "name": "Oefentoets 3 – H2 en H3",
+         "desc": "15 vragen, 68 punten, 70 minuten. §2.1 t/m 2.5 en §3.1 t/m 3.5. Met Engelse vertaling onder elke vraag en uitwerkingen achterin.",
+         "type": "papier",
+         "level": "normaal",
+         "links": [
+          {
+           "label": "Online bekijken",
+           "href": "oefentoets/tea2-toets3.html"
+          },
+          {
+           "label": "PDF",
+           "href": "oefentoets/tea2-toets3.pdf"
+          }
+         ]
+        },
+        {
+         "emoji": "🔥",
+         "name": "Oefentoets 4 – H2 en H3 (iets moeilijker)",
+         "desc": "Meer redeneren en meer stappen per vraag. 15 vragen, 68 punten, 70 minuten. §2.1 t/m 2.5 en §3.1 t/m 3.5. Met Engelse vertaling onder elke vraag en uitwerkingen achterin.",
+         "type": "papier",
+         "level": "moeilijk",
+         "links": [
+          {
+           "label": "Online bekijken",
+           "href": "oefentoets/tea2-toets4.html"
+          },
+          {
+           "label": "PDF",
+           "href": "oefentoets/tea2-toets4.pdf"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "scheikunde",
+     "name": "Scheikunde",
+     "emoji": "🧪",
+     "desc": "Stoffen, bindingen, zouten en rekenen met mol",
+     "teas": [
+      {
+       "id": "tea2",
+       "name": "TEA 2",
+       "chapters": [
+        {
+         "id": "h3",
+         "name": "Hoofdstuk 3 – Moleculaire stoffen",
+         "emoji": "💧",
+         "desc": "Indeling van stoffen, atoombinding, vanderwaalsbinding en waterstofbruggen, oplossen en molair volume. Met labs, rekenvoorbeelden en 10 oefentoetsen.",
+         "added": "2026-11-30",
+         "book": {
+          "href": "../boek-engels/index.html#p072"
+         },
+         "tests": [
+          {
+           "emoji": "💧",
+           "name": "3.4 Oplossen – extra toets 1",
+           "desc": "Extra moeilijk: 24 vragen op het niveau van de B- en C-opgaven uit het boek (43–48).",
+           "type": "online",
+           "level": "moeilijk",
+           "links": [
+            {
+             "label": "Start",
+             "href": "../oefentoets/h3-4-toets1.html"
+            }
+           ],
+           "par": "34"
+          },
+          {
+           "emoji": "💧",
+           "name": "3.4 Oplossen – extra toets 2",
+           "desc": "Extra moeilijk: 24 vragen op het niveau van de B- en C-opgaven uit het boek (43–48). Nieuwe varianten.",
+           "type": "online",
+           "level": "moeilijk",
+           "links": [
+            {
+             "label": "Start",
+             "href": "../oefentoets/h3-4-toets2.html"
+            }
+           ],
+           "par": "34"
+          }
+         ]
+        },
+        {
+         "id": "h4",
+         "name": "Hoofdstuk 4 – Zouten en zoutoplossingen",
+         "emoji": "🧂",
+         "desc": "Formules en namen van zouten, zouten in water, oplos- en indampvergelijkingen (4.1–4.2). Met rekenvoorbeelden en 4 oefentoetsen.",
+         "added": "2026-11-30",
+         "book": {
+          "href": "../boek-engels/index.html#p104"
+         },
+         "tests": [
+          {
+           "emoji": "🧂",
+           "name": "4.2 Zouten en water – extra toets 1",
+           "desc": "Extra moeilijk: 24 vragen op het niveau van de B- en C-opgaven uit het boek (15–29).",
+           "type": "online",
+           "level": "moeilijk",
+           "links": [
+            {
+             "label": "Start",
+             "href": "../oefentoets/h4-2-toets1.html"
+            }
+           ],
+           "par": "42"
+          },
+          {
+           "emoji": "🧂",
+           "name": "4.2 Zouten en water – extra toets 2",
+           "desc": "Extra moeilijk: 24 vragen op het niveau van de B- en C-opgaven uit het boek (15–29). Nieuwe varianten.",
+           "type": "online",
+           "level": "moeilijk",
+           "links": [
+            {
+             "label": "Start",
+             "href": "../oefentoets/h4-2-toets2.html"
+            }
+           ],
+           "par": "42"
+          }
+         ]
+        }
+       ],
+       "tests": [
+        {
+         "emoji": "🧪",
+         "name": "Mixtoets H3 + H4",
+         "desc": "Alle paragrafen 3.1 t/m 4.2, gemiddeld niveau: 24 meerkeuzevragen, per level één deel van de stof.",
+         "type": "online",
+         "level": "gemiddeld",
+         "links": [
+          {
+           "label": "Start",
+           "href": "oefentoets/h3-h4-mix-toets1.html"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "aardrijkskunde",
+     "name": "Aardrijkskunde",
+     "emoji": "🌎",
+     "desc": "Gebieden: Zuid-Amerika",
+     "teas": [
+      {
+       "id": "tea2",
+       "name": "TEA 2",
+       "chapters": [
+        {
+         "id": "h4",
+         "name": "Hoofdstuk 4 – Zuid-Amerika",
+         "emoji": "🌎",
+         "desc": "Regionale beeldvorming, culturele diversiteit, bevolking en verstedelijking, en politieke ontwikkelingen tot en na 1980. Met kaarten uit het boek, voorbeeldopgaven en 10 oefentoetsen.",
+         "added": "2026-12-09"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

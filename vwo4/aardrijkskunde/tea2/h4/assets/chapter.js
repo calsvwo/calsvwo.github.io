@@ -3,6 +3,7 @@ window.CHAPTER = {
   "key": "vwo4-aardrijkskunde-tea2-h4-v1",
   "short": "H4",
   "title": "Zuid-Amerika",
+  "exWord": "voorbeeldopgaven",
   "toolsLine": "Pak pen, papier en je Grote Bosatlas (GB).",
   "pars": {
     "41": [

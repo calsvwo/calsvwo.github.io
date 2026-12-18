@@ -118,3 +118,47 @@ a.btn{display:inline-block;text-decoration:none}
 .testcard.A{border-color:#22c55e88}.testcard.B{border-color:#ef444488}
 .testcard .big{font-size:2rem}
 .best{font-size:.85rem;color:var(--muted)}
+/* ==== UI 2026-12 ==== */
+/* --- toetskaarten (ui.py) --- */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.tcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:#161d36;border:2px solid #2c3766;border-radius:16px;padding:16px;transition:transform .15s,border-color .15s}
+a.tcard:hover{transform:translateY(-3px);border-color:#5eead4}
+.tcard .thead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tcard .thead .ico{font-size:1.8rem;margin-right:2px}
+.tcard b{font-size:1.1rem}.tcard p{margin:0;color:#9aa5cf;font-size:.9rem}
+.chip{border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.chip.online{background:#1e3a8a;color:#bfdbfe}.chip.papier{background:#3f3f46;color:#e4e4e7}.chip.uitgewerkt{background:#14532d;color:#bbf7d0}
+.chip.normaal{background:#052e16;color:#86efac}.chip.gemiddeld{background:#422006;color:#fde68a}.chip.moeilijk{background:#450a0a;color:#fca5a5}
+.tlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tlinks a{background:#2c3766;color:#e8ecff;border-radius:99px;padding:5px 12px;font-size:.85rem;text-decoration:none}.tlinks a:hover{background:#5eead4;color:#042f2e}
+.go{display:inline-block;margin-top:auto;padding-top:6px;color:#5eead4;font-weight:700;font-size:.9rem}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:.85rem;color:#9aa5cf;align-items:center}
+.tcard{background:var(--panel);border-color:#334155}
+/* header: één regel, kruimelpad kort, geen badges */
+.badge-row{display:none}
+.top-inner{flex-wrap:nowrap}
+.logo{white-space:nowrap}
+.crumb{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbox{flex:0 0 auto;white-space:nowrap}
+@media(max-width:820px){.crumb{display:none}.xpbar{width:70px}.logo span{display:none}}
+/* stappenbalk paragraaf */
+nav.tabs.steps button,nav.tabs.steps a{display:inline-flex;align-items:center;gap:6px}
+nav.tabs.steps .sn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:#334155;font-size:.8rem;font-weight:800}
+nav.tabs.steps .active .sn{background:#04263a;color:var(--accent)}
+nav.tabs.steps .done .sn{background:none}
+/* hoofdstukpagina */
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.flow a{background:#ffffff22;color:#fff;border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:.92rem}
+.flow a:hover{background:#ffffff40}
+.continue{display:inline-block;margin-top:12px;background:#fff;color:#3b0764;font-weight:800;border-radius:99px;padding:10px 20px;text-decoration:none;font-size:1.05rem}
+.secintro{color:var(--muted);margin:.2em 0 .8em}
+h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#04263a;font-weight:900;margin-right:8px;font-size:1.1rem}
+.prow{display:grid;grid-template-columns:minmax(180px,1.3fr) 1fr 1fr;gap:10px;align-items:center;background:var(--panel);border:1px solid #334155;border-radius:14px;padding:10px 14px;margin:8px 0}
+.prow .pn{font-weight:700}.prow .pn a{color:var(--text);text-decoration:none}
+.prow .tb{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;color:var(--text);background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:8px 12px}
+.prow .tb.A{border-color:#22c55e55}.prow .tb.B{border-color:#ef444455}.prow .tb:hover{border-color:var(--accent)}
+.prow .tb .sc{font-weight:800}.prow .tb.ok .sc{color:var(--good)}
+.prow .more{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;font-size:.88rem;align-items:center;color:var(--muted)}
+.prow .more a{background:var(--panel2);color:var(--text);border-radius:99px;padding:4px 12px;text-decoration:none}.prow .more a:hover{background:var(--accent);color:#04263a}
+@media(max-width:640px){.prow{grid-template-columns:1fr 1fr}.prow .pn{grid-column:1/-1}}
+.bookcard{border-color:#a78bfa88!important}
+@media(max-width:640px){nav.tabs{gap:4px}nav.tabs a,nav.tabs button{padding:4px 9px!important;font-size:.8rem!important}nav.tabs.steps .sn{min-width:18px;height:18px;font-size:.7rem}}
